@@ -198,7 +198,7 @@ body.reading-agreement #my-sites { display: none !important; }
 .agr-sign .chk input { margin-top: 3px; }
 .agr-sign .acct-note { margin-bottom: 10px; }
 @media print {
-  body.reading-agreement .pubnav, body.reading-agreement #my-sites, .agr-view .no-print { display: none !important; }
+  body.reading-agreement .pubnav, body.reading-agreement .sidenav, body.reading-agreement #my-sites, .agr-view .no-print { display: none !important; }
   body.reading-agreement .acct { padding: 0; max-width: none; }
   @page { size: letter; margin: 0.6in; }
 }
