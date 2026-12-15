@@ -78,7 +78,7 @@
           "Loosen everything, put the plate on and center it on your spine, with the top of the plate just below the big bump at the base of your neck.",
           "Snug the shoulder straps evenly. Bend over at the waist: you should be able to slide a flat hand under each strap.",
           "Set the chest D-rings in the small hollow below your collarbone. Check: close your eyes, hold your arm out level, and reach across. Your thumb should land on the D-ring.",
-          "Waistband snug just below your navel, buckle to the right. Slide your knife sheath onto the left side of the waistband first.",
+          "Waistband snug just below your navel, buckle to the right. Slide your line cutter onto the waistband on the left side of the buckle, and your knife onto the right side, in front of where the light canister will sit.",
           "Run the crotch strap snug, but not tight. It holds the waistband down and centered.",
           "Set the rear D-ring on the crotch strap level with the bottom of your tanks.",
           "Don't trim any webbing until the fit is final."])}
@@ -265,7 +265,8 @@
           <tr><td>Left wrist</td><td><a href="#compass">Compass</a></td></tr>
           <tr><td>Chest D-rings</td><td>Two <a href="#lights">backup lights</a>; long hose clips right when stowed</td></tr>
           <tr><td>Left hip D-ring</td><td>SPG</td></tr>
-          <tr><td>Right hip</td><td>Primary light canister</td></tr>
+          <tr><td>Right hip</td><td>Primary light canister, knife on the waistband in front of it</td></tr>
+          <tr><td>Waistband, left of the buckle</td><td>Line cutter</td></tr>
           <tr><td>Rear crotch strap D-ring</td><td><a href="#reels">Primary reel</a>, scooter</td></tr>
           <tr><td>Left pocket</td><td>75 ft <a href="#spools">safety spool</a>, backup mask, backup timer</td></tr>
           <tr><td>Right pocket</td><td>Small <a href="#smb">SMB</a> on its spool, <a href="#wetnotes">wet notes</a></td></tr>
