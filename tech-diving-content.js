@@ -367,7 +367,139 @@
           "<b>A third spool</b> (100 feet) for the large SMB or general use, if the dive calls for it."])],
         ["When is a spool too big?", `<p>Past 100 feet, spools get bulky. If the job needs more line than that, carry a primary reel. Bigger spools (like 150 feet) are best kept for overhead environments.</p>
           ${note("The middle of a silt-out isn't the time to find out your safety spool is in the wrong pocket. Put it in the same place every single dive.")}`]],
-      check: ["Which pocket holds your safety spool, and when do you use it?", "The left pocket. Only in an emergency, like a lost line or lost buddy search."] }
+      check: ["Which pocket holds your safety spool, and when do you use it?", "The left pocket. Only in an emergency, like a lost line or lost buddy search."] },
+
+    { id: "gas", label: "Gas management", title: "Gas management",
+      lead: "Know how much gas you have, how fast you use it and how much your team needs to get home. Then plan the dive so you never touch that last part.",
+      photo: ["bubble-ring", "Diver blowing a bubble ring, seen from below against the light", "50% 45%"],
+      sections: [
+        ["Four words to know", `<div class="td-table"><table>
+          <thead><tr><th>Term</th><th>What it means</th></tr></thead>
+          <tbody>
+          <tr><td><b>SCR</b><br>Surface consumption rate</td><td>How many cubic feet of gas you breathe in one minute at the surface (1 ATA). Other agencies call it SAC or RMV.</td></tr>
+          <tr><td><b>MG</b><br>Minimum gas</td><td>The gas two divers need to get from the bottom to the surface (or the next gas source) while sharing one supply. It is never planned to be used.</td></tr>
+          <tr><td><b>UG</b><br>Usable gas</td><td>What's left for the working part of the dive. <b>Usable gas = fill pressure − minimum gas.</b></td></tr>
+          <tr><td><b>TP</b><br>Turn pressure</td><td>The SPG reading at which you turn the dive. It changes with the site and the plan.</td></tr>
+          </tbody></table></div>`],
+        ["PSI is not gas, cubic feet are", `<p>A pressure gauge tells you how full a tank is, not how much gas is in it. 1,000 psi in an AL40 is about 10 cubic feet; 1,000 psi in a set of LP 104 doubles is about 80. To plan with a teammate who dives different tanks, you have to talk in cubic feet. The <b>tank factor (TF)</b> makes that easy: it's the cubic feet in the tank for every 100 psi.</p>
+          <div class="td-table"><table>
+          <thead><tr><th>Tank</th><th>TF single</th><th>TF doubles</th></tr></thead>
+          <tbody>
+          <tr><td>AL 40</td><td>1</td><td>2</td></tr>
+          <tr><td>AL 80</td><td>2.5</td><td>5</td></tr>
+          <tr><td>LP 85 / HP 100</td><td>3</td><td>6</td></tr>
+          <tr><td>LP 95 / HP 120 / HP 130</td><td>3.5</td><td>7</td></tr>
+          <tr><td>LP 104</td><td>4</td><td>8</td></tr>
+          </tbody></table></div>
+          <p>These are rounded on purpose, so the math works in your head. To make your own: <b>TF = tank volume ÷ rated pressure × 100</b>. An AL80 is 80 ÷ 3000 × 100 ≈ 2.5.</p>`],
+        ["The two conversions", `${ul([
+          "<b>psi → cubic feet:</b> pressure ÷ 100 × TF. An AL80 at 2,500 psi: 25 × 2.5 = 62.5 ft³.",
+          "<b>cubic feet → psi:</b> volume ÷ TF × 100. 60 ft³ in an AL80: 60 ÷ 2.5 × 100 = 2,400 psi."])}
+          ${note("Every number on these pages starts here. If you can do these two conversions quickly in your head, the rest of gas planning is just multiplication.")}`],
+        ["In this section", `<p>Work through <a href="#gasuse">Gas use (SCR)</a>, then <a href="#mingas">Minimum gas</a>, then <a href="#turn">Turn pressure</a>, which has a calculator to check your own plans.</p>`]],
+      check: ["How many cubic feet are in an AL80 at 1,800 psi?", "45 ft³. 1,800 ÷ 100 = 18, and 18 × 2.5 = 45."] },
+
+    { id: "gasuse", label: "Gas use (SCR)", parent: "gas", title: "Gas use: your SCR",
+      lead: "Your surface consumption rate turns 'I think I have enough' into a number. Measure yours, then use it to plan, and to check yourself during the dive.",
+      sections: [
+        ["Work out your SCR", `<p><b>SCR = gas used (ft³) ÷ (minutes × average ATA)</b></p>
+          ${ol([
+            "Turn the psi you used into cubic feet. You used 2,500 psi from an AL80: 25 × 2.5 ≈ 62 ft³.",
+            "Divide by the time and the average pressure. 30 minutes at an average depth of 60 feet (3 ATA): 62 ÷ (30 × 3) ≈ <b>0.68 ft³/min</b>."])}
+          <p>Use the average depth from your computer, not the max. Measure it on a few normal, relaxed dives and keep a note of it in your wet notes.</p>`],
+        ["The planning number: 0.75", `<p>GUE plans with an SCR of <b>0.75 ft³/min</b> for a trained diver with solid skills. It's a good round number to plan with until you know your own. If yours is higher, use yours. Cold water, current, a heavy swim, task loading and stress all push it up.</p>
+          ${note("When something goes wrong your breathing rate can double or triple. That's why minimum gas is planned for two stressed divers, not two relaxed ones. TDI asks for at least 1 ft³/min when planning rebreather bailout gas for the same reason.")}`],
+        ["How long will my gas last?", `${ol([
+            "Turn your usable gas into cubic feet. AL80 with 2,200 psi usable: 22 × 2.5 = 55 ft³.",
+            "Divide by SCR × ATA at depth. At an average of 80 feet (3.5 ATA): 55 ÷ (0.75 × 3.5) ≈ <b>20 minutes</b>."])}`],
+        ["Track it as you dive", `<p>Check your gas every few minutes (1 to 5) and compare it with what you expected. You'll spot a leak, a free flow or a teammate breathing hard early, and you'll know before the turn pressure arrives whether the plan still works.</p>
+          <div class="td-table"><table>
+          <thead><tr><th>Depth</th><th>ATA</th><th>ft³/min</th><th>psi/min LP 104</th><th>psi/min doubles LP 104</th></tr></thead>
+          <tbody>
+          <tr><td>Surface</td><td>1</td><td>0.75</td><td>about 20</td><td>about 10</td></tr>
+          <tr><td>30 ft</td><td>2</td><td>1.5</td><td>about 40</td><td>about 20</td></tr>
+          <tr><td>70 ft</td><td>3</td><td>2.25</td><td>about 60</td><td>about 30</td></tr>
+          <tr><td>100 ft</td><td>4</td><td>3</td><td>about 80</td><td>about 40</td></tr>
+          </tbody></table></div>
+          <p class="hint">Rounded up from the 0.75 ft³/min planning SCR. ATA here is rounded to the nearest whole number (about 33 feet each).</p>`]],
+      check: ["You used 1,500 psi from an AL80 in 25 minutes at an average of 66 feet. What's your SCR?", "0.5 ft³/min. 1,500 psi = 37.5 ft³. 66 feet is 3 ATA, so 37.5 ÷ (25 × 3) = 0.5."] },
+
+    { id: "mingas", label: "Minimum gas", parent: "gas", title: "Minimum gas",
+      lead: "Minimum gas is your team's lifeline: enough for two divers to share one supply all the way up. Reach it and the dive is over. No discussion.",
+      photo: ["dpv-line", "Diver in doubles swimming over a weedy bottom along a line", "50% 50%"],
+      sections: [
+        ["What it covers", `${ul([
+            "The worst case: one diver is out of gas at the deepest, furthest point, and the team shares one supply to the surface or the first available gas.",
+            "Both divers are breathing hard because they're stressed.",
+            "Once anyone on the team reaches minimum gas, the only option is to call the dive and go up."])}
+          <p>Minimum gas is an estimate, not a guarantee. Add more for less training or experience, a harder profile, unfamiliar gear, cold, current or poor visibility. And <b>never less than 500 psi</b>, because SPGs aren't perfectly accurate.</p>`],
+        ["The CAT formula", `<p><b>Minimum gas = C × A × T</b></p>
+          <div class="td-table"><table>
+          <thead><tr><th></th><th>What</th><th>How</th></tr></thead>
+          <tbody>
+          <tr><td><b>C</b></td><td>Consumption</td><td>Two divers sharing: SCR × 2. With 0.75, that's <b>1.5 ft³/min</b>.</td></tr>
+          <tr><td><b>A</b></td><td>Average pressure</td><td>(ATA at max depth + 1 ATA at the surface) ÷ 2.</td></tr>
+          <tr><td><b>T</b></td><td>Time</td><td>Ascent at no slower than 10 ft/min on average, <b>plus at least 1 minute</b> to sort out the problem at the bottom.</td></tr>
+          </tbody></table></div>`],
+        ["Worked example: 100 feet", `${ol([
+            "C = 0.75 × 2 = 1.5 ft³/min",
+            "A = (4 ATA + 1 ATA) ÷ 2 = 2.5 ATA",
+            "T = 100 ÷ 10 + 1 = 11 minutes",
+            "MG = 1.5 × 2.5 × 11 ≈ <b>41 ft³</b>",
+            "In an AL80: 41 ÷ 2.5 × 100 = 1,640 psi, rounded up to <b>1,700 psi</b>"])}
+          ${note("A 1,700 psi reserve in a single AL80 surprises most students. It's the honest cost of getting two people up from 100 feet on one tank. It's also why tech divers move to bigger tanks and doubles.")}`],
+        ["Quick table", `<div class="td-table"><table>
+          <thead><tr><th>Max depth</th><th>C × A × T</th><th>MG volume</th><th>AL80 (rounded up)</th></tr></thead>
+          <tbody>
+          <tr><td>30 ft</td><td>1.5 × 1.5 × 4</td><td>9 ft³</td><td>360 → <b>500 psi</b> (the floor)</td></tr>
+          <tr><td>60 ft</td><td>1.5 × 2 × 7</td><td>21 ft³</td><td>840 → <b>900 psi</b></td></tr>
+          <tr><td>100 ft</td><td>1.5 × 2.5 × 11</td><td>41 ft³</td><td>1,640 → <b>1,700 psi</b></td></tr>
+          </tbody></table></div>
+          <p>Always round up to the next 100 psi, and never go below 500 psi.</p>`]],
+      check: ["What's the minimum gas for 60 feet in an AL80?", "900 psi. C 1.5 × A 2 × T 7 = 21 ft³. 21 ÷ 2.5 × 100 = 840, rounded up to 900."] },
+
+    { id: "turn", label: "Turn pressure", parent: "gas", title: "Turn pressure and gas rules",
+      lead: "Minimum gas protects the ascent. Your gas rule decides how much of the rest you can spend before you turn around.",
+      photo: ["wreck-plane", "Divers above a sunken airplane in blue water", "50% 45%"],
+      tool: "gascalc",
+      sections: [
+        ["Pick the rule that fits the dive", `<div class="td-table"><table>
+          <thead><tr><th>The dive</th><th>Rule</th><th>Usable gas you can spend</th></tr></thead>
+          <tbody>
+          <tr><td>You can go straight up any time, and it's easy</td><td><b>All usable</b></td><td>All of it</td></tr>
+          <tr><td>You can go straight up, but you'd rather not (back to the shot line, the boat, the exit)</td><td><b>Halves</b></td><td>Half</td></tr>
+          <tr><td>You can't go straight up (you must swim back first)</td><td><b>Thirds</b></td><td>One third</td></tr>
+          </tbody></table></div>`],
+        ["All usable", `${ol([
+            "Work out minimum gas for the dive.",
+            "Each diver works out their own usable gas.",
+            "The first diver to reach minimum gas ends the dive, and the team starts up right away."])}`],
+        ["Rule of halves", `${ol([
+            "Work out minimum gas.",
+            "Each diver works out their own usable gas and divides it by two.",
+            "Turn pressure = fill pressure − half the usable gas.",
+            "The first diver to reach their turn pressure turns the dive. Anyone who reaches minimum gas: the team goes up."])}`],
+        ["Rule of thirds", `${ol([
+            "Work out minimum gas.",
+            "Each diver works out their own usable gas and divides it by three.",
+            "Turn pressure = fill pressure − one third of the usable gas.",
+            "The first diver to reach their turn pressure turns the dive."])}
+          ${note("This is the open water version: one third out, the rest held back, with minimum gas still on top. The traditional cave rule of thirds (a third in, a third out, a third for emergencies) is a different tool and needs cave training. Don't take this one into an overhead.")}`],
+        ["Worked example", `<p>AL80 filled to 3,000 psi, 100 feet, minimum gas 1,700 psi, so usable gas is 1,300 psi.</p>
+          ${ul([
+            "<b>All usable:</b> turn (and go up) at 1,700 psi.",
+            "<b>Halves:</b> 1,300 ÷ 2 = 650. Turn at 3,000 − 650 = 2,350, rounded up to <b>2,400 psi</b>.",
+            "<b>Thirds:</b> 1,300 ÷ 3 ≈ 433. Turn at 3,000 − 433 ≈ <b>2,600 psi</b> (always round up, so you turn sooner, not later)."])}`],
+        ["Different tanks on the team", `<p>Minimum gas is a <b>team volume</b> in cubic feet, because it's the gas the team shares. Each diver turns it into psi for their own tanks, then works out their own turn pressure.</p>
+          <div class="td-table"><table>
+          <thead><tr><th>Team MG 41 ft³ in</th><th>Math</th><th>That diver's MG</th></tr></thead>
+          <tbody>
+          <tr><td>Single AL80</td><td>41 ÷ 2.5 × 100</td><td><b>1,700 psi</b></td></tr>
+          <tr><td>Double AL80s</td><td>41 ÷ 5 × 100</td><td><b>900 psi</b></td></tr>
+          <tr><td>Double HP 100s</td><td>41 ÷ 6 × 100</td><td><b>700 psi</b></td></tr>
+          </tbody></table></div>
+          ${note("Mixed tanks make a team harder to plan, which is why we ask teams to dive similar tanks. When you can't, say each diver's MG and turn pressure out loud in the pre-dive check.")}`]],
+      check: ["Double AL80s filled to 3,000 psi, 100 feet, team MG 41 ft³, rule of thirds. What's your turn pressure?", "MG = 41 ÷ 5 × 100 = 820, rounded up to 900 psi. Usable = 2,100. A third is 700, so turn at 2,300 psi."] }
   ];
 
   window.LDTechContent = { PAGES };

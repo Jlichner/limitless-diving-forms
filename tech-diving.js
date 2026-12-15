@@ -1,7 +1,7 @@
 /* Limitless Diving — Elements of tech diving (tech-diving.html).
    A members-only section an Instructor or Admin switches on per student in Records → Students
    (student_profiles.tech_access, supabase/schema.sql). Instructors and Admins always have access.
-   Tabs across the top; Tanks and Gear have sub menus. Each page has its own address: tech-diving.html#dir.
+   Tabs across the top; Tanks, Gear and Gas management have sub menus. Each page has its own address: tech-diving.html#dir.
    The words live in tech-diving-content.js. Load after cloud.js and tech-diving-content.js. */
 (function () {
   "use strict";
@@ -13,7 +13,7 @@
   const kids = (id) => PAGES.filter(p => p.parent === id);
   const top = PAGES.filter(p => !p.parent);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  let open = "";  // which sub menu is open (tanks or gear)
+  let open = "";  // which sub menu is open (tanks, gear or gas)
 
   function current() {
     const id = decodeURIComponent(location.hash.replace(/^#/, "")).toLowerCase();
@@ -119,6 +119,7 @@
       <article class="panel td-article">${ROSE.replace('class="td-rose"', 'class="td-rose watermark"')}
         ${(p.sections || []).map(([h, html]) => `<section class="td-sec">${h ? `<h2 class="sec">${esc(h)}</h2>` : ""}${html}</section>`).join("")}
         ${p.id === "gear" ? rigDiagram() : ""}
+        ${p.tool === "gascalc" ? `<section class="td-sec td-calc" id="gascalc"></section>` : ""}
         ${p.check ? `<details class="td-check"><summary><b>Quick check:</b> ${esc(p.check[0])}</summary><p>${esc(p.check[1])}</p></details>` : ""}
       </article>
       <nav class="td-pager" aria-label="Next and previous">${prev ? `<a class="btn" href="#${prev.id}">‹ ${esc(prev.label)}</a>` : "<span></span>"}${next ? `<a class="btn primary" href="#${next.id}">${esc(next.label)} ›</a>` : `<a class="btn" href="#home">Back to the start</a>`}</nav>`;
@@ -130,6 +131,7 @@
     const cur = current(), p = byId[cur];
     document.title = (cur === "home" ? "Elements of tech diving" : (p.title || p.label) + " · Elements of tech diving") + " · Limitless Diving";
     main.innerHTML = tabs(cur) + (cur === "home" ? home() : page(p));
+    if (p.tool === "gascalc" && window.LDGasCalc) window.LDGasCalc.mount(main.querySelector("#gascalc"));
   }
 
   window.addEventListener("hashchange", () => { open = ""; render(); window.scrollTo({ top: Math.max(0, main.offsetTop - 8), behavior: "smooth" }); });
