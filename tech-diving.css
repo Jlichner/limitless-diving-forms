@@ -142,3 +142,17 @@
 .td-parts span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; }
 .td-parts i { font-style: normal; font-family: var(--font-mono); font-size: 12px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); }
 .td-sec:has(.td-wide) { max-width: none; } .td-sec:has(.td-wide) > :not(.td-wide) { max-width: 74ch; }
+
+/* ---------- gas planning calculator (Gas management → Turn pressure, tech-gas.js) ---------- */
+.td-calc { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 10px; background: var(--surface-2); max-width: 74ch; }
+.td-calc-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 10px; margin: 8px 0 12px; }
+.td-calc-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.td-calc-form input, .td-calc-form select { font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-height: 40px; width: 100%; box-sizing: border-box; }
+.td-calc-form label:nth-child(2) { grid-column: span 2; }
+@media (max-width: 520px) { .td-calc-form label:nth-child(2) { grid-column: auto; } }
+.td-calc-steps { font-family: var(--font-mono); font-size: 13px; }
+.td-calc-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 10px; margin: 6px 0 10px; }
+.td-calc-out div { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); }
+.td-calc-out span { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-family: var(--font-mono); }
+.td-calc-out b { font-family: var(--font-display); font-size: 24px; color: var(--accent); }
+.td-calc-out em { font-style: normal; font-size: 12px; color: var(--muted); }
