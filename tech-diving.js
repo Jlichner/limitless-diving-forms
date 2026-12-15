@@ -1,7 +1,7 @@
 /* Limitless Diving — Elements of tech diving (tech-diving.html).
    A members-only section an Instructor or Admin switches on per student in Records → Students
    (student_profiles.tech_access, supabase/schema.sql). Instructors and Admins always have access.
-   Tabs across the top; Tanks, Gear, Pre dive check and Gas management have sub menus. Each page has its own address: tech-diving.html#dir.
+   Tabs across the top; Tanks, Gear, Pre dive check, Gas management and Buoyancy have sub menus. Each page has its own address: tech-diving.html#dir.
    The words live in tech-diving-content.js. Load after cloud.js and tech-diving-content.js. */
 (function () {
   "use strict";

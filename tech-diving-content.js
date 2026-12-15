@@ -738,7 +738,118 @@
           <tr><td>Double HP 100s</td><td>41 ÷ 6 × 100</td><td><b>700 psi</b></td></tr>
           </tbody></table></div>
           ${note("Mixed tanks make a team harder to plan, which is why we ask teams to dive similar tanks. When you can't, say each diver's MG and turn pressure out loud in the pre-dive check.")}`]],
-      check: ["Double AL80s filled to 3,000 psi, 100 feet, team MG 41 ft³, rule of thirds. What's your turn pressure?", "MG = 41 ÷ 5 × 100 = 820, rounded up to 900 psi. Usable = 2,100. A third is 700, so turn at 2,300 psi."] }
+      check: ["Double AL80s filled to 3,000 psi, 100 feet, team MG 41 ft³, rule of thirds. What's your turn pressure?", "MG = 41 ÷ 5 × 100 = 820, rounded up to 900 psi. Usable = 2,100. A third is 700, so turn at 2,300 psi."] },
+
+    { id: "buoyancy", label: "Buoyancy", title: "Buoyancy",
+      lead: "Buoyancy is the base everything else stands on. A diver who can hold still, flat and on depth has their hands and head free for the problem in front of them.",
+      photo: ["trim-wetsuit", "Diver holding flat trim and neutral buoyancy in open water", "50% 45%"],
+      sections: [
+        ["Crawl, walk, run", `<p>Buoyancy, trim, balance and propulsion are the foundation of every skill you'll learn. Build them first, then practice new skills <b>without letting the foundation slip</b>. Under stress the shakiest technique is always the first to fail, so if your buoyancy falls apart every time you deploy an SMB, the SMB isn't the problem yet.</p>`],
+        ["What buoyancy control actually is", `<p>Managing two things: <b>how much weight and lift you carry</b>, and <b>gas squeezing and expanding</b> as you change depth.</p>
+          ${ul([
+            "Add or vent gas in the wing (and the suit) as you go down and up, little and often, before you start sinking or rising.",
+            "Use your breathing for the small adjustments: a slightly bigger or smaller breath, not a kick or a hand sweep.",
+            "A drysuit is not your BC. Put in only enough gas to stop the squeeze; do your buoyancy with the wing."])}`],
+        ["Why it matters", ul([
+          "Less effort, so lower gas use.",
+          "You can fix a problem without starting a second one (an uncontrolled ascent while sorting a free flow).",
+          "Holding deco stops accurately.",
+          "Nothing gets kicked, silted or broken.",
+          "It's more fun when the diving takes no effort."])],
+        ["How you get good at it", `<div class="td-table"><table>
+          <thead><tr><th>Technique</th><th>Equipment</th><th>Training</th></tr></thead>
+          <tbody><tr>
+          <td>${ul(["Precise wing and suit gas", "Breathing control", "See changes coming", "Horizontal trim", "Balance and stability", "Break skills into steps and settle between them"])}</td>
+          <td>${ul(["Streamlined and fits well", "You know it and use it properly", "Weighted correctly (see <a href=\"#balanced\">Balanced rig</a>)"])}</td>
+          <td>${ol(["Still, with a reference, no task", "Still, with a reference, with a task", "Still, no reference, no task", "Still, no reference, with a task"])}</td>
+          </tr></tbody></table></div>`],
+        ["What we look for", `<div class="td-table"><table>
+          <thead><tr><th>Level</th><th>Depth</th><th>Trim</th></tr></thead>
+          <tbody>
+          <tr><td>Recreational (GUE Fundamentals rec pass)</td><td>Within 5 ft of target</td><td>Within 30° of horizontal</td></tr>
+          <tr><td>Technical (GUE Fundamentals tech pass)</td><td>Within 3 ft of target</td><td>Within 20° of horizontal</td></tr>
+          </tbody></table></div>
+          <p>TDI Intro to Tech asks the same in its own words: hover in a fixed position in the water column <b>without moving your hands or feet</b>, and stay horizontal through the descent, the bottom and the ascent. TDI's rebreather courses set it at ±3 ft for 90 seconds.</p>
+          ${note("All of these skills are done in that hover. If you need a hand or a fin to stay on depth, that's the thing we practice next.")}`],
+        ["In this section", `<p><a href="#balanced">Balanced rig</a> (how much weight, and where), <a href="#trim">Trim and balance</a> and <a href="#kicks">Propulsion</a>.</p>`]],
+      check: ["You're sinking slowly on a stop. Wing or a bigger breath?", "If it's a small change, breathe a little bigger. If you keep sinking, add a short puff to the wing. Never fin to hold depth."] },
+
+    { id: "balanced", label: "Balanced rig", parent: "buoyancy", title: "A balanced rig",
+      lead: "The right amount of weight is the least that lets you hold your last stop on nearly empty tanks, and no more than you can swim up without a wing.",
+      sections: [
+        ["The two limits", `${ul([
+            "<b>Wing failure, start of the dive:</b> deep, tanks full, wing dead. You must be able to swim up (or ditch weight and swim up) without fighting.",
+            "<b>End of the dive:</b> shallow, tanks nearly empty, suit at its most buoyant. You must still be able to hold a 10 ft stop."])}
+          <p>Weight for the second one, then check you can live with the first.</p>`],
+        ["What pushes up, what pulls down", `<div class="td-table"><table>
+          <thead><tr><th>Positive (floats)</th><th>Negative (sinks)</th></tr></thead>
+          <tbody><tr>
+          <td>${ul(["Exposure suit*", "Wing", "Aluminum tanks near empty*"])}</td>
+          <td>${ul(["Weights you can drop and weights you can't", "Backplate and hardware", "Lights and accessories", "The gas in your tanks*", "Steel tanks*"])}</td>
+          </tr></tbody></table></div>
+          <p class="hint">* Changes during the dive: suits squeeze with depth, and tanks get lighter as you breathe them.</p>`],
+        ["Example: aluminum vs steel in a wetsuit", `<div class="td-table"><table>
+          <thead><tr><th>lb</th><th>AL, 100 ft full</th><th>AL, 10 ft empty</th><th>Steel, 100 ft full</th><th>Steel, 10 ft empty</th></tr></thead>
+          <tbody>
+          <tr><td>Regulators</td><td>−3</td><td>−3</td><td>−3</td><td>−3</td></tr>
+          <tr><td>Tank</td><td>−4</td><td>+2</td><td>−10</td><td>−2</td></tr>
+          <tr><td>Backplate</td><td>−6</td><td>−6</td><td>−6</td><td>−6</td></tr>
+          <tr><td>Light</td><td>−3</td><td>−3</td><td>−3</td><td>−3</td></tr>
+          <tr><td>Wetsuit</td><td>+6</td><td>+22</td><td>+6</td><td>+22</td></tr>
+          <tr><td><b>Weight belt</b></td><td>−12</td><td>−12</td><td>−8</td><td>−8</td></tr>
+          <tr><td><b>Wing needed</b></td><td>+22</td><td>0</td><td>+24</td><td>0</td></tr>
+          <tr><td><b>Wing fails: drop the belt and you're</b></td><td>−10</td><td></td><td>−16</td><td></td></tr>
+          </tbody></table></div>
+          <p>Read the last row carefully. Even after dropping the belt, the diver at 100 ft is 10 to 16 lb heavy with a dead wing, because the wetsuit has lost most of its lift. That's a hard swim. It's why tech divers carry redundant buoyancy (a drysuit or a second bladder), and why you keep the <b>droppable</b> part of your weight as small as the plan allows.</p>`],
+        ["Test it", ol([
+          "At the end of a dive, in your normal suit, with tanks nearly empty, hold a 10 ft stop with an empty wing.",
+          "Hand weight to your buddy a pound or two at a time until you can just hold the stop.",
+          "Look at what's left: how much of it can you drop, and how much is fixed (plate, tanks, V-weight)?",
+          "Adjust and test again. Re-test whenever your suit, undergarments, tanks or water change."])],
+        ["", `<p>For <i>where</i> to put the weight (belt, V-weight, trim weights), see <a href="#weighting">Weighting</a> in the Tanks section.</p>`]],
+      check: ["Your new drysuit undergarment is much thicker. What do you do before the next deep dive?", "Re-do the weight check at 10 ft with nearly empty tanks, then make sure you can still swim up from depth if the wing fails."] },
+
+    { id: "trim", label: "Trim and balance", parent: "buoyancy", title: "Trim and balance",
+      lead: "Flat in the water, still, and not rolling to one side. Trim is a body position you hold, not something you buy.",
+      photo: ["trim-deck", "Diver in horizontal trim", "50% 45%"],
+      sections: [
+        ["Why flat", ul([
+          "Least drag through the water.",
+          "Your kicks push you forward instead of up or down, so less work and less gas.",
+          "Easier buoyancy: a head-up diver kicks themselves upward without noticing.",
+          "Fins stay off the bottom, so no silt and no damage."])],
+        ["The trim position", `${ul([
+            "Head up, looking forward.",
+            "Back arched.",
+            "Body flat from chest to knees.",
+            "Knees bent, lower legs up.",
+            "Fins flat, soles facing up, which keeps you stable."])}
+          <p>Gear placement can help, but it should be the last thing you change, not the first. Learn the body position, then fine-tune with weight.</p>`],
+        ["Balance", `<p>Balance is staying level side to side and not tipping head or feet down. It's thrown off by gear that doesn't fit and by small, unconscious movements. To fix it:</p>
+          ${ul([
+            "Adjust your body position.",
+            "Stop the extra movements: hands still, no sculling.",
+            "Move the gas in the wing so the low side gets more lift (roll slightly so the bubble moves)."])}`],
+        ["Practice", `<p>Hover still for a minute, then add a task: check your SPG, read your computer, take out your wet notes. Break every skill into steps and settle back into trim between them. Ask your buddy to watch your fins and knees; they'll see what you can't.</p>`]],
+      check: ["Your feet keep sinking. Name two things to try before moving weight.", "Any two of: arch your back more, bend your knees and bring your fins up, stop sculling with your hands, look forward instead of down."] },
+
+    { id: "kicks", label: "Propulsion", parent: "buoyancy", title: "Propulsion",
+      lead: "Different kicks for different jobs: power to cover distance, precision to work close to the bottom, and positioning to back up and turn on the spot.",
+      photo: ["dpv-line", "Diver frog kicking along a line over the bottom", "50% 50%"],
+      sections: [
+        ["Three jobs, six kicks", `<div class="td-table"><table>
+          <thead><tr><th>Job</th><th>Kick</th><th>Use it for</th></tr></thead>
+          <tbody>
+          <tr><td rowspan="2"><b>Power</b></td><td>Flutter kick</td><td>Swimming against current, open water, distance.</td></tr>
+          <tr><td>Frog kick</td><td>The everyday tech kick. Pushes water back, not down, so it's kind to the bottom.</td></tr>
+          <tr><td rowspan="2"><b>Precision</b></td><td>Modified flutter</td><td>Small, slow kicks from the knee and ankle in tight or silty spots.</td></tr>
+          <tr><td>Modified frog</td><td>Short frog kicks from the ankles only, close to a silty bottom or inside a wreck.</td></tr>
+          <tr><td rowspan="2"><b>Positioning</b></td><td>Back kick</td><td>Backing away from the bottom, a line or a teammate without turning.</td></tr>
+          <tr><td>Helicopter turn</td><td>Turning on the spot without moving forward.</td></tr>
+          </tbody></table></div>`],
+        ["Kicks that keep you on depth", `<p>Every kick only works if you're already neutral and flat. If you're heavy, your fins push down to hold you up and the silt comes up. Get <a href="#buoyancy">buoyancy</a> and <a href="#trim">trim</a> right first, then kick.</p>
+          ${note("GUE Fundamentals asks for at least three kicks you can use in silt, and a working back kick. Fins matter here too: see <a href=\"#fins\">Fins</a> for why split fins make these kicks hard.")}`]],
+      check: ["You're over a silty bottom and need to back up 3 feet. Which kick?", "The back kick. Then a helicopter turn if you need to face another way."] }
   ];
 
   window.LDTechContent = { PAGES };
