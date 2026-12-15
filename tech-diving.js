@@ -29,13 +29,13 @@
     return C.techAccess ? "open" : "locked";
   }
   function gate(state) {
-    const hdr = `<span class="eyebrow">Elements of tech diving</span><h1>Members only</h1>`;
+    const hdr = `<span class="eyebrow">Elements of Technical Diving</span><h1>Members only</h1>`;
     const msg = {
       offline: `<p>The log in service couldn't be loaded. Check your connection and refresh the page.</p>`,
       loading: `<p class="hint">Checking your log in…</p>`,
       signin: `<p>This section opens for students once their instructor switches it on. Log in to see it.</p>
         <div class="row-actions"><a class="btn primary" href="account.html#then=tech-diving">Log in</a></div>`,
-      locked: `<p>Your instructor hasn't opened Elements of tech diving for your account yet. When you're ready for technical training, ask us and we'll switch it on.</p>
+      locked: `<p>Your instructor hasn't opened Elements of Technical Diving for your account yet. When you're ready for technical training, ask us and we'll switch it on.</p>
         <div class="row-actions"><a class="btn primary" href="account.html">Student portal</a><a class="btn" href="available-classes.html">See technical courses</a></div>`
     }[state];
     return `<section class="panel gate-card">${state === "loading" ? msg : hdr + msg}</section>`;
@@ -53,7 +53,7 @@
         <ul class="td-menu" id="td-sub-${p.id}">${[p].concat(sub).map(s => `<li><a href="#${s.id}"${s.id === cur ? ' aria-current="page"' : ""}>${s.id === p.id ? esc(p.label) + " overview" : esc(s.label)}</a></li>`).join("")}</ul></li>`;
     };
     const row2 = group ? `<nav class="td-subtabs" aria-label="${esc(byId[group].label)}"><a href="#${group}" class="${cur === group ? "on" : ""}"${cur === group ? ' aria-current="page"' : ""}>Overview</a>${kids(group).map(s => `<a href="#${s.id}" class="${s.id === cur ? "on" : ""}"${s.id === cur ? ' aria-current="page"' : ""}>${esc(s.label)}</a>`).join("")}</nav>` : "";
-    return `<nav class="td-tabs" aria-label="Elements of tech diving"><ul>${top.map(item).join("")}</ul></nav>${row2}`;
+    return `<nav class="td-tabs" aria-label="Elements of Technical Diving"><ul>${top.map(item).join("")}</ul></nav>${row2}`;
   }
 
   // ---------- pages ----------
@@ -98,7 +98,7 @@
       ${kids(p.id).length ? `<em>${kids(p.id).map(k => esc(k.label)).join(" · ")}</em>` : ""}</a>`).join("");
     return `<section class="td-hero">
         <div class="td-hero-text"><span class="td-eyebrow">Limitless Diving &amp; Technical Training · Dive Team 6</span>
-          <h1>Elements of tech diving</h1>
+          <h1>Elements of Technical Diving</h1>
           <p class="td-motto"><b lang="la">Submersio · per artem et disciplinam</b><i>Diving, through skill and discipline</i></p>
           <p class="td-lead">Technical diving starts long before you get wet. It starts with a rig where every piece has a reason to be there, in the same place on every diver on the team. Work through these pages from the skin out, the way you'd get dressed for a dive.</p>
           <div class="row-actions"><a class="btn primary" href="#dir">Start with DIR</a><a class="btn" href="#gear">Where the gear goes</a></div></div>
@@ -114,7 +114,7 @@
   function page(p) {
     const ph = p.photo ? `<img class="photo-hero td-photo" src="photos/${esc(p.photo[0])}.webp" alt="${esc(p.photo[1])}" style="object-position:${esc(p.photo[2] || "50% 50%")}">` : "";
     const i = PAGES.indexOf(p), prev = PAGES[i - 1], next = PAGES[i + 1];
-    return `${ph}<section class="pub-hero td-head"><span class="eyebrow">${p.parent ? esc(byId[p.parent].label) + " · " : ""}Elements of tech diving</span>
+    return `${ph}<section class="pub-hero td-head"><span class="eyebrow">${p.parent ? esc(byId[p.parent].label) + " · " : ""}Elements of Technical Diving</span>
         <h1>${esc(p.title || p.label)}</h1><p>${esc(p.lead || "")}</p></section>
       <article class="panel td-article">${ROSE.replace('class="td-rose"', 'class="td-rose watermark"')}
         ${(p.sections || []).map(([h, html]) => `<section class="td-sec">${h ? `<h2 class="sec">${esc(h)}</h2>` : ""}${html}</section>`).join("")}
@@ -127,9 +127,9 @@
 
   function render() {
     const state = access();
-    if (state !== "open") { main.innerHTML = gate(state); document.title = "Elements of tech diving · Limitless Diving"; return; }
+    if (state !== "open") { main.innerHTML = gate(state); document.title = "Elements of Technical Diving · Limitless Diving"; return; }
     const cur = current(), p = byId[cur];
-    document.title = (cur === "home" ? "Elements of tech diving" : (p.title || p.label) + " · Elements of tech diving") + " · Limitless Diving";
+    document.title = (cur === "home" ? "Elements of Technical Diving" : (p.title || p.label) + " · Elements of Technical Diving") + " · Limitless Diving";
     main.innerHTML = tabs(cur) + (cur === "home" ? home() : page(p));
     if (p.tool === "gascalc" && window.LDGasCalc) window.LDGasCalc.mount(main.querySelector("#gascalc"));
   }

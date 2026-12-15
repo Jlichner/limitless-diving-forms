@@ -412,10 +412,10 @@ on conflict (user_id) do update set role = 'admin';</code></pre></details>
     else if (staffSees) body = `<p class="hint">${esc(roleName(acc.role))}s always have access.</p>`;
     else {
       const on = acc.tech_access;
-      body = `<p class="hint tech-state"><span class="sa-badge${on ? "" : " wait"}">${on ? "On" : "Off"}</span> ${on ? "They see Elements of tech diving in their menu and Student portal." : "Hidden from them. Switch it on when they're ready."}</p>
+      body = `<p class="hint tech-state"><span class="sa-badge${on ? "" : " wait"}">${on ? "On" : "Off"}</span> ${on ? "They see Elements of Technical Diving in their menu and Student portal." : "Hidden from them. Switch it on when they're ready."}</p>
         ${C().can("instructor") ? `<div class="row-actions"><button class="btn${on ? "" : " primary"}" data-sa="tech" data-acc="${esc(acc.id)}" data-on="${on ? "0" : "1"}" aria-pressed="${on}"${v.busy ? " disabled" : ""}>${on ? "Turn off access" : "Turn on access"}</button></div>` : ""}`;
     }
-    return `<h2 class="sec">Elements of tech diving</h2>${body}`;
+    return `<h2 class="sec">Elements of Technical Diving</h2>${body}`;
   }
   // Tools (nitrox.html, diving-physics.html): on for every account unless an Instructor or Admin switches one off.
   const TOOLS = [["nitrox", "Nitrox calculator"], ["physics", "Diving physics"]];
@@ -689,7 +689,7 @@ on conflict (user_id) do update set role = 'admin';</code></pre></details>
         acc.tech_access = allow;
         (v.members || []).concat(v.accounts || []).forEach(a => { if (a.id === acc.id) a.tech_access = allow; });
         setNote(""); rerender();
-        L().toast(allow ? "Elements of tech diving is on for " + (acc.full_name || "them") : "Elements of tech diving is off for " + (acc.full_name || "them"));
+        L().toast(allow ? "Elements of Technical Diving is on for " + (acc.full_name || "them") : "Elements of Technical Diving is off for " + (acc.full_name || "them"));
         break;
       }
       case "tool": {

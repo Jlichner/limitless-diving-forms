@@ -32,7 +32,7 @@
   min-height: clamp(300px, 34vw, 400px); padding: 28px 27% 28px 21%; display: flex; align-items: center; container-type: inline-size; }
 .td-hero-text { position: relative; display: flex; flex-direction: column; gap: 10px; }
 .td-eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #e3b23c; }
-.td-hero h1 { font-family: var(--font-display); font-style: italic; font-weight: 700; font-size: clamp(28px, 9cqi, 54px); line-height: 1.05; white-space: nowrap; margin: 0; letter-spacing: .01em;
+.td-hero h1 { font-family: var(--font-display); font-style: italic; font-weight: 700; font-size: clamp(26px, 7.4cqi, 50px); line-height: 1.05; white-space: nowrap; margin: 0; letter-spacing: .01em;
   color: #e8eef6; background: linear-gradient(180deg, #ffffff 0%, #e6ecf3 38%, #8d9bab 58%, #d9e1ea 78%, #ffffff 100%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .6)); padding-right: .1em; }
 .td-motto { margin: 0; display: flex; flex-direction: column; gap: 2px; border-left: 3px solid #e3b23c; padding-left: 12px; }
