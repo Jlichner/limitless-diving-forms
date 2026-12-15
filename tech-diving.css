@@ -98,3 +98,44 @@
   .td-tab, .td-caret { font-size: 15px; padding: 7px 9px; }
   .td-photo { aspect-ratio: 16 / 9; }
 }
+
+/* ---------- manifold page: our own manifold drawings, leak table, drill strip, flow ---------- */
+.td-mf { margin: 8px 0 12px; }
+.td-mf svg { width: 100%; height: auto; display: block; }
+.td-mf.big svg { max-width: 640px; }
+.td-mf figcaption { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.mf-tank { fill: var(--surface-2); stroke: var(--muted); stroke-width: 2; }
+.mf-body { fill: #c7d0da; stroke: #5d6b7a; stroke-width: 2; }
+.mf-pipe { stroke: var(--muted); stroke-width: 6; stroke-dasharray: 5 6; opacity: .55; stroke-linecap: round; }
+.mf-pipe.on { stroke: #2a9df4; stroke-dasharray: none; opacity: 1; }
+.mf-seat { stroke: var(--bad, #c0392b); stroke-width: 6; stroke-linecap: round; }
+.mf-knob { fill: #1d2733; stroke: #5d6b7a; stroke-width: 2; }
+.mf-knob.shut { fill: var(--bad, #c0392b); stroke: var(--bad, #c0392b); }
+.mf-din { fill: #e9edf2; stroke: #5d6b7a; stroke-width: 3; }
+.mf-din.on { fill: #2a9df4; stroke: #0864b0; }
+.mf-disk { fill: #c98b3a; stroke: #7a4f17; stroke-width: 2; }
+.mf-lab { font-family: var(--font-mono); font-size: 14px; fill: var(--ink); }
+.mf-arrow { fill: none; stroke: #2a9df4; stroke-width: 2; stroke-dasharray: 4 4; opacity: .7; }
+.td-states { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; margin: 10px 0; }
+.td-states .td-mf { margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.td-states figcaption { color: var(--ink); }
+.td-defs { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 8px 0 12px; }
+.td-defs dt { font-weight: 700; } .td-defs dd { margin: 0; }
+@media (max-width: 560px) { .td-defs { grid-template-columns: 1fr; } .td-defs dd { margin-bottom: 6px; } }
+.td-leak th[scope="row"] { font-family: var(--font-display); font-size: 16px; text-transform: none; letter-spacing: 0; color: var(--ink); white-space: nowrap; }
+.td-leak td:nth-child(2) { background: var(--ok-bg); } .td-leak td:nth-child(3) { background: var(--bad-bg, #fbe4e2); }
+.td-drill { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; counter-reset: d; }
+.td-drill div { flex: 1 1 140px; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; background: var(--deep); color: #e8eef6; border-left: 4px solid var(--gold); }
+.td-drill b { font-family: var(--font-display); font-size: 17px; } .td-drill span { font-size: 13px; color: #c6d0dc; }
+.td-flow { list-style: none; padding: 0 !important; counter-reset: f; gap: 0 !important; }
+.td-flow li { counter-increment: f; position: relative; padding: 10px 12px 10px 48px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin-bottom: 18px; }
+.td-flow li::before { content: counter(f); position: absolute; left: 10px; top: 9px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: var(--font-mono); font-weight: 600; display: grid; place-items: center; font-size: 14px; }
+.td-flow li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: -19px; color: var(--muted); font-size: 15px; line-height: 1; }
+.td-flow li.split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.td-flow li.split div { padding: 8px 10px; border-radius: 8px; background: var(--ok-bg); }
+.td-flow li.split div + div { background: var(--bad-bg, #fbe4e2); }
+@media (max-width: 560px) { .td-flow li.split { grid-template-columns: 1fr; } }
+.td-parts { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+.td-parts span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; }
+.td-parts i { font-style: normal; font-family: var(--font-mono); font-size: 12px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); }
+.td-sec:has(.td-wide) { max-width: none; } .td-sec:has(.td-wide) > :not(.td-wide) { max-width: 74ch; }
