@@ -292,21 +292,20 @@ select.st[data-v="R"]  { background: var(--bad-bg); color: var(--bad); }
   @page { size: letter; margin: 0.6in; }
 }
 
-/* ---------- Header banner (header.jpg: compass rose, topo map and the "Limitless Diving & Technical Training" title) ----------
+/* ---------- Header banner (header.jpg, 1800 × 600: compass rose and the "Limitless Diving & Technical Training" title) ----------
    The picture carries the title, so the drawn compass, title and contour lines are hidden on screen but stay
-   readable for screen readers. The banner keeps the picture's shape (1024 × 191) between 120px and 280px tall;
-   "cover" trims the sides on narrow screens so the title in the middle stays large enough to read. */
+   readable for screen readers. The whole picture is always shown (never cropped): on computers it sits in the
+   middle of a near-black bar, sized to leave room for the dive flag on the right; on phones it fills the width
+   and the flag + Admin Log in sit in the empty bottom-right corner under the title. */
 .topbar {
-  background: #0a1821 url("header.jpg") center / cover no-repeat;
-  height: clamp(120px, calc(100vw * 191 / 1024), 280px);
+  background: #01050c url("header.jpg?v=20261215") center / contain no-repeat;
+  height: clamp(130px, calc((100vw - 360px) / 3), 300px);
   padding-block: 0 !important;
 }
-/* Phones: slide the picture so the title sits left of the Admin Log in button and the dive flag. */
-@media (max-width: 560px) { .topbar { background-position: 62% center; } }
 .topbar .topo { display: none; }
 .topbar .brand { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 body::before { background: #10232f; }
-.wave { fill: #0a1821; }
+.wave { fill: #01050c; }
 
 /* Dive flag, large, with Admin Log in under it, on the right of the header. */
 .topbar .head-right {
@@ -315,7 +314,14 @@ body::before { background: #10232f; }
 }
 .topbar .head-right .flag { position: static !important; transform: none; width: clamp(64px, 11vw, 150px); }
 .topbar .head-right .admin-login { position: static !important; transform: none; }
-@media (max-width: 560px) { .topbar .head-right { right: max(10px, env(safe-area-inset-right, 0px)); } }
+@media (max-width: 560px) {
+  .topbar { height: calc(100vw / 3); background-size: 100% auto; }
+  .topbar .head-right {
+    top: auto; bottom: 5px; transform: none; right: max(8px, env(safe-area-inset-right, 0px));
+    flex-direction: row; gap: 8px;
+  }
+  .topbar .head-right .flag { width: clamp(30px, 9vw, 44px); }
+}
 
 /* ---------- email compose box (email.js) ---------- */
 .ld-email { width: min(640px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; border: 1px solid var(--line);
