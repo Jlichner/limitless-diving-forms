@@ -356,3 +356,10 @@ body::before { background: #10232f; }
 .ld-add input { flex: 1; min-width: 0; }
 .ld-alt { align-self: center; margin-left: auto; color: var(--accent); font-size: 14px; }
 .ld-email .row-actions { flex-wrap: wrap; }
+
+/* ---------- One left menu on every page (sidenav.js) ----------
+   The old top bar of links (nav.pubnav) stays in the page for older scripts but is never shown. */
+.pubnav-old { display: none !important; }
+.side-main { min-width: 0; }
+.side-main > main, .side-main > .pub { margin-top: 0; }
+@media print { .side-layout { display: block; padding: 0; } }
