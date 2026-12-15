@@ -292,13 +292,16 @@ select.st[data-v="R"]  { background: var(--bad-bg); color: var(--bad); }
   @page { size: letter; margin: 0.6in; }
 }
 
-/* ---------- Header banner (header.jpg, 1800 × 600: compass rose and the "Limitless Diving & Technical Training" title) ----------
+/* ---------- Header banner (header.webp, 1800 × 600, sides fade to transparent: compass rose and the "Limitless Diving & Technical Training" title) ----------
    The picture carries the title, so the drawn compass, title and contour lines are hidden on screen but stay
    readable for screen readers. The whole picture is always shown (never cropped): on computers it sits in the
    middle of a near-black bar, sized to leave room for the dive flag on the right; on phones it fills the width
    and the flag + Admin Log in sit in the empty bottom-right corner under the title. */
 .topbar {
-  background: #01050c url("header.jpg?v=20261215") center / contain no-repeat;
+  /* Banner on top; Jamie's neon topo-wave texture (bg-waves.jpg) fills the bar around it on wide screens. */
+  background: url("header.webp?v=20261215") center / contain no-repeat,
+              linear-gradient(rgba(1, 5, 12, .35), rgba(1, 5, 12, .35)),
+              #01050c url("bg-waves.jpg?v=20261215") center / cover no-repeat;
   height: clamp(130px, calc((100vw - 360px) / 3), 300px);
   padding-block: 0 !important;
 }
@@ -306,6 +309,15 @@ select.st[data-v="R"]  { background: var(--bad-bg); color: var(--bad); }
 .topbar .brand { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 body::before { background: #10232f; }
 .wave { fill: #01050c; }
+
+/* Dark mode: the topo-wave texture sits faintly behind the whole page (fixed, so it does not scroll). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: url("bg-waves.jpg?v=20261215") center / cover no-repeat; opacity: .35; }
+}
+:root[data-theme="dark"] body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url("bg-waves.jpg?v=20261215") center / cover no-repeat; opacity: .35; }
+@media print { body::after { display: none !important; } }
 
 /* Dive flag, large, with Admin Log in under it, on the right of the header. */
 .topbar .head-right {
