@@ -1,6 +1,6 @@
 /* Limitless Diving — Elements of tech diving: the lesson text for each tab (tech-diving.html).
    Summarised in our own words from "The Essentials of Diving: Dress for Success" by Dan MacKay (2004),
-   with notes where today's gear has moved on. Edit the words here; tech-diving.js draws the pages.
+   with notes where today's gear has moved on. The Pre dive check pages summarise NAUI (ODIGTML), TDI (START) and GUE (EDGE). Edit the words here; tech-diving.js draws the pages.
    Each page: id (used in the address, tech-diving.html#id), label (tab name), parent (for sub menus),
    title, lead, photo [file in photos/, alt text, focus], sections [[heading, html]], check [question, answer]. */
 (function () {
@@ -10,6 +10,42 @@
   const ol = (items) => `<ol>${items.map(i => `<li>${i}</li>`).join("")}</ol>`;
   const note = (t, title) => `<div class="td-note"><b>${title || "Instructor's note"}</b><p>${t}</p></div>`;
   const today = (t) => `<div class="td-note today"><b>Gear today</b><p>${t}</p></div>`;
+
+  /* Our own manifold drawing, seen from behind the tanks (the way you wear them).
+     o = { r, i, l } marks the right post, isolator or left post closed; big = labelled version; cap = caption html.
+     Blue pipes carry gas; grey dashed ones don't. A regulator is live when its post is open (its own tank always feeds its post). */
+  function manifoldFig(o) {
+    const L = 150, R = 490, Y = 150;
+    const gasL = !o.l, gasR = !o.r;              // regulators
+    const pipe = (x1, y1, x2, y2, on) => `<line class="mf-pipe${on ? " on" : ""}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+    const knob = (x, y, w, h, shut) => `<rect class="mf-knob${shut ? " shut" : ""}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`;
+    const outlet = (x, live) => `<circle class="mf-din${live ? " on" : ""}" cx="${x}" cy="92" r="15"/>`;
+    const lab = (x, y, t, a) => `<text class="mf-lab" x="${x}" y="${y}" text-anchor="${a || "middle"}">${t}</text>`;
+    const tank = (x) => `<path class="mf-tank" d="M${x - 80},320 V262 Q${x - 80},222 ${x - 30},214 H${x + 30} Q${x + 80},222 ${x + 80},262 V320"/>`;
+    const svg = `<svg viewBox="${o.big ? "0 0 640 330" : "40 60 560 260"}" role="img" aria-label="Isolator manifold seen from behind: left post, isolator, right post${o.r ? ", right post closed" : ""}${o.i ? ", isolator closed" : ""}${o.l ? ", left post closed" : ""}">
+      ${tank(L)}${tank(R)}
+      ${o.big ? lab(L, 290, "Left tank") + lab(R, 290, "Right tank") : ""}
+      <rect class="mf-body" x="${L - 22}" y="100" width="44" height="116" rx="8"/><rect class="mf-body" x="${R - 22}" y="100" width="44" height="116" rx="8"/>
+      <rect class="mf-body" x="${L + 22}" y="${Y - 13}" width="${R - L - 44}" height="26" rx="4"/>
+      <rect class="mf-body" x="294" y="118" width="52" height="64" rx="8"/>
+      ${pipe(L, 214, L, Y, true)}${pipe(R, 214, R, Y, true)}
+      ${pipe(L, Y, L, 108, gasL)}${pipe(R, Y, R, 108, gasR)}
+      ${pipe(L, Y, 312, Y, true)}${pipe(328, Y, R, Y, true)}${o.i ? "" : pipe(312, Y, 328, Y, true)}
+      ${o.i ? `<line class="mf-seat" x1="320" y1="${Y - 11}" x2="320" y2="${Y + 11}"/>` : ""}
+      ${knob(L - 82, Y - 16, 46, 32, o.l)}<rect class="mf-body" x="${L - 38}" y="${Y - 6}" width="18" height="12"/>
+      ${knob(R + 36, Y - 16, 46, 32, o.r)}<rect class="mf-body" x="${R + 20}" y="${Y - 6}" width="18" height="12"/>
+      ${knob(300, 70, 40, 46, o.i)}<rect class="mf-body" x="314" y="112" width="12" height="8"/>
+      ${outlet(L, gasL)}${outlet(R, gasR)}
+      <circle class="mf-disk" cx="${L + 22}" cy="196" r="7"/><circle class="mf-disk" cx="${R - 22}" cy="196" r="7"/>
+      ${o.big ? lab(L, 60, "Left post: necklace") + lab(R, 60, "Right post: long hose")
+        + lab(L - 59, 192, "Valve") + lab(R + 59, 192, "Valve") + lab(320, 56, "Isolator")
+        + lab(L + 34, 201, "Burst disk", "start") + lab(R - 34, 201, "Burst disk", "end")
+        + lab(232, 124, "Barrel O-rings")
+        + `<path class="mf-arrow" d="M${L + 8},206 V${Y + 4} H300"/><path class="mf-arrow" d="M${R - 8},206 V${Y + 4} H340"/>`
+        : ""}
+    </svg>`;
+    return `<figure class="td-mf${o.big ? " big" : ""}">${svg}${o.cap ? `<figcaption>${o.cap}</figcaption>` : `<figcaption>Seen from behind, the way you wear it. Blue shows the gas path: each tank's gas goes up past its post valve into the bar, so it can always cross through the isolator.</figcaption>`}</figure>`;
+  }
 
   const PAGES = [
     { id: "home", label: "Home" },
@@ -181,9 +217,31 @@
         ["In this section", `<p>Use the menu above for <a href="#manifolds">Manifolds</a>, <a href="#bands">Bands</a>, <a href="#weighting">Weighting</a> and step-by-step <a href="#assembly">Assembly</a> of a set of doubles.</p>`]],
       check: ["Why should everyone on the team dive similar tanks?", "Because your teammate's gas is your emergency supply. Matching tanks keeps gas planning simple and predictable."] },
 
-    { id: "manifolds", label: "Manifolds", parent: "tanks", title: "Manifolds",
-      lead: "The manifold joins two tanks and gives you two separate first stages. Set up right, it lets you save most of your gas when something leaks.",
+    { id: "manifolds", label: "Manifolds", parent: "tanks", title: "Manifolds and valve failures",
+      lead: "The manifold joins two tanks and gives you two separate first stages. Know how it works and what to close, and a leak costs you a dive, not your gas.",
       sections: [
+        ["The parts", `${manifoldFig({ big: true })}
+          <dl class="td-defs">
+            <dt>Manifold system</dt><dd>Everything that delivers your gas: tanks, bands, manifold and regulators.</dd>
+            <dt>Manifold</dt><dd>The metal piece itself: right post, left post and the isolator, with its three valves, burst disks and O-rings.</dd>
+            <dt>Right post</dt><dd>Where the long hose (primary) regulator attaches, with its valve, burst disk and O-rings.</dd>
+            <dt>Left post</dt><dd>The mirror image, where the necklace (backup) regulator attaches.</dd>
+            <dt>Isolator</dt><dd>The center valve and the bar that joins the two posts.</dd>
+            <dt>Valve</dt><dd>There are three. Each is a knob, a valve stem, its O-rings and a high pressure seat.</dd>
+            <dt>Regulator</dt><dd>Everything from the DIN O-ring outward.</dd>
+          </dl>
+          ${note("Right and left always mean <em>the diver's</em> right and left. The right post is the one you touch reaching back over your right shoulder with your right hand. When your teammate says \"right side\", they mean yours, not theirs.", "Which side is which")}`],
+        ["How the gas moves", `<p>Each post has a pipe that runs from its tank straight up into the bar, <b>past</b> the post valve. So closing a post valve only cuts off that post's regulator. Gas still flows from one tank to the other through the isolator. Closing the isolator is what splits your gas into two separate tanks.</p>
+          <div class="td-states">
+            ${manifoldFig({ cap: "<b>All open.</b> Both regulators breathe from both tanks." })}
+            ${manifoldFig({ r: 1, cap: "<b>Right post closed.</b> The long hose is dead, but the necklace still has all your gas." })}
+            ${manifoldFig({ i: 1, cap: "<b>Isolator closed.</b> Each regulator only has its own tank." })}
+            ${manifoldFig({ r: 1, i: 1, cap: "<b>Right post and isolator closed.</b> A right side leak can only drain the right tank. The left tank is safe." })}
+          </div>
+          ${ul([
+            "The left side works and fails exactly like the right side, just mirrored.",
+            "For diving, every valve is turned all the way open (counterclockwise), but <b>never cranked hard</b>. A valve jammed open is very hard to shut underwater, where you have almost no leverage.",
+            "<b>The isolator's weak spot:</b> the isolator seat can only seal one side of the bar. If the isolator's own stem O-ring fails, closing it saves the tank on the sealed side, and the other side keeps leaking. Which side is sealed depends on the maker. The only way to know for sure is to take the stem out and look at which side the seat closes, viewed from behind the tanks. Ask us and we'll check yours in the shop."])}`],
         ["What to look for", ul([
           "A simple <b>isolator manifold</b>: two posts and a center isolator valve.",
           "DIN outlets rated to 300 bar.",
@@ -191,10 +249,86 @@
           "Dual (twin barrel) O-rings on the isolator, so it can move a little under pressure and still seal.",
           "Skip older friction-sealed metal bushing designs. They're fragile and fussy to set up."])],
         ["Why an isolator?", `<p>Some divers use two separate tanks, or a straight bar with no isolator. The diving community has settled on the isolated manifold. Yes, the isolator adds a few possible leak points, but being able to shut it and keep half your gas when a post or regulator fails is worth far more.</p>`],
-        ["Know your valves", `<p>The safest manifold in the world doesn't help if you can't reach the valves or don't know what to do with them. Get proper training in the failures and the shutdown drill, make sure your suit and harness let you reach both posts, and practice regularly. Knowing you have the right valve setup without the skill to use it just breeds overconfidence.</p>
-          ${note("We drill valve shutdowns on every tech class, starting on land. Expect to do them until you can do them without thinking, in the dark, in gloves.")}`]],
-      check: ["Left post regulator is free flowing. What do you close first?", "Follow the drill you trained: in most cases close the left post to stop the loss, then confirm the right side is good. Practice the full shutdown with your instructor."] },
-
+        ["Most leaks aren't the manifold", `<p>By far the most common problems are at the regulators: a free flow, a first stage O-ring that has unseated, or a loose or damaged hose. Real manifold failures are rarer, and the biggest cause is skipped maintenance. A manifold is full of moving O-rings under very high pressure, so have it serviced on the same schedule as your regulators.</p>
+          <p><b>Three rules for any leak:</b></p>
+          ${ol([
+            "<b>Never work on a regulator or hose while it's pressurized.</b> You'll cut the O-ring and turn a fixable problem into one that isn't.",
+            "<b>Take the time to think.</b> A rushed teammate can shut down both of your regulators. Always find out which regulator you're breathing before touching a valve.",
+            "<b>Purge before you breathe it.</b> Check any regulator works before you put it in your mouth."])}`],
+        ["Where's the leak?", `<p>Underwater you only need to answer two questions: <b>which side</b>, and <b>do the bubbles stop when that post is closed?</b> A teammate tells you the side with a tap on that shoulder or arm and the \"broken\" signal. The bubbles tell you the rest.</p>
+          <div class="td-table"><table class="td-leak">
+            <thead><tr><th></th><th>Bubbles stop when the post is closed</th><th>Bubbles keep going</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Right side</th><td><b>Right regulator.</b> Maybe fixable: an unseated first stage O-ring or loose hose. Not fixable: blown hose, blown O-ring, free flow.</td><td><b>Right side of the manifold.</b> Burst disk, tank neck O-ring, barrel O-ring or the valve. Never fixable underwater. Close the isolator.</td></tr>
+            <tr><th scope="row">Left side</th><td><b>Left regulator.</b> Same list as the right.</td><td><b>Left side of the manifold.</b> Same list as the right. Close the isolator.</td></tr>
+            </tbody></table></div>
+          <p>A regulator problem, once handled, is bubble free. A manifold problem will keep bubbling until the tank on that side is empty. That's why closing the isolator matters: it saves the other half.</p>`],
+        ["When it happens: your moves", `<ol class="td-flow">
+            <li><b>Signal your team</b> and work out which side the leak is on. Not sure? Start on the right.</li>
+            <li><b>Close that post.</b></li>
+            <li><b>Purge it or breathe it dry</b>, switch to the other regulator if you need to, and clip off the dead one.</li>
+            <li><b>Stop and listen.</b></li>
+            <li class="split"><div><b>Bubbles stopped:</b> it's that regulator. Call your teammate in to look, and keep your awareness up.</div><div><b>Still bubbling:</b> they won't stop now. <b>Close the isolator</b> to save the other tank, and call your teammate in.</div></li>
+            <li><b>Flow check</b> what you have left, check your gas, and decide with the team. Any manifold failure, or losing a regulator for good, ends the dive.</li>
+          </ol>
+          <p>Even if you guessed the wrong side, you've now protected half your gas. Your teammate will find the real problem and get you back on the good post. If you've done your valve drills and planned your gas properly, there's enough gas to get out.</p>`],
+        ["Your teammate's moves", `${ol([
+            "Move in to the diver the way the site allows, <b>ready to donate</b>, and stay aware of everything else.",
+            "Watch while they work through it. Pay attention and you'll usually know the problem before they ask.",
+            "When called in, <b>trace the hose from their mouth back to the manifold</b> so you know which regulator they're breathing.",
+            "Check where the isolator and the other post valve are set.",
+            "Then troubleshoot: open the closed post slowly, look for bubbles, fix what can be fixed (depressurize first), and tap their shoulder on that side with the \"broken\" signal if it can't be fixed."])}
+          ${note("A diver has a left side leak, closes the right post and the isolator, and ends up breathing the necklace, which is leaking at the DIN wheel. The teammate swims in, sees the leaking left regulator, and shuts the left post. Now the diver has nothing to breathe. Never touch the valve feeding the regulator in their mouth until you've traced it.", "Why you trace the hose first")}`],
+        ["Each failure, start to finish", `<div class="td-table td-wide"><table>
+            <thead><tr><th>Failure</th><th>You</th><th>Teammate</th><th>You lose</th><th>Dive</th></tr></thead>
+            <tbody>
+            <tr><td><b>Right regulator, fixable</b><br><span class="hint">unseated O-ring, loose hose</span></td><td>Close right post, breathe the long hose dry, switch to the necklace, clip off the long hose.</td><td>Opens right post slowly. Bubbles? Closes it, purges, reseats or tightens, repressurizes. Shows you a good purge.</td><td>Nothing</td><td>Switch back, flow check, check gas. Can continue.</td></tr>
+            <tr><td><b>Right regulator, not fixable</b><br><span class="hint">blown hose or O-ring, free flow</span></td><td>Same as above.</td><td>Opens slowly, confirms it can't be fixed, closes it again, taps your right shoulder, \"broken\".</td><td>Long hose</td><td>Flow check. End the dive.</td></tr>
+            <tr><td><b>Right side of manifold</b><br><span class="hint">burst disk, neck or barrel O-ring, valve</span></td><td>Close right post, switch to the necklace. Still bubbling: close the isolator.</td><td>Checks the isolator is fully closed, confirms, taps your right shoulder.</td><td>Long hose and the right tank's gas</td><td>Flow check. End the dive. It bubbles until the right tank is empty.</td></tr>
+            <tr><td><b>Left regulator, fixable</b></td><td>Move your light to a temporary hold, close left post, purge the necklace.</td><td>Opens left post slowly, fixes as on the right, shows you a good purge.</td><td>Nothing</td><td>Flow check, check gas. Can continue.</td></tr>
+            <tr><td><b>Left regulator, not fixable</b></td><td>Same as above.</td><td>Confirms, closes left post, taps your left shoulder.</td><td>Necklace, SPG, drysuit inflator</td><td>Flow check. End the dive.</td></tr>
+            <tr><td><b>Left side of manifold</b></td><td>Close left post. Still bubbling: close the isolator.</td><td>Checks the isolator, confirms, taps your left shoulder.</td><td>Necklace, SPG, drysuit inflator and the left tank's gas</td><td>Flow check. End the dive.</td></tr>
+            <tr><td><b>Wrong side guessed</b></td><td>You closed one post and the isolator and it's still bubbling.</td><td>Confirms the leak is on the other side, opens the post you closed, purges that regulator and has you switch to it. Then handles the real failure as above and reopens the isolator if the manifold is fine.</td><td>Depends on the real failure</td><td>Flow check. End the dive.</td></tr>
+            <tr><td><b>No idea where it's coming from</b></td><td colspan="4">Start with the right regulator drill and work through it until the problem is found and handled.</td></tr>
+            </tbody></table></div>
+          ${note("What hangs off each post decides what you lose. On our rig the wing inflator runs from the left post (see <a href=\"#regulators\">Regulators</a>). Some teams, GUE included, run it from the right post, so they lose wing inflation with the right side instead. Know your own rig.", "Check your hoses")}`],
+        ["The valve drill (doubles)", `<p>The drill proves every valve is where it should be, that both regulators work, and that you can actually reach and turn every valve. Get your buoyancy and trim solid first. Signal a teammate to watch you; they get ready to donate and give you an OK.</p>
+          <div class="td-drill">
+            <div><b>Right post</b><span>close · purge · open</span></div>
+            <div><b>Isolator</b><span>close · open</span></div>
+            <div><b>Left post</b><span>close · purge · open</span></div>
+            <div><b>Flow check</b><span>everything you carry</span></div>
+          </div>
+          ${ol([
+            "Purge the necklace so you know you have somewhere to go.",
+            "Right hand back: close the right post, signaling the team with your light.",
+            "Breathe the long hose until it's empty, then take it out with your right hand and put the necklace in with your left.",
+            "Clip the long hose to your right chest D-ring. Pause.",
+            "Right hand back: open the right post all the way.",
+            "Unclip the long hose, swap it back into your mouth. Pause.",
+            "Right hand back: close the isolator while signaling with your light, then open it again. Pause.",
+            "Move your light to a temporary hold in your right hand and signal. Left hand back: close the left post.",
+            "Purge the necklace until it's empty.",
+            "Left hand back: open the left post all the way, and purge the necklace to make sure it works.",
+            "Light back to your left hand.",
+            "Flow check everything, including stages, deco and drysuit bottles, and signal OK."])}
+          <p>Right to left, every time. Go slowly at first: being right matters more than being fast. As a guide, aim for under three minutes at a recreational level, two minutes in early tech and cave training, and a minute or less once you're an experienced tech or cave diver. Practice on land too. A few minutes in the garage with your doubles on a bench is the cheapest training time you'll ever get.</p>`],
+        ["The valve drill (single tank)", `<p>With a single tank you only have one gas source, so <b>never close the valve</b>. The drill shows you can find and turn it if it ever gets rolled shut. With a teammate watching and ready to donate: reach back with your right hand, find the valve, move it a little to show you can work it (without closing it), then flow check. There's no time target, but be quick about it. If it ever does get shut, you'll want it open fast.</p>`],
+        ["Flow checks and awareness", `<p><b>Flow check</b> (reach back and confirm every valve is fully open):</p>
+          ${ul(["Before the dive", "After S-drills and valve drills", "On a tech dive: when you reach the bottom, about every five minutes, and around the middle of the dive", "Any time your valves hit something solid, like a ceiling, a wreck or a teammate", "Any time you just want to be sure"])}
+          ${ul([
+            "<b>Roll-off:</b> after you donate your long hose, or if your primary suddenly gets hard to breathe, think \"has my post been rolled shut?\"",
+            "<b>Isolator:</b> if your SPG isn't dropping as you breathe, your isolator may be closed and you're draining one tank."])}`],
+        ["Inside a post valve", `<p>You don't need to rebuild your own manifold, but knowing the parts helps you understand what failed. From the knob down:</p>
+          <div class="td-parts">${["Spring retaining nut", "Spring", "Knob (handwheel)", "Washer", "Valve stem nut", "Valve stem nut O-ring", "Thick Teflon bushing", "Valve stem", "Split bushing", "Valve stem O-ring", "Valve seat", "Valve body", "Burst disk, washer and vented cap nut", "Tank neck O-ring", "Dip tube"].map((t, n) => `<span><i>${n + 1}</i>${t}</span>`).join("")}</div>
+          <p>The isolator has the same valve parts plus the <b>barrel O-rings</b> and <b>locking nuts</b> where the bar meets each post.</p>
+          ${ul([
+            "Parts often look interchangeable between makers. Only use the parts the manufacturer specifies. A scuba tank holds an enormous amount of energy.",
+            "<b>Burst disks:</b> some have the disk built into the cap nut. Others use a separate copper disk under a vented nut, which is cheaper to replace and lets you change the rating. Either way, <b>always replace a blown disk with one rated for that tank</b>. The wrong rating can injure or kill.",
+            "Some valve stems have a shoulder that protects the stem O-ring with a split bushing. Stems without it skip the split bushing."])}
+          ${note("We drill valve shutdowns on every tech class, starting on land. Expect to do them until you can do them without thinking, in the dark, in gloves.")}
+          <p class="hint">Adapted in our own words from GUE's <i>Valve Manual: Valve Failure Identification and Resolution</i> by Dan MacKay (Global Underwater Explorers, 2011). Diagrams are our own.</p>`]],
+      check: ["Your left post is bubbling. You close the left post and it's still bubbling. What now?", "Close the isolator to save the right tank, stay on the long hose, and call your teammate in. It's a left side manifold failure: flow check and end the dive."] },
     { id: "bands", label: "Bands", parent: "tanks", title: "Tank bands",
       lead: "The bands, not the manifold, hold your doubles together. They also give the backplate its mounting bolts.",
       sections: [
@@ -367,7 +501,244 @@
           "<b>A third spool</b> (100 feet) for the large SMB or general use, if the dive calls for it."])],
         ["When is a spool too big?", `<p>Past 100 feet, spools get bulky. If the job needs more line than that, carry a primary reel. Bigger spools (like 150 feet) are best kept for overhead environments.</p>
           ${note("The middle of a silt-out isn't the time to find out your safety spool is in the wrong pocket. Put it in the same place every single dive.")}`]],
-      check: ["Which pocket holds your safety spool, and when do you use it?", "The left pocket. Only in an emergency, like a lost line or lost buddy search."] }
+      check: ["Which pocket holds your safety spool, and when do you use it?", "The left pocket. Only in an emergency, like a lost line or lost buddy search."] },
+    { id: "predive", label: "Pre dive check", title: "Pre dive check",
+      lead: "The last line of defense. A short, spoken routine the whole team runs before every dive, so a closed valve, a trapped hose or a fuzzy plan gets caught on the surface and not at depth.",
+      photo: ["bubble-ring", "Diver blowing a bubble ring", "50% 50%"],
+      sections: [
+        ["Why we do it every time", `<p>Most dive accidents start with a small problem that somebody took underwater: a valve left closed, a long hose trapped under a drysuit hose, a teammate who thought the plan was something else. A pre dive check is a fixed script, said out loud, in the same order every time. Because it's the same every dive, it's fast, and anything missing stands out.</p>
+          <p>Every agency has its own version. They all cover the same three things: <b>the plan</b> (what are we doing and what are the limits), <b>the gas</b> (how much, what mix, when do we turn) and <b>the gear</b> (is it all there, on, and working).</p>`],
+        ["Three versions, side by side", `<div class="td-table"><table>
+          <thead><tr><th>Agency</th><th>Memory aid</th><th>Best for</th></tr></thead>
+          <tbody>
+          <tr><td><a href="#predive-naui">NAUI</a></td><td><b>ODIGTML</b>: On DECO I Go Through My Life</td><td>Planning the dive as a team, from a reef dive to a deep deco dive</td></tr>
+          <tr><td><a href="#predive-tdi">TDI</a></td><td><b>START</b>: S drill, Team, Air, Route, Tables</td><td>A quick buddy check right before you get in</td></tr>
+          <tr><td><a href="#predive-gue">GUE</a></td><td><b>GUE EDGE</b> plus the pre-dive sequence</td><td>A full team check, head to toe, ending with the long hose</td></tr>
+          </tbody></table></div>`],
+        ["How we run it", `${ol([
+          "Plan the dive with <b>ODIGTML</b> before you gear up, and write it in your <a href=\"#wetnotes\">wet notes</a>.",
+          "Open your valves and check the gas as you dress.",
+          "At the water, the team leader runs <b>EDGE</b>: goals, team roles, equipment match, exposure, deco, gas, environment.",
+          "In the water: breathe both regulators, bubble check, then the long hose (S drill) last.",
+          "Anyone can call the dive, any time, for any reason. No questions asked."])}
+          ${note("It feels slow the first few times. With practice the whole thing takes two or three minutes, and it's the same whether the dive is 30 feet on a reef or 200 feet on a wreck.")}`]],
+      check: ["What three things does every agency's pre dive check cover?", "The plan, the gas and the gear."] },
+
+    { id: "predive-naui", label: "NAUI", parent: "predive", title: "NAUI: On DECO I Go Through My Life",
+      lead: "ODIGTML is NAUI's dive planning checklist. It takes a minute or two, works at every level from your first open water dive to trimix, and it's worth saying out loud before every dive.",
+      sections: [
+        ["The letters", `<div class="td-table"><table>
+          <thead><tr><th>Letter</th><th>What the team agrees on</th></tr></thead>
+          <tbody>
+          <tr><td class="td-letter">O<small>Oxygen</small></td><td>Where is everyone's CNS oxygen clock? On a simple no-deco dive it rarely matters. On nitrox, deco and rebreather dives it's critical. Check the oxygen exposure table.</td></tr>
+          <tr><td class="td-letter">D<small>Decompression</small></td><td>Which gas, the maximum operating depth for each gas, and what deco you expect at the planned depth. On recreational dives, talk about your computers and make sure everyone knows how theirs works.</td></tr>
+          <tr><td class="td-letter">I<small>Inert gas narcosis</small></td><td>How narced will the team be at the planned depth? Set the max depth for the diver most likely to be affected, and make sure newer divers know what narcosis feels like and what to do about it.</td></tr>
+          <tr><td class="td-letter">G<small>Gas management</small></td><td>Know each diver's RMV (surface breathing rate). Plan the whole team on the <b>highest</b> RMV. Agree on one turn rule: thirds for tech dives, or half plus 200 psi for recreational no-deco dives. Anyone can turn the dive, and nobody argues.</td></tr>
+          <tr><td class="td-letter">T<small>Thermal</small></td><td>What exposure protection do you need for the whole run time, at the coldest water you'll see? Long deco hangs get cold. See <a href="#exposure">Exposure</a>.</td></tr>
+          <tr><td class="td-letter">M<small>Mission</small></td><td>What are we doing? Fish watching at 30 feet or mapping a cave, everyone shares the same goal. Different goals split teams up.</td></tr>
+          <tr><td class="td-letter">L<small>Logistics</small></td><td>Entry and exit points, stage bottles, boat or shore support, the nearest chamber. Sort it out before the day.</td></tr>
+          </tbody></table></div>`],
+        ["Working out gas with RMV", `<p>Your RMV is how much gas you breathe in a minute at the surface. Multiply it by the pressure (in ATA) at your depth to get what you'll breathe down there. Plan the team as if everyone breathes as fast as the hungriest diver. The <a href="nitrox.html">Nitrox</a> and <a href="diving-physics.html">Diving physics</a> pages show how depth changes pressure.</p>`],
+        ["Knowing when to say no", `<p>After all that planning it's tempting to push on when something feels off. Don't. Every diver on the team should know they can end the dive at any time, for any reason, and nobody will question it. No wreck, cave or reef is worth getting hurt over.</p>`],
+        ["", `<p class="hint">Mnemonic from Terrence Tysall, NAUI Director of Training, as described in NAUI's article "On DECO I Go Through My Life". Summarised in our own words.</p>`]],
+      check: ["Your team's RMVs are 0.5, 0.6 and 0.8 cubic feet a minute. Which one do you plan the gas on?", "0.8. Plan the whole team on the highest RMV."] },
+
+    { id: "predive-tdi", label: "TDI", parent: "predive", title: "TDI: START",
+      lead: "START is TDI's quick team check, run right before you get in the water. Five letters, one minute, nothing missed.",
+      sections: [
+        ["The letters", `<div class="td-table"><table>
+          <thead><tr><th>Letter</th><th>What you check</th></tr></thead>
+          <tbody>
+          <tr><td class="td-letter">S<small>S drill</small></td><td>Out of air drill and bubble check. Each diver deploys the long hose so the team sees it comes free, then the team checks each other for leaks.</td></tr>
+          <tr><td class="td-letter">T<small>Team</small></td><td>Equipment checks. Every diver checks their own gear and their teammates' gear: valves, regulators, inflators, lights, cutting tools.</td></tr>
+          <tr><td class="td-letter">A<small>Air</small></td><td>Gas matching. Say your starting pressure and your mix, and agree on turn pressures and minimum gas so everyone's plan works for the whole team.</td></tr>
+          <tr><td class="td-letter">R<small>Route</small></td><td>Entry and exit, and the plan underwater: where you go, in what order, and how you get back.</td></tr>
+          <tr><td class="td-letter">T<small>Tables</small></td><td>Depth and time: max depth, bottom time, and any deco stops.</td></tr>
+          </tbody></table></div>`],
+        ["Make it stick", `<p>START is short on purpose so nobody skips it. Say it out loud as a team, with every diver answering for themselves. If any letter gets a "hmm, not sure," stop and sort it out before you get wet.</p>
+          ${note("START is the quick version. For a deco or overhead dive, plan with ODIGTML first, then run START (or EDGE) at the water.")}`]],
+      check: ["What does the A in START stand for, and what do you actually check?", "Air: gas matching. Each diver states starting pressure and mix, and the team agrees on turn pressure and minimum gas."] },
+
+    { id: "predive-gue", label: "GUE", parent: "predive", title: "GUE: EDGE and the pre-dive sequence",
+      lead: "GUE runs the same sequence before every dive, led by the team leader with everyone answering. It finishes with three checks in a fixed order: flow, bubbles, long hose.",
+      sections: [
+        ["Before you start", `<p>Gear assembled, tanks filled and analyzed, and the analysis sticker filled in.</p>`],
+        ["The pre-dive sequence", `${ol([
+          "Open the tank valve(s) all the way. On doubles, remember one outside valve turns the opposite way, and the isolator must be open. Check your SPG against the pressure you expect and the analysis sticker. If they don't match, find out why.",
+          "Drysuit: zipper fully closed, pocket contents in place.",
+          "Put on your rig and tighten the harness.",
+          "Put on the rest: necklace regulator, drysuit inflator hose. Tuck the primary light cord under the harness and clip the light head to the right chest D-ring.",
+          "Route the long hose across your chest and around your neck. Clip the second stage to the right chest D-ring and tuck away the extra hose.",
+          "Run <b>EDGE</b> with the team (on land, or at the surface if conditions allow).",
+          "Get in the water.",
+          "Bubble check. If waves or current make it unsafe at the surface, do it at a shallow depth on the way down.",
+          "Modified S drill: show the long hose is free. Always last.",
+          "Start the dive."])}`],
+        ["GUE EDGE", `<div class="td-table"><table>
+          <thead><tr><th>Letter</th><th>What's said</th></tr></thead>
+          <tbody>
+          <tr><td class="td-letter">G<small>Goals</small></td><td>The team leader repeats the goal in one line: "fun dive on the wreck" or "training dive 1, buoyancy and trim". A reminder, not a planning session.</td></tr>
+          <tr><td class="td-letter">U<small>Unified team</small></td><td>Who does what: team leader and navigation, deco leader, who shoots the SMB.</td></tr>
+          <tr><td class="td-letter">E<small>Equipment match</small></td><td>Flow check, then a head to toe check of every diver's gear (below). Each diver states their gas and starting pressure.</td></tr>
+          <tr><td class="td-letter">E<small>Exposure</small></td><td>Planned depth and bottom time: "100 feet for 20 minutes." The team confirms.</td></tr>
+          <tr><td class="td-letter">D<small>Decompression</small></td><td>The ascent profile: "minimum deco ascent, first stop at 50 feet."</td></tr>
+          <tr><td class="td-letter">G<small>Gas</small></td><td>Gas strategy (all usable, halves or thirds), minimum gas and turn pressures: "all usable, minimum gas 700 psi."</td></tr>
+          <tr><td class="td-letter">E<small>Environment</small></td><td>Anything that could cause trouble: boats, entanglement, visibility, current, marine life, temperature changes.</td></tr>
+          </tbody></table></div>`],
+        ["The equipment match, head to toe", `<p>Because every diver's rig is set up the same way, your teammates look like a mirror image of you, and anything missing or out of place jumps out. Touch every item as you call it. Work down your body one row at a time, right to left.</p>
+          ${ol([
+            "<b>Flow check first.</b> Every valve fully open, including stages and drysuit bottle. Turn each one a little to prove it isn't stuck and that you can reach it.",
+            "<b>Mask, hood, gloves.</b> Strap secure, mask seals clear of the hood.",
+            "<b>Primary regulator.</b> Unclip, purge, breathe it, clip it back to the right D-ring.",
+            "<b>Backup regulator.</b> Purge and breathe it.",
+            "<b>Chest row, right to left.</b> Computer on the right wrist. Right chest D-ring: backup light, primary light (switch it on and off), primary regulator clipped. Drysuit inflator (test it). Left chest D-ring: wing inflate and deflate, rear dump, press both elbows into the wing to check it holds air; backup light. Drysuit dump fully open. Compass on the left wrist.",
+            "<b>Waist row.</b> Light canister locked on the waistband and its switch reachable. Weights. Belt buckle closed. Crotch strap threaded, D-rings reachable. Cutting tools. SPG on the left hip D-ring: say your gas, \"I have 3000 psi of 32%.\" Unclip it and clip it back.",
+            "<b>Pockets.</b> Say what's in each pocket. The whole team should know.",
+            "<b>Fins</b> on, or at hand if you're on land.",
+            "<b>Mission gear:</b> reels, stages, cameras."])}
+          ${note("Our team keeps the safety spool and backup mask in the left pocket and the SMB and wet notes in the right (see <a href=\"#gear\">Gear</a>). GUE's own guide puts safety items on the right. Either works. What matters is that the whole team does it the same way.")}`],
+        ["The three checks, in order", `<div class="td-table"><table>
+          <thead><tr><th>Check</th><th>Why it's in this spot</th></tr></thead>
+          <tbody>
+          <tr><td><b>1. Flow check</b></td><td>First. No point looking for bubbles or testing gear if the tank is closed. Done after assembly, again before putting the rig on, and again at the start of EDGE. A boat hand can close a valve without you knowing.</td></tr>
+          <tr><td><b>2. Bubble check</b></td><td>After every valve has been touched. Face your teammate with arms open, then turn to show your left side. At the surface, roll onto your back to sink the valves. In 20 to 30 feet, lean forward and drop your head. Look at valves, first and second stages, hose ends, inflators and SPGs. 20 to 30 seconds a diver.</td></tr>
+          <tr><td><b>3. Modified S drill</b></td><td>Last, because almost anything you do before it (like plugging in a drysuit hose) can trap the long hose. Unclip the long hose, hold it out with both hands, show your right shoulder so the team sees it runs free, then stow it. If you start on a deco bottle, clip the primary back to the right D-ring.</td></tr>
+          </tbody></table></div>
+          ${note("Found a leak? Fix it. Never take a problem underwater that you could have solved on the surface. It won't fix itself down there.", "Golden rule")}`],
+        ["", `<p class="hint">Summarised in our own words from <i>GUE Pre-Dive Sequence</i>, Global Underwater Explorers (gue.com).</p>`]],
+      check: ["Why is the S drill (long hose check) always the last check?", "Anything you do before it, like connecting a drysuit hose, can trap the long hose. Checking it last proves it's free when you start the dive."] },
+
+    { id: "gas", label: "Gas management", title: "Gas management",
+      lead: "Know how much gas you have, how fast you use it and how much your team needs to get home. Then plan the dive so you never touch that last part.",
+      photo: ["bubble-ring", "Diver blowing a bubble ring, seen from below against the light", "50% 45%"],
+      sections: [
+        ["Four words to know", `<div class="td-table"><table>
+          <thead><tr><th>Term</th><th>What it means</th></tr></thead>
+          <tbody>
+          <tr><td><b>SCR</b><br>Surface consumption rate</td><td>How many cubic feet of gas you breathe in one minute at the surface (1 ATA). Other agencies call it SAC or RMV.</td></tr>
+          <tr><td><b>MG</b><br>Minimum gas</td><td>The gas two divers need to get from the bottom to the surface (or the next gas source) while sharing one supply. It is never planned to be used.</td></tr>
+          <tr><td><b>UG</b><br>Usable gas</td><td>What's left for the working part of the dive. <b>Usable gas = fill pressure − minimum gas.</b></td></tr>
+          <tr><td><b>TP</b><br>Turn pressure</td><td>The SPG reading at which you turn the dive. It changes with the site and the plan.</td></tr>
+          </tbody></table></div>`],
+        ["PSI is not gas, cubic feet are", `<p>A pressure gauge tells you how full a tank is, not how much gas is in it. 1,000 psi in an AL40 is about 10 cubic feet; 1,000 psi in a set of LP 104 doubles is about 80. To plan with a teammate who dives different tanks, you have to talk in cubic feet. The <b>tank factor (TF)</b> makes that easy: it's the cubic feet in the tank for every 100 psi.</p>
+          <div class="td-table"><table>
+          <thead><tr><th>Tank</th><th>TF single</th><th>TF doubles</th></tr></thead>
+          <tbody>
+          <tr><td>AL 40</td><td>1</td><td>2</td></tr>
+          <tr><td>AL 80</td><td>2.5</td><td>5</td></tr>
+          <tr><td>LP 85 / HP 100</td><td>3</td><td>6</td></tr>
+          <tr><td>LP 95 / HP 120 / HP 130</td><td>3.5</td><td>7</td></tr>
+          <tr><td>LP 104</td><td>4</td><td>8</td></tr>
+          </tbody></table></div>
+          <p>These are rounded on purpose, so the math works in your head. To make your own: <b>TF = tank volume ÷ rated pressure × 100</b>. An AL80 is 80 ÷ 3000 × 100 ≈ 2.5.</p>`],
+        ["The two conversions", `${ul([
+          "<b>psi → cubic feet:</b> pressure ÷ 100 × TF. An AL80 at 2,500 psi: 25 × 2.5 = 62.5 ft³.",
+          "<b>cubic feet → psi:</b> volume ÷ TF × 100. 60 ft³ in an AL80: 60 ÷ 2.5 × 100 = 2,400 psi."])}
+          ${note("Every number on these pages starts here. If you can do these two conversions quickly in your head, the rest of gas planning is just multiplication.")}`],
+        ["In this section", `<p>Work through <a href="#gasuse">Gas use (SCR)</a>, then <a href="#mingas">Minimum gas</a>, then <a href="#turn">Turn pressure</a>, which has a calculator to check your own plans.</p>`]],
+      check: ["How many cubic feet are in an AL80 at 1,800 psi?", "45 ft³. 1,800 ÷ 100 = 18, and 18 × 2.5 = 45."] },
+
+    { id: "gasuse", label: "Gas use (SCR)", parent: "gas", title: "Gas use: your SCR",
+      lead: "Your surface consumption rate turns 'I think I have enough' into a number. Measure yours, then use it to plan, and to check yourself during the dive.",
+      sections: [
+        ["Work out your SCR", `<p><b>SCR = gas used (ft³) ÷ (minutes × average ATA)</b></p>
+          ${ol([
+            "Turn the psi you used into cubic feet. You used 2,500 psi from an AL80: 25 × 2.5 ≈ 62 ft³.",
+            "Divide by the time and the average pressure. 30 minutes at an average depth of 60 feet (3 ATA): 62 ÷ (30 × 3) ≈ <b>0.68 ft³/min</b>."])}
+          <p>Use the average depth from your computer, not the max. Measure it on a few normal, relaxed dives and keep a note of it in your wet notes.</p>`],
+        ["The planning number: 0.75", `<p>GUE plans with an SCR of <b>0.75 ft³/min</b> for a trained diver with solid skills. It's a good round number to plan with until you know your own. If yours is higher, use yours. Cold water, current, a heavy swim, task loading and stress all push it up.</p>
+          ${note("When something goes wrong your breathing rate can double or triple. That's why minimum gas is planned for two stressed divers, not two relaxed ones. TDI asks for at least 1 ft³/min when planning rebreather bailout gas for the same reason.")}`],
+        ["How long will my gas last?", `${ol([
+            "Turn your usable gas into cubic feet. AL80 with 2,200 psi usable: 22 × 2.5 = 55 ft³.",
+            "Divide by SCR × ATA at depth. At an average of 80 feet (3.5 ATA): 55 ÷ (0.75 × 3.5) ≈ <b>20 minutes</b>."])}`],
+        ["Track it as you dive", `<p>Check your gas every few minutes (1 to 5) and compare it with what you expected. You'll spot a leak, a free flow or a teammate breathing hard early, and you'll know before the turn pressure arrives whether the plan still works.</p>
+          <div class="td-table"><table>
+          <thead><tr><th>Depth</th><th>ATA</th><th>ft³/min</th><th>psi/min LP 104</th><th>psi/min doubles LP 104</th></tr></thead>
+          <tbody>
+          <tr><td>Surface</td><td>1</td><td>0.75</td><td>about 20</td><td>about 10</td></tr>
+          <tr><td>30 ft</td><td>2</td><td>1.5</td><td>about 40</td><td>about 20</td></tr>
+          <tr><td>70 ft</td><td>3</td><td>2.25</td><td>about 60</td><td>about 30</td></tr>
+          <tr><td>100 ft</td><td>4</td><td>3</td><td>about 80</td><td>about 40</td></tr>
+          </tbody></table></div>
+          <p class="hint">Rounded up from the 0.75 ft³/min planning SCR. ATA here is rounded to the nearest whole number (about 33 feet each).</p>`]],
+      check: ["You used 1,500 psi from an AL80 in 25 minutes at an average of 66 feet. What's your SCR?", "0.5 ft³/min. 1,500 psi = 37.5 ft³. 66 feet is 3 ATA, so 37.5 ÷ (25 × 3) = 0.5."] },
+
+    { id: "mingas", label: "Minimum gas", parent: "gas", title: "Minimum gas",
+      lead: "Minimum gas is your team's lifeline: enough for two divers to share one supply all the way up. Reach it and the dive is over. No discussion.",
+      photo: ["dpv-line", "Diver in doubles swimming over a weedy bottom along a line", "50% 50%"],
+      sections: [
+        ["What it covers", `${ul([
+            "The worst case: one diver is out of gas at the deepest, furthest point, and the team shares one supply to the surface or the first available gas.",
+            "Both divers are breathing hard because they're stressed.",
+            "Once anyone on the team reaches minimum gas, the only option is to call the dive and go up."])}
+          <p>Minimum gas is an estimate, not a guarantee. Add more for less training or experience, a harder profile, unfamiliar gear, cold, current or poor visibility. And <b>never less than 500 psi</b>, because SPGs aren't perfectly accurate.</p>`],
+        ["The CAT formula", `<p><b>Minimum gas = C × A × T</b></p>
+          <div class="td-table"><table>
+          <thead><tr><th></th><th>What</th><th>How</th></tr></thead>
+          <tbody>
+          <tr><td><b>C</b></td><td>Consumption</td><td>Two divers sharing: SCR × 2. With 0.75, that's <b>1.5 ft³/min</b>.</td></tr>
+          <tr><td><b>A</b></td><td>Average pressure</td><td>(ATA at max depth + 1 ATA at the surface) ÷ 2.</td></tr>
+          <tr><td><b>T</b></td><td>Time</td><td>Ascent at no slower than 10 ft/min on average, <b>plus at least 1 minute</b> to sort out the problem at the bottom.</td></tr>
+          </tbody></table></div>`],
+        ["Worked example: 100 feet", `${ol([
+            "C = 0.75 × 2 = 1.5 ft³/min",
+            "A = (4 ATA + 1 ATA) ÷ 2 = 2.5 ATA",
+            "T = 100 ÷ 10 + 1 = 11 minutes",
+            "MG = 1.5 × 2.5 × 11 ≈ <b>41 ft³</b>",
+            "In an AL80: 41 ÷ 2.5 × 100 = 1,640 psi, rounded up to <b>1,700 psi</b>"])}
+          ${note("A 1,700 psi reserve in a single AL80 surprises most students. It's the honest cost of getting two people up from 100 feet on one tank. It's also why tech divers move to bigger tanks and doubles.")}`],
+        ["Quick table", `<div class="td-table"><table>
+          <thead><tr><th>Max depth</th><th>C × A × T</th><th>MG volume</th><th>AL80 (rounded up)</th></tr></thead>
+          <tbody>
+          <tr><td>30 ft</td><td>1.5 × 1.5 × 4</td><td>9 ft³</td><td>360 → <b>500 psi</b> (the floor)</td></tr>
+          <tr><td>60 ft</td><td>1.5 × 2 × 7</td><td>21 ft³</td><td>840 → <b>900 psi</b></td></tr>
+          <tr><td>100 ft</td><td>1.5 × 2.5 × 11</td><td>41 ft³</td><td>1,640 → <b>1,700 psi</b></td></tr>
+          </tbody></table></div>
+          <p>Always round up to the next 100 psi, and never go below 500 psi.</p>`]],
+      check: ["What's the minimum gas for 60 feet in an AL80?", "900 psi. C 1.5 × A 2 × T 7 = 21 ft³. 21 ÷ 2.5 × 100 = 840, rounded up to 900."] },
+
+    { id: "turn", label: "Turn pressure", parent: "gas", title: "Turn pressure and gas rules",
+      lead: "Minimum gas protects the ascent. Your gas rule decides how much of the rest you can spend before you turn around.",
+      photo: ["wreck-plane", "Divers above a sunken airplane in blue water", "50% 45%"],
+      tool: "gascalc",
+      sections: [
+        ["Pick the rule that fits the dive", `<div class="td-table"><table>
+          <thead><tr><th>The dive</th><th>Rule</th><th>Usable gas you can spend</th></tr></thead>
+          <tbody>
+          <tr><td>You can go straight up any time, and it's easy</td><td><b>All usable</b></td><td>All of it</td></tr>
+          <tr><td>You can go straight up, but you'd rather not (back to the shot line, the boat, the exit)</td><td><b>Halves</b></td><td>Half</td></tr>
+          <tr><td>You can't go straight up (you must swim back first)</td><td><b>Thirds</b></td><td>One third</td></tr>
+          </tbody></table></div>`],
+        ["All usable", `${ol([
+            "Work out minimum gas for the dive.",
+            "Each diver works out their own usable gas.",
+            "The first diver to reach minimum gas ends the dive, and the team starts up right away."])}`],
+        ["Rule of halves", `${ol([
+            "Work out minimum gas.",
+            "Each diver works out their own usable gas and divides it by two.",
+            "Turn pressure = fill pressure − half the usable gas.",
+            "The first diver to reach their turn pressure turns the dive. Anyone who reaches minimum gas: the team goes up."])}`],
+        ["Rule of thirds", `${ol([
+            "Work out minimum gas.",
+            "Each diver works out their own usable gas and divides it by three.",
+            "Turn pressure = fill pressure − one third of the usable gas.",
+            "The first diver to reach their turn pressure turns the dive."])}
+          ${note("This is the open water version: one third out, the rest held back, with minimum gas still on top. The traditional cave rule of thirds (a third in, a third out, a third for emergencies) is a different tool and needs cave training. Don't take this one into an overhead.")}`],
+        ["Worked example", `<p>AL80 filled to 3,000 psi, 100 feet, minimum gas 1,700 psi, so usable gas is 1,300 psi.</p>
+          ${ul([
+            "<b>All usable:</b> turn (and go up) at 1,700 psi.",
+            "<b>Halves:</b> 1,300 ÷ 2 = 650. Turn at 3,000 − 650 = 2,350, rounded up to <b>2,400 psi</b>.",
+            "<b>Thirds:</b> 1,300 ÷ 3 ≈ 433. Turn at 3,000 − 433 ≈ <b>2,600 psi</b> (always round up, so you turn sooner, not later)."])}`],
+        ["Different tanks on the team", `<p>Minimum gas is a <b>team volume</b> in cubic feet, because it's the gas the team shares. Each diver turns it into psi for their own tanks, then works out their own turn pressure.</p>
+          <div class="td-table"><table>
+          <thead><tr><th>Team MG 41 ft³ in</th><th>Math</th><th>That diver's MG</th></tr></thead>
+          <tbody>
+          <tr><td>Single AL80</td><td>41 ÷ 2.5 × 100</td><td><b>1,700 psi</b></td></tr>
+          <tr><td>Double AL80s</td><td>41 ÷ 5 × 100</td><td><b>900 psi</b></td></tr>
+          <tr><td>Double HP 100s</td><td>41 ÷ 6 × 100</td><td><b>700 psi</b></td></tr>
+          </tbody></table></div>
+          ${note("Mixed tanks make a team harder to plan, which is why we ask teams to dive similar tanks. When you can't, say each diver's MG and turn pressure out loud in the pre-dive check.")}`]],
+      check: ["Double AL80s filled to 3,000 psi, 100 feet, team MG 41 ft³, rule of thirds. What's your turn pressure?", "MG = 41 ÷ 5 × 100 = 820, rounded up to 900 psi. Usable = 2,100. A third is 700, so turn at 2,300 psi."] }
   ];
 
   window.LDTechContent = { PAGES };
