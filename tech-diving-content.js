@@ -1,6 +1,6 @@
 /* Limitless Diving — Elements of tech diving: the lesson text for each tab (tech-diving.html).
    Summarised in our own words from "The Essentials of Diving: Dress for Success" by Dan MacKay (2004),
-   with notes where today's gear has moved on. Edit the words here; tech-diving.js draws the pages.
+   with notes where today's gear has moved on. The Pre dive check pages summarise NAUI (ODIGTML), TDI (START) and GUE (EDGE). Edit the words here; tech-diving.js draws the pages.
    Each page: id (used in the address, tech-diving.html#id), label (tab name), parent (for sub menus),
    title, lead, photo [file in photos/, alt text, focus], sections [[heading, html]], check [question, answer]. */
 (function () {
@@ -501,7 +501,112 @@
           "<b>A third spool</b> (100 feet) for the large SMB or general use, if the dive calls for it."])],
         ["When is a spool too big?", `<p>Past 100 feet, spools get bulky. If the job needs more line than that, carry a primary reel. Bigger spools (like 150 feet) are best kept for overhead environments.</p>
           ${note("The middle of a silt-out isn't the time to find out your safety spool is in the wrong pocket. Put it in the same place every single dive.")}`]],
-      check: ["Which pocket holds your safety spool, and when do you use it?", "The left pocket. Only in an emergency, like a lost line or lost buddy search."] }
+      check: ["Which pocket holds your safety spool, and when do you use it?", "The left pocket. Only in an emergency, like a lost line or lost buddy search."] },
+    { id: "predive", label: "Pre dive check", title: "Pre dive check",
+      lead: "The last line of defense. A short, spoken routine the whole team runs before every dive, so a closed valve, a trapped hose or a fuzzy plan gets caught on the surface and not at depth.",
+      photo: ["bubble-ring", "Diver blowing a bubble ring", "50% 50%"],
+      sections: [
+        ["Why we do it every time", `<p>Most dive accidents start with a small problem that somebody took underwater: a valve left closed, a long hose trapped under a drysuit hose, a teammate who thought the plan was something else. A pre dive check is a fixed script, said out loud, in the same order every time. Because it's the same every dive, it's fast, and anything missing stands out.</p>
+          <p>Every agency has its own version. They all cover the same three things: <b>the plan</b> (what are we doing and what are the limits), <b>the gas</b> (how much, what mix, when do we turn) and <b>the gear</b> (is it all there, on, and working).</p>`],
+        ["Three versions, side by side", `<div class="td-table"><table>
+          <thead><tr><th>Agency</th><th>Memory aid</th><th>Best for</th></tr></thead>
+          <tbody>
+          <tr><td><a href="#predive-naui">NAUI</a></td><td><b>ODIGTML</b>: On DECO I Go Through My Life</td><td>Planning the dive as a team, from a reef dive to a deep deco dive</td></tr>
+          <tr><td><a href="#predive-tdi">TDI</a></td><td><b>START</b>: S drill, Team, Air, Route, Tables</td><td>A quick buddy check right before you get in</td></tr>
+          <tr><td><a href="#predive-gue">GUE</a></td><td><b>GUE EDGE</b> plus the pre-dive sequence</td><td>A full team check, head to toe, ending with the long hose</td></tr>
+          </tbody></table></div>`],
+        ["How we run it", `${ol([
+          "Plan the dive with <b>ODIGTML</b> before you gear up, and write it in your <a href=\"#wetnotes\">wet notes</a>.",
+          "Open your valves and check the gas as you dress.",
+          "At the water, the team leader runs <b>EDGE</b>: goals, team roles, equipment match, exposure, deco, gas, environment.",
+          "In the water: breathe both regulators, bubble check, then the long hose (S drill) last.",
+          "Anyone can call the dive, any time, for any reason. No questions asked."])}
+          ${note("It feels slow the first few times. With practice the whole thing takes two or three minutes, and it's the same whether the dive is 30 feet on a reef or 200 feet on a wreck.")}`]],
+      check: ["What three things does every agency's pre dive check cover?", "The plan, the gas and the gear."] },
+
+    { id: "predive-naui", label: "NAUI", parent: "predive", title: "NAUI: On DECO I Go Through My Life",
+      lead: "ODIGTML is NAUI's dive planning checklist. It takes a minute or two, works at every level from your first open water dive to trimix, and it's worth saying out loud before every dive.",
+      sections: [
+        ["The letters", `<div class="td-table"><table>
+          <thead><tr><th>Letter</th><th>What the team agrees on</th></tr></thead>
+          <tbody>
+          <tr><td class="td-letter">O<small>Oxygen</small></td><td>Where is everyone's CNS oxygen clock? On a simple no-deco dive it rarely matters. On nitrox, deco and rebreather dives it's critical. Check the oxygen exposure table.</td></tr>
+          <tr><td class="td-letter">D<small>Decompression</small></td><td>Which gas, the maximum operating depth for each gas, and what deco you expect at the planned depth. On recreational dives, talk about your computers and make sure everyone knows how theirs works.</td></tr>
+          <tr><td class="td-letter">I<small>Inert gas narcosis</small></td><td>How narced will the team be at the planned depth? Set the max depth for the diver most likely to be affected, and make sure newer divers know what narcosis feels like and what to do about it.</td></tr>
+          <tr><td class="td-letter">G<small>Gas management</small></td><td>Know each diver's RMV (surface breathing rate). Plan the whole team on the <b>highest</b> RMV. Agree on one turn rule: thirds for tech dives, or half plus 200 psi for recreational no-deco dives. Anyone can turn the dive, and nobody argues.</td></tr>
+          <tr><td class="td-letter">T<small>Thermal</small></td><td>What exposure protection do you need for the whole run time, at the coldest water you'll see? Long deco hangs get cold. See <a href="#exposure">Exposure</a>.</td></tr>
+          <tr><td class="td-letter">M<small>Mission</small></td><td>What are we doing? Fish watching at 30 feet or mapping a cave, everyone shares the same goal. Different goals split teams up.</td></tr>
+          <tr><td class="td-letter">L<small>Logistics</small></td><td>Entry and exit points, stage bottles, boat or shore support, the nearest chamber. Sort it out before the day.</td></tr>
+          </tbody></table></div>`],
+        ["Working out gas with RMV", `<p>Your RMV is how much gas you breathe in a minute at the surface. Multiply it by the pressure (in ATA) at your depth to get what you'll breathe down there. Plan the team as if everyone breathes as fast as the hungriest diver. The <a href="nitrox.html">Nitrox</a> and <a href="diving-physics.html">Diving physics</a> pages show how depth changes pressure.</p>`],
+        ["Knowing when to say no", `<p>After all that planning it's tempting to push on when something feels off. Don't. Every diver on the team should know they can end the dive at any time, for any reason, and nobody will question it. No wreck, cave or reef is worth getting hurt over.</p>`],
+        ["", `<p class="hint">Mnemonic from Terrence Tysall, NAUI Director of Training, as described in NAUI's article "On DECO I Go Through My Life". Summarised in our own words.</p>`]],
+      check: ["Your team's RMVs are 0.5, 0.6 and 0.8 cubic feet a minute. Which one do you plan the gas on?", "0.8. Plan the whole team on the highest RMV."] },
+
+    { id: "predive-tdi", label: "TDI", parent: "predive", title: "TDI: START",
+      lead: "START is TDI's quick team check, run right before you get in the water. Five letters, one minute, nothing missed.",
+      sections: [
+        ["The letters", `<div class="td-table"><table>
+          <thead><tr><th>Letter</th><th>What you check</th></tr></thead>
+          <tbody>
+          <tr><td class="td-letter">S<small>S drill</small></td><td>Out of air drill and bubble check. Each diver deploys the long hose so the team sees it comes free, then the team checks each other for leaks.</td></tr>
+          <tr><td class="td-letter">T<small>Team</small></td><td>Equipment checks. Every diver checks their own gear and their teammates' gear: valves, regulators, inflators, lights, cutting tools.</td></tr>
+          <tr><td class="td-letter">A<small>Air</small></td><td>Gas matching. Say your starting pressure and your mix, and agree on turn pressures and minimum gas so everyone's plan works for the whole team.</td></tr>
+          <tr><td class="td-letter">R<small>Route</small></td><td>Entry and exit, and the plan underwater: where you go, in what order, and how you get back.</td></tr>
+          <tr><td class="td-letter">T<small>Tables</small></td><td>Depth and time: max depth, bottom time, and any deco stops.</td></tr>
+          </tbody></table></div>`],
+        ["Make it stick", `<p>START is short on purpose so nobody skips it. Say it out loud as a team, with every diver answering for themselves. If any letter gets a "hmm, not sure," stop and sort it out before you get wet.</p>
+          ${note("START is the quick version. For a deco or overhead dive, plan with ODIGTML first, then run START (or EDGE) at the water.")}`]],
+      check: ["What does the A in START stand for, and what do you actually check?", "Air: gas matching. Each diver states starting pressure and mix, and the team agrees on turn pressure and minimum gas."] },
+
+    { id: "predive-gue", label: "GUE", parent: "predive", title: "GUE: EDGE and the pre-dive sequence",
+      lead: "GUE runs the same sequence before every dive, led by the team leader with everyone answering. It finishes with three checks in a fixed order: flow, bubbles, long hose.",
+      sections: [
+        ["Before you start", `<p>Gear assembled, tanks filled and analyzed, and the analysis sticker filled in.</p>`],
+        ["The pre-dive sequence", `${ol([
+          "Open the tank valve(s) all the way. On doubles, remember one outside valve turns the opposite way, and the isolator must be open. Check your SPG against the pressure you expect and the analysis sticker. If they don't match, find out why.",
+          "Drysuit: zipper fully closed, pocket contents in place.",
+          "Put on your rig and tighten the harness.",
+          "Put on the rest: necklace regulator, drysuit inflator hose. Tuck the primary light cord under the harness and clip the light head to the right chest D-ring.",
+          "Route the long hose across your chest and around your neck. Clip the second stage to the right chest D-ring and tuck away the extra hose.",
+          "Run <b>EDGE</b> with the team (on land, or at the surface if conditions allow).",
+          "Get in the water.",
+          "Bubble check. If waves or current make it unsafe at the surface, do it at a shallow depth on the way down.",
+          "Modified S drill: show the long hose is free. Always last.",
+          "Start the dive."])}`],
+        ["GUE EDGE", `<div class="td-table"><table>
+          <thead><tr><th>Letter</th><th>What's said</th></tr></thead>
+          <tbody>
+          <tr><td class="td-letter">G<small>Goals</small></td><td>The team leader repeats the goal in one line: "fun dive on the wreck" or "training dive 1, buoyancy and trim". A reminder, not a planning session.</td></tr>
+          <tr><td class="td-letter">U<small>Unified team</small></td><td>Who does what: team leader and navigation, deco leader, who shoots the SMB.</td></tr>
+          <tr><td class="td-letter">E<small>Equipment match</small></td><td>Flow check, then a head to toe check of every diver's gear (below). Each diver states their gas and starting pressure.</td></tr>
+          <tr><td class="td-letter">E<small>Exposure</small></td><td>Planned depth and bottom time: "100 feet for 20 minutes." The team confirms.</td></tr>
+          <tr><td class="td-letter">D<small>Decompression</small></td><td>The ascent profile: "minimum deco ascent, first stop at 50 feet."</td></tr>
+          <tr><td class="td-letter">G<small>Gas</small></td><td>Gas strategy (all usable, halves or thirds), minimum gas and turn pressures: "all usable, minimum gas 700 psi."</td></tr>
+          <tr><td class="td-letter">E<small>Environment</small></td><td>Anything that could cause trouble: boats, entanglement, visibility, current, marine life, temperature changes.</td></tr>
+          </tbody></table></div>`],
+        ["The equipment match, head to toe", `<p>Because every diver's rig is set up the same way, your teammates look like a mirror image of you, and anything missing or out of place jumps out. Touch every item as you call it. Work down your body one row at a time, right to left.</p>
+          ${ol([
+            "<b>Flow check first.</b> Every valve fully open, including stages and drysuit bottle. Turn each one a little to prove it isn't stuck and that you can reach it.",
+            "<b>Mask, hood, gloves.</b> Strap secure, mask seals clear of the hood.",
+            "<b>Primary regulator.</b> Unclip, purge, breathe it, clip it back to the right D-ring.",
+            "<b>Backup regulator.</b> Purge and breathe it.",
+            "<b>Chest row, right to left.</b> Computer on the right wrist. Right chest D-ring: backup light, primary light (switch it on and off), primary regulator clipped. Drysuit inflator (test it). Left chest D-ring: wing inflate and deflate, rear dump, press both elbows into the wing to check it holds air; backup light. Drysuit dump fully open. Compass on the left wrist.",
+            "<b>Waist row.</b> Light canister locked on the waistband and its switch reachable. Weights. Belt buckle closed. Crotch strap threaded, D-rings reachable. Cutting tools. SPG on the left hip D-ring: say your gas, \"I have 3000 psi of 32%.\" Unclip it and clip it back.",
+            "<b>Pockets.</b> Say what's in each pocket. The whole team should know.",
+            "<b>Fins</b> on, or at hand if you're on land.",
+            "<b>Mission gear:</b> reels, stages, cameras."])}
+          ${note("Our team keeps the safety spool and backup mask in the left pocket and the SMB and wet notes in the right (see <a href=\"#gear\">Gear</a>). GUE's own guide puts safety items on the right. Either works. What matters is that the whole team does it the same way.")}`],
+        ["The three checks, in order", `<div class="td-table"><table>
+          <thead><tr><th>Check</th><th>Why it's in this spot</th></tr></thead>
+          <tbody>
+          <tr><td><b>1. Flow check</b></td><td>First. No point looking for bubbles or testing gear if the tank is closed. Done after assembly, again before putting the rig on, and again at the start of EDGE. A boat hand can close a valve without you knowing.</td></tr>
+          <tr><td><b>2. Bubble check</b></td><td>After every valve has been touched. Face your teammate with arms open, then turn to show your left side. At the surface, roll onto your back to sink the valves. In 20 to 30 feet, lean forward and drop your head. Look at valves, first and second stages, hose ends, inflators and SPGs. 20 to 30 seconds a diver.</td></tr>
+          <tr><td><b>3. Modified S drill</b></td><td>Last, because almost anything you do before it (like plugging in a drysuit hose) can trap the long hose. Unclip the long hose, hold it out with both hands, show your right shoulder so the team sees it runs free, then stow it. If you start on a deco bottle, clip the primary back to the right D-ring.</td></tr>
+          </tbody></table></div>
+          ${note("Found a leak? Fix it. Never take a problem underwater that you could have solved on the surface. It won't fix itself down there.", "Golden rule")}`],
+        ["", `<p class="hint">Summarised in our own words from <i>GUE Pre-Dive Sequence</i>, Global Underwater Explorers (gue.com).</p>`]],
+      check: ["Why is the S drill (long hose check) always the last check?", "Anything you do before it, like connecting a drysuit hose, can trap the long hose. Checking it last proves it's free when you start the dive."] }
   ];
 
   window.LDTechContent = { PAGES };
