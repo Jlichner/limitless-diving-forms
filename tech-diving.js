@@ -96,13 +96,9 @@
     const cards = top.filter(p => p.id !== "home").map(p => `<a class="td-card" href="#${p.id}"><b>${esc(p.label)}</b><span>${esc(p.lead || "")}</span>
       ${kids(p.id).length ? `<em>${kids(p.id).map(k => esc(k.label)).join(" · ")}</em>` : ""}</a>`).join("");
     return `<section class="td-hero">
-        <svg class="td-topo" aria-hidden="true" viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor" stroke-width="1">
-          ${[1, .82, .64, .47, .3, .15].map(k => `<ellipse cx="470" cy="150" rx="${220 * k}" ry="${130 * k}" transform="rotate(-14 470 150)"/>`).join("")}
-          ${[1, .7, .42].map(k => `<ellipse cx="90" cy="40" rx="${160 * k}" ry="${70 * k}" transform="rotate(12 90 40)"/>`).join("")}</g></svg>
-        ${ROSE}
         <div class="td-hero-text"><span class="td-eyebrow">Limitless Diving &amp; Technical Training · Dive Team 6</span>
           <h1>Elements of tech diving</h1>
-          <p class="td-motto"><i lang="la">Submersio · per artem et disciplinam</i><span>Diving, through skill and discipline</span></p>
+          <p class="td-motto"><b lang="la">Submersio · per artem et disciplinam</b><i>Diving, through skill and discipline</i></p>
           <p class="td-lead">Technical diving starts long before you get wet. It starts with a rig where every piece has a reason to be there, in the same place on every diver on the team. Work through these pages from the skin out, the way you'd get dressed for a dive.</p>
           <div class="row-actions"><a class="btn primary" href="#dir">Start with DIR</a><a class="btn" href="#gear">Where the gear goes</a></div></div>
       </section>
