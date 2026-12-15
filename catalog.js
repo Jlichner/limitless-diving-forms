@@ -51,8 +51,8 @@
       std: { age: "10 (junior restrictions apply)", prereqs: ["Enrolled in a NAUI instructor-led course (e.g. Open Water) or " + OW], dives: 2,
         depth: "No maximum set; limited by the diver's capability, experience and certification", page: 401 } },
     { agency: "NAUI", id: "naui-intro", name: "Introduction to Scuba",
-      std: { age: "8 for confined water, 10 for open water", prereqs: ["No certification required", "Novice swimming ability"], dives: 1,
-        divesNote: "1 confined water dive, plus 1 optional open water dive for ages 10 and up",
+      std: { age: "10 (NAUI allows 8 for pool-only sessions; Limitless Diving starts at 10)", prereqs: ["No certification required", "Novice swimming ability"], dives: null,
+        divesNote: "1 confined water dive, plus 1 optional open water dive",
         depth: "6 m / 20 ft confined, 12 m / 40 ft open water", page: 64 } },
     { agency: "NAUI", id: "naui-master", name: "Master Scuba Diver",
       std: { age: "15", prereqs: [AOW, "NAUI Rescue Scuba Diver or equivalent", GEAR], dives: 8, depth: "40 m / 130 ft" + NO_DECO, page: 125 } },
@@ -136,7 +136,7 @@
   // Short course descriptions for the public "Available classes" page, written for students in our own words
   // from the 2026 NAUI Standards and Policies Manual. Edit freely; a course without one shows only its standards.
   const ABOUT = {
-    "naui-intro": "A first try at scuba in a pool, with an instructor right beside you. No certification, just a safe taste of breathing underwater, with an optional open water dive for ages 10 and up.",
+    "naui-intro": "A first try at scuba in a pool, with an instructor right beside you. No certification, just a safe taste of breathing underwater, with an optional open water dive. For ages 10 and up.",
     "naui-tandem": "A guided scuba experience for non-divers. Your instructor stays in direct control the whole dive, so you can enjoy the underwater world before committing to a full course.",
     "naui-sas": "Surface snorkeling with a supplied-air system, so you can float and breathe comfortably with your face in the water. A relaxed first step for anyone nervous about the water.",
     "naui-skin": "Learn to dive with mask, fins and snorkel on a breath hold: equipment, breathing, surface dives and water safety. A great start for younger divers and future scuba students.",

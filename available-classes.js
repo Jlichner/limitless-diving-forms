@@ -34,7 +34,10 @@
 
   function ageChip(s) {
     const a = s && String(s.age || ""), n = a && /^(\d+)/.exec(a);
-    return n ? `<span>Age ${n[1]}+</span>` : /no minimum/i.test(a || "") ? "<span>Any age</span>" : "";
+    // Also show the youngest age the standard allows: junior certification, or younger with parental consent.
+    const jr = /junior[^0-9]*(\d+)/i.exec(a), pc = /(\d+) with parental consent/i.exec(a);
+    const extra = jr ? ` · junior ${jr[1]}+` : pc && pc[1] !== (n && n[1]) ? ` · ${pc[1]}+ with consent` : "";
+    return n ? `<span>Age ${n[1]}+${extra}</span>` : /no minimum/i.test(a || "") ? "<span>Any age</span>" : "";
   }
   function card(c) {
     const s = c.std, next = upcoming(c)[0];
