@@ -44,17 +44,14 @@
 .home-who-card h3 { font-size: 24px; margin: 0 0 6px; }
 .home-who-card p { margin: 0; line-height: 1.55; }
 
-/* What we believe: dark band with topo rings and a compass rose. */
+/* What we believe: dark band on Jamie's neon topo-wave texture (bg-waves.jpg). */
 .home-beliefs { position: relative; overflow: hidden; border-radius: 18px; padding: clamp(24px, 4vw, 44px); color: #e8eef6;
-  background:
-    repeating-radial-gradient(ellipse at 88% 12%, transparent 0 22px, rgba(108, 192, 234, .14) 22px 23px),
-    repeating-radial-gradient(ellipse at 6% 96%, transparent 0 18px, rgba(108, 192, 234, .1) 18px 19px),
-    linear-gradient(160deg, #0b2144 0%, #081a33 55%, #020812 100%); }
+  background: #02070f url("bg-waves.jpg?v=20261215") center / cover no-repeat; border: 1px solid rgba(58, 184, 255, .25); }
 .home-beliefs .home-h2 { color: #fff; }
 .home-beliefs .home-h2::before { background: #3ab8ff; }
 .home-beliefs .home-sub { color: #aebdd0; }
 .home-belief-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; }
-.home-belief { background: rgba(2, 8, 18, .45); border: 1px solid rgba(108, 192, 234, .28); border-radius: 14px; padding: 18px; backdrop-filter: blur(2px); }
+.home-belief { background: rgba(2, 8, 18, .72); border: 1px solid rgba(108, 192, 234, .28); border-radius: 14px; padding: 18px; backdrop-filter: blur(2px); }
 .home-belief h3 { color: #fff; font-size: 21px; line-height: 1.15; margin: 12px 0 6px; }
 .home-belief p { margin: 0; color: #cfe6ea; line-height: 1.5; }
 .home-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #3ab8ff; color: #021022; }
