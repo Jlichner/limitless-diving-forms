@@ -11,6 +11,42 @@
   const note = (t, title) => `<div class="td-note"><b>${title || "Instructor's note"}</b><p>${t}</p></div>`;
   const today = (t) => `<div class="td-note today"><b>Gear today</b><p>${t}</p></div>`;
 
+  /* Our own manifold drawing, seen from behind the tanks (the way you wear them).
+     o = { r, i, l } marks the right post, isolator or left post closed; big = labelled version; cap = caption html.
+     Blue pipes carry gas; grey dashed ones don't. A regulator is live when its post is open (its own tank always feeds its post). */
+  function manifoldFig(o) {
+    const L = 150, R = 490, Y = 150;
+    const gasL = !o.l, gasR = !o.r;              // regulators
+    const pipe = (x1, y1, x2, y2, on) => `<line class="mf-pipe${on ? " on" : ""}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+    const knob = (x, y, w, h, shut) => `<rect class="mf-knob${shut ? " shut" : ""}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`;
+    const outlet = (x, live) => `<circle class="mf-din${live ? " on" : ""}" cx="${x}" cy="92" r="15"/>`;
+    const lab = (x, y, t, a) => `<text class="mf-lab" x="${x}" y="${y}" text-anchor="${a || "middle"}">${t}</text>`;
+    const tank = (x) => `<path class="mf-tank" d="M${x - 80},320 V262 Q${x - 80},222 ${x - 30},214 H${x + 30} Q${x + 80},222 ${x + 80},262 V320"/>`;
+    const svg = `<svg viewBox="${o.big ? "0 0 640 330" : "40 60 560 260"}" role="img" aria-label="Isolator manifold seen from behind: left post, isolator, right post${o.r ? ", right post closed" : ""}${o.i ? ", isolator closed" : ""}${o.l ? ", left post closed" : ""}">
+      ${tank(L)}${tank(R)}
+      ${o.big ? lab(L, 290, "Left tank") + lab(R, 290, "Right tank") : ""}
+      <rect class="mf-body" x="${L - 22}" y="100" width="44" height="116" rx="8"/><rect class="mf-body" x="${R - 22}" y="100" width="44" height="116" rx="8"/>
+      <rect class="mf-body" x="${L + 22}" y="${Y - 13}" width="${R - L - 44}" height="26" rx="4"/>
+      <rect class="mf-body" x="294" y="118" width="52" height="64" rx="8"/>
+      ${pipe(L, 214, L, Y, true)}${pipe(R, 214, R, Y, true)}
+      ${pipe(L, Y, L, 108, gasL)}${pipe(R, Y, R, 108, gasR)}
+      ${pipe(L, Y, 312, Y, true)}${pipe(328, Y, R, Y, true)}${o.i ? "" : pipe(312, Y, 328, Y, true)}
+      ${o.i ? `<line class="mf-seat" x1="320" y1="${Y - 11}" x2="320" y2="${Y + 11}"/>` : ""}
+      ${knob(L - 82, Y - 16, 46, 32, o.l)}<rect class="mf-body" x="${L - 38}" y="${Y - 6}" width="18" height="12"/>
+      ${knob(R + 36, Y - 16, 46, 32, o.r)}<rect class="mf-body" x="${R + 20}" y="${Y - 6}" width="18" height="12"/>
+      ${knob(300, 70, 40, 46, o.i)}<rect class="mf-body" x="314" y="112" width="12" height="8"/>
+      ${outlet(L, gasL)}${outlet(R, gasR)}
+      <circle class="mf-disk" cx="${L + 22}" cy="196" r="7"/><circle class="mf-disk" cx="${R - 22}" cy="196" r="7"/>
+      ${o.big ? lab(L, 60, "Left post: necklace") + lab(R, 60, "Right post: long hose")
+        + lab(L - 59, 192, "Valve") + lab(R + 59, 192, "Valve") + lab(320, 56, "Isolator")
+        + lab(L + 34, 201, "Burst disk", "start") + lab(R - 34, 201, "Burst disk", "end")
+        + lab(232, 124, "Barrel O-rings")
+        + `<path class="mf-arrow" d="M${L + 8},206 V${Y + 4} H300"/><path class="mf-arrow" d="M${R - 8},206 V${Y + 4} H340"/>`
+        : ""}
+    </svg>`;
+    return `<figure class="td-mf${o.big ? " big" : ""}">${svg}${o.cap ? `<figcaption>${o.cap}</figcaption>` : `<figcaption>Seen from behind, the way you wear it. Blue shows the gas path: each tank's gas goes up past its post valve into the bar, so it can always cross through the isolator.</figcaption>`}</figure>`;
+  }
+
   const PAGES = [
     { id: "home", label: "Home" },
 
@@ -181,9 +217,31 @@
         ["In this section", `<p>Use the menu above for <a href="#manifolds">Manifolds</a>, <a href="#bands">Bands</a>, <a href="#weighting">Weighting</a> and step-by-step <a href="#assembly">Assembly</a> of a set of doubles.</p>`]],
       check: ["Why should everyone on the team dive similar tanks?", "Because your teammate's gas is your emergency supply. Matching tanks keeps gas planning simple and predictable."] },
 
-    { id: "manifolds", label: "Manifolds", parent: "tanks", title: "Manifolds",
-      lead: "The manifold joins two tanks and gives you two separate first stages. Set up right, it lets you save most of your gas when something leaks.",
+    { id: "manifolds", label: "Manifolds", parent: "tanks", title: "Manifolds and valve failures",
+      lead: "The manifold joins two tanks and gives you two separate first stages. Know how it works and what to close, and a leak costs you a dive, not your gas.",
       sections: [
+        ["The parts", `${manifoldFig({ big: true })}
+          <dl class="td-defs">
+            <dt>Manifold system</dt><dd>Everything that delivers your gas: tanks, bands, manifold and regulators.</dd>
+            <dt>Manifold</dt><dd>The metal piece itself: right post, left post and the isolator, with its three valves, burst disks and O-rings.</dd>
+            <dt>Right post</dt><dd>Where the long hose (primary) regulator attaches, with its valve, burst disk and O-rings.</dd>
+            <dt>Left post</dt><dd>The mirror image, where the necklace (backup) regulator attaches.</dd>
+            <dt>Isolator</dt><dd>The center valve and the bar that joins the two posts.</dd>
+            <dt>Valve</dt><dd>There are three. Each is a knob, a valve stem, its O-rings and a high pressure seat.</dd>
+            <dt>Regulator</dt><dd>Everything from the DIN O-ring outward.</dd>
+          </dl>
+          ${note("Right and left always mean <em>the diver's</em> right and left. The right post is the one you touch reaching back over your right shoulder with your right hand. When your teammate says \"right side\", they mean yours, not theirs.", "Which side is which")}`],
+        ["How the gas moves", `<p>Each post has a pipe that runs from its tank straight up into the bar, <b>past</b> the post valve. So closing a post valve only cuts off that post's regulator. Gas still flows from one tank to the other through the isolator. Closing the isolator is what splits your gas into two separate tanks.</p>
+          <div class="td-states">
+            ${manifoldFig({ cap: "<b>All open.</b> Both regulators breathe from both tanks." })}
+            ${manifoldFig({ r: 1, cap: "<b>Right post closed.</b> The long hose is dead, but the necklace still has all your gas." })}
+            ${manifoldFig({ i: 1, cap: "<b>Isolator closed.</b> Each regulator only has its own tank." })}
+            ${manifoldFig({ r: 1, i: 1, cap: "<b>Right post and isolator closed.</b> A right side leak can only drain the right tank. The left tank is safe." })}
+          </div>
+          ${ul([
+            "The left side works and fails exactly like the right side, just mirrored.",
+            "For diving, every valve is turned all the way open (counterclockwise), but <b>never cranked hard</b>. A valve jammed open is very hard to shut underwater, where you have almost no leverage.",
+            "<b>The isolator's weak spot:</b> the isolator seat can only seal one side of the bar. If the isolator's own stem O-ring fails, closing it saves the tank on the sealed side, and the other side keeps leaking. Which side is sealed depends on the maker. The only way to know for sure is to take the stem out and look at which side the seat closes, viewed from behind the tanks. Ask us and we'll check yours in the shop."])}`],
         ["What to look for", ul([
           "A simple <b>isolator manifold</b>: two posts and a center isolator valve.",
           "DIN outlets rated to 300 bar.",
@@ -191,10 +249,86 @@
           "Dual (twin barrel) O-rings on the isolator, so it can move a little under pressure and still seal.",
           "Skip older friction-sealed metal bushing designs. They're fragile and fussy to set up."])],
         ["Why an isolator?", `<p>Some divers use two separate tanks, or a straight bar with no isolator. The diving community has settled on the isolated manifold. Yes, the isolator adds a few possible leak points, but being able to shut it and keep half your gas when a post or regulator fails is worth far more.</p>`],
-        ["Know your valves", `<p>The safest manifold in the world doesn't help if you can't reach the valves or don't know what to do with them. Get proper training in the failures and the shutdown drill, make sure your suit and harness let you reach both posts, and practice regularly. Knowing you have the right valve setup without the skill to use it just breeds overconfidence.</p>
-          ${note("We drill valve shutdowns on every tech class, starting on land. Expect to do them until you can do them without thinking, in the dark, in gloves.")}`]],
-      check: ["Left post regulator is free flowing. What do you close first?", "Follow the drill you trained: in most cases close the left post to stop the loss, then confirm the right side is good. Practice the full shutdown with your instructor."] },
-
+        ["Most leaks aren't the manifold", `<p>By far the most common problems are at the regulators: a free flow, a first stage O-ring that has unseated, or a loose or damaged hose. Real manifold failures are rarer, and the biggest cause is skipped maintenance. A manifold is full of moving O-rings under very high pressure, so have it serviced on the same schedule as your regulators.</p>
+          <p><b>Three rules for any leak:</b></p>
+          ${ol([
+            "<b>Never work on a regulator or hose while it's pressurized.</b> You'll cut the O-ring and turn a fixable problem into one that isn't.",
+            "<b>Take the time to think.</b> A rushed teammate can shut down both of your regulators. Always find out which regulator you're breathing before touching a valve.",
+            "<b>Purge before you breathe it.</b> Check any regulator works before you put it in your mouth."])}`],
+        ["Where's the leak?", `<p>Underwater you only need to answer two questions: <b>which side</b>, and <b>do the bubbles stop when that post is closed?</b> A teammate tells you the side with a tap on that shoulder or arm and the \"broken\" signal. The bubbles tell you the rest.</p>
+          <div class="td-table"><table class="td-leak">
+            <thead><tr><th></th><th>Bubbles stop when the post is closed</th><th>Bubbles keep going</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Right side</th><td><b>Right regulator.</b> Maybe fixable: an unseated first stage O-ring or loose hose. Not fixable: blown hose, blown O-ring, free flow.</td><td><b>Right side of the manifold.</b> Burst disk, tank neck O-ring, barrel O-ring or the valve. Never fixable underwater. Close the isolator.</td></tr>
+            <tr><th scope="row">Left side</th><td><b>Left regulator.</b> Same list as the right.</td><td><b>Left side of the manifold.</b> Same list as the right. Close the isolator.</td></tr>
+            </tbody></table></div>
+          <p>A regulator problem, once handled, is bubble free. A manifold problem will keep bubbling until the tank on that side is empty. That's why closing the isolator matters: it saves the other half.</p>`],
+        ["When it happens: your moves", `<ol class="td-flow">
+            <li><b>Signal your team</b> and work out which side the leak is on. Not sure? Start on the right.</li>
+            <li><b>Close that post.</b></li>
+            <li><b>Purge it or breathe it dry</b>, switch to the other regulator if you need to, and clip off the dead one.</li>
+            <li><b>Stop and listen.</b></li>
+            <li class="split"><div><b>Bubbles stopped:</b> it's that regulator. Call your teammate in to look, and keep your awareness up.</div><div><b>Still bubbling:</b> they won't stop now. <b>Close the isolator</b> to save the other tank, and call your teammate in.</div></li>
+            <li><b>Flow check</b> what you have left, check your gas, and decide with the team. Any manifold failure, or losing a regulator for good, ends the dive.</li>
+          </ol>
+          <p>Even if you guessed the wrong side, you've now protected half your gas. Your teammate will find the real problem and get you back on the good post. If you've done your valve drills and planned your gas properly, there's enough gas to get out.</p>`],
+        ["Your teammate's moves", `${ol([
+            "Move in to the diver the way the site allows, <b>ready to donate</b>, and stay aware of everything else.",
+            "Watch while they work through it. Pay attention and you'll usually know the problem before they ask.",
+            "When called in, <b>trace the hose from their mouth back to the manifold</b> so you know which regulator they're breathing.",
+            "Check where the isolator and the other post valve are set.",
+            "Then troubleshoot: open the closed post slowly, look for bubbles, fix what can be fixed (depressurize first), and tap their shoulder on that side with the \"broken\" signal if it can't be fixed."])}
+          ${note("A diver has a left side leak, closes the right post and the isolator, and ends up breathing the necklace, which is leaking at the DIN wheel. The teammate swims in, sees the leaking left regulator, and shuts the left post. Now the diver has nothing to breathe. Never touch the valve feeding the regulator in their mouth until you've traced it.", "Why you trace the hose first")}`],
+        ["Each failure, start to finish", `<div class="td-table td-wide"><table>
+            <thead><tr><th>Failure</th><th>You</th><th>Teammate</th><th>You lose</th><th>Dive</th></tr></thead>
+            <tbody>
+            <tr><td><b>Right regulator, fixable</b><br><span class="hint">unseated O-ring, loose hose</span></td><td>Close right post, breathe the long hose dry, switch to the necklace, clip off the long hose.</td><td>Opens right post slowly. Bubbles? Closes it, purges, reseats or tightens, repressurizes. Shows you a good purge.</td><td>Nothing</td><td>Switch back, flow check, check gas. Can continue.</td></tr>
+            <tr><td><b>Right regulator, not fixable</b><br><span class="hint">blown hose or O-ring, free flow</span></td><td>Same as above.</td><td>Opens slowly, confirms it can't be fixed, closes it again, taps your right shoulder, \"broken\".</td><td>Long hose</td><td>Flow check. End the dive.</td></tr>
+            <tr><td><b>Right side of manifold</b><br><span class="hint">burst disk, neck or barrel O-ring, valve</span></td><td>Close right post, switch to the necklace. Still bubbling: close the isolator.</td><td>Checks the isolator is fully closed, confirms, taps your right shoulder.</td><td>Long hose and the right tank's gas</td><td>Flow check. End the dive. It bubbles until the right tank is empty.</td></tr>
+            <tr><td><b>Left regulator, fixable</b></td><td>Move your light to a temporary hold, close left post, purge the necklace.</td><td>Opens left post slowly, fixes as on the right, shows you a good purge.</td><td>Nothing</td><td>Flow check, check gas. Can continue.</td></tr>
+            <tr><td><b>Left regulator, not fixable</b></td><td>Same as above.</td><td>Confirms, closes left post, taps your left shoulder.</td><td>Necklace, SPG, drysuit inflator</td><td>Flow check. End the dive.</td></tr>
+            <tr><td><b>Left side of manifold</b></td><td>Close left post. Still bubbling: close the isolator.</td><td>Checks the isolator, confirms, taps your left shoulder.</td><td>Necklace, SPG, drysuit inflator and the left tank's gas</td><td>Flow check. End the dive.</td></tr>
+            <tr><td><b>Wrong side guessed</b></td><td>You closed one post and the isolator and it's still bubbling.</td><td>Confirms the leak is on the other side, opens the post you closed, purges that regulator and has you switch to it. Then handles the real failure as above and reopens the isolator if the manifold is fine.</td><td>Depends on the real failure</td><td>Flow check. End the dive.</td></tr>
+            <tr><td><b>No idea where it's coming from</b></td><td colspan="4">Start with the right regulator drill and work through it until the problem is found and handled.</td></tr>
+            </tbody></table></div>
+          ${note("What hangs off each post decides what you lose. On our rig the wing inflator runs from the left post (see <a href=\"#regulators\">Regulators</a>). Some teams, GUE included, run it from the right post, so they lose wing inflation with the right side instead. Know your own rig.", "Check your hoses")}`],
+        ["The valve drill (doubles)", `<p>The drill proves every valve is where it should be, that both regulators work, and that you can actually reach and turn every valve. Get your buoyancy and trim solid first. Signal a teammate to watch you; they get ready to donate and give you an OK.</p>
+          <div class="td-drill">
+            <div><b>Right post</b><span>close · purge · open</span></div>
+            <div><b>Isolator</b><span>close · open</span></div>
+            <div><b>Left post</b><span>close · purge · open</span></div>
+            <div><b>Flow check</b><span>everything you carry</span></div>
+          </div>
+          ${ol([
+            "Purge the necklace so you know you have somewhere to go.",
+            "Right hand back: close the right post, signaling the team with your light.",
+            "Breathe the long hose until it's empty, then take it out with your right hand and put the necklace in with your left.",
+            "Clip the long hose to your right chest D-ring. Pause.",
+            "Right hand back: open the right post all the way.",
+            "Unclip the long hose, swap it back into your mouth. Pause.",
+            "Right hand back: close the isolator while signaling with your light, then open it again. Pause.",
+            "Move your light to a temporary hold in your right hand and signal. Left hand back: close the left post.",
+            "Purge the necklace until it's empty.",
+            "Left hand back: open the left post all the way, and purge the necklace to make sure it works.",
+            "Light back to your left hand.",
+            "Flow check everything, including stages, deco and drysuit bottles, and signal OK."])}
+          <p>Right to left, every time. Go slowly at first: being right matters more than being fast. As a guide, aim for under three minutes at a recreational level, two minutes in early tech and cave training, and a minute or less once you're an experienced tech or cave diver. Practice on land too. A few minutes in the garage with your doubles on a bench is the cheapest training time you'll ever get.</p>`],
+        ["The valve drill (single tank)", `<p>With a single tank you only have one gas source, so <b>never close the valve</b>. The drill shows you can find and turn it if it ever gets rolled shut. With a teammate watching and ready to donate: reach back with your right hand, find the valve, move it a little to show you can work it (without closing it), then flow check. There's no time target, but be quick about it. If it ever does get shut, you'll want it open fast.</p>`],
+        ["Flow checks and awareness", `<p><b>Flow check</b> (reach back and confirm every valve is fully open):</p>
+          ${ul(["Before the dive", "After S-drills and valve drills", "On a tech dive: when you reach the bottom, about every five minutes, and around the middle of the dive", "Any time your valves hit something solid, like a ceiling, a wreck or a teammate", "Any time you just want to be sure"])}
+          ${ul([
+            "<b>Roll-off:</b> after you donate your long hose, or if your primary suddenly gets hard to breathe, think \"has my post been rolled shut?\"",
+            "<b>Isolator:</b> if your SPG isn't dropping as you breathe, your isolator may be closed and you're draining one tank."])}`],
+        ["Inside a post valve", `<p>You don't need to rebuild your own manifold, but knowing the parts helps you understand what failed. From the knob down:</p>
+          <div class="td-parts">${["Spring retaining nut", "Spring", "Knob (handwheel)", "Washer", "Valve stem nut", "Valve stem nut O-ring", "Thick Teflon bushing", "Valve stem", "Split bushing", "Valve stem O-ring", "Valve seat", "Valve body", "Burst disk, washer and vented cap nut", "Tank neck O-ring", "Dip tube"].map((t, n) => `<span><i>${n + 1}</i>${t}</span>`).join("")}</div>
+          <p>The isolator has the same valve parts plus the <b>barrel O-rings</b> and <b>locking nuts</b> where the bar meets each post.</p>
+          ${ul([
+            "Parts often look interchangeable between makers. Only use the parts the manufacturer specifies. A scuba tank holds an enormous amount of energy.",
+            "<b>Burst disks:</b> some have the disk built into the cap nut. Others use a separate copper disk under a vented nut, which is cheaper to replace and lets you change the rating. Either way, <b>always replace a blown disk with one rated for that tank</b>. The wrong rating can injure or kill.",
+            "Some valve stems have a shoulder that protects the stem O-ring with a split bushing. Stems without it skip the split bushing."])}
+          ${note("We drill valve shutdowns on every tech class, starting on land. Expect to do them until you can do them without thinking, in the dark, in gloves.")}
+          <p class="hint">Adapted in our own words from GUE's <i>Valve Manual: Valve Failure Identification and Resolution</i> by Dan MacKay (Global Underwater Explorers, 2011). Diagrams are our own.</p>`]],
+      check: ["Your left post is bubbling. You close the left post and it's still bubbling. What now?", "Close the isolator to save the right tank, stay on the long hose, and call your teammate in. It's a left side manifold failure: flow check and end the dive."] },
     { id: "bands", label: "Bands", parent: "tanks", title: "Tank bands",
       lead: "The bands, not the manifold, hold your doubles together. They also give the backplate its mounting bolts.",
       sections: [
