@@ -25,10 +25,10 @@
 .td-subtabs a.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
 /* ---------- landing ---------- */
-/* Hero: Jamie's "Compass Rose and Cave Diver" art (photos/tech-hero.webp, 1971 × 798). The compass sits on the left and the
+/* Hero: Jamie's "Cave Diver and Guideline Marker" art (photos/tech-hero.webp, 1971 × 798). The compass sits on the left and the
    diver on the right, so the text goes in the dark middle. Phones: the picture shows whole on top, text below. */
 .td-hero { position: relative; overflow: hidden; border-radius: 14px; color: #e8eef6; border: 1px solid rgba(58, 184, 255, .25);
-  background: #02070f url("photos/tech-hero.webp?v=20261215") center / cover no-repeat;
+  background: #02070f url("photos/tech-hero.webp?v=20261215marker") center / cover no-repeat;
   min-height: clamp(300px, 34vw, 400px); padding: 28px 27% 28px 21%; display: flex; align-items: center; container-type: inline-size; }
 .td-hero-text { position: relative; display: flex; flex-direction: column; gap: 10px; }
 .td-eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #e3b23c; }
