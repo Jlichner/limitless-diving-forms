@@ -18,7 +18,7 @@
   function groups(allowed, opts) {
     const LC = window.LDCloud || {}, o = opts || {};
     const tools = [["nitrox", "Nitrox calculator"], ["physics", "Diving physics"]]
-      .filter(([m]) => !(LC.toolAccess && LC.toolAccess[m] === false)).concat(LC.techAccess ? [["tech", "Elements of tech diving"]] : []);
+      .filter(([m]) => !(LC.toolAccess && LC.toolAccess[m] === false)).concat(LC.techAccess ? [["tech", "Elements of Technical Diving"]] : []);
     return [
       [null, [["home", "Home"], ["account", "Student portal"]]],
       ["About", [["values", "Core values"]]],
