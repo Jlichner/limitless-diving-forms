@@ -18,7 +18,7 @@
     client: null, session: null, user: null,
     role: "student",             // "student" | "divemaster" | "instructor" | "admin"
     instructor: false,           // role is Instructor or Admin
-    techAccess: false,           // may open Elements of tech diving (switched on in their profile, or Instructor/Admin)
+    techAccess: false,           // may open Elements of Technical Diving (switched on in their profile, or Instructor/Admin)
     // Tools pages they may open: on unless an Instructor or Admin switched one off for them (Dive Masters and up always).
     toolAccess: { nitrox: true, physics: true },
     ROLES: ["student", "divemaster", "instructor", "admin"],
@@ -116,7 +116,7 @@
       if (!C.techAccess) { if (a) a.remove(); return; }
       if (a) return;
       a = document.createElement("a");
-      a.href = "tech-diving.html"; a.className = "tech-link"; a.textContent = "Elements of tech diving";
+      a.href = "tech-diving.html"; a.className = "tech-link"; a.textContent = "Elements of Technical Diving";
       if (/tech-diving\.html$/.test(location.pathname)) { a.classList.add("on"); a.setAttribute("aria-current", "page"); }
       const after = nav.querySelector('a[href="diving-physics.html"]') || nav.querySelector('a[href="account.html"]');
       if (after) after.insertAdjacentElement("afterend", a); else nav.appendChild(a);

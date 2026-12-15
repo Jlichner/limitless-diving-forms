@@ -143,7 +143,7 @@
 
   // ---------- state ----------
   let state = load();
-  let view = { mode: location.hash === "#calendar" ? "calendar" : "home", sel: firstId(courseList("open-water")), psel: firstId(state.students), tab: "details", q: "", pq: "", enrolling: false };
+  let view = { mode: /^#(calendar|students|catalog|classes|scheduling|emailgroups|invoices|accounting|program)$/.test(location.hash) ? location.hash.slice(1) : "home", sel: firstId(courseList("open-water")), psel: firstId(state.students), tab: "details", q: "", pq: "", enrolling: false };
 
   function newId(prefix) { return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function firstId(list) { return list[0] ? list[0].id : null; }
@@ -401,25 +401,13 @@
     // The left navigation column. Student portal (a link to account.html) sits on top; the rest is grouped.
     // Staff sign in with the Admin Log in button in the header (mode "staff", drawn by student-accounts.js).
     // Tools: an Instructor or Admin can switch Nitrox or Physics off for one person (LDCloud.toolAccess).
-    const LC = window.LDCloud || {}, tools = [["nitrox", "Nitrox calculator"], ["physics", "Diving physics"]]
-      .filter(([m]) => !(LC.toolAccess && LC.toolAccess[m] === false)).concat(LC.techAccess ? [["tech", "Elements of tech diving"]] : []);
-    const groups = [
-      [null, [["home", "Home"], ["account", "Student portal"]]],
-      ["About", [["values", "Core values"]]],
-      ["Classes", [["calendar", "Calendar"], ["available", "Available classes"], ["coaching", "Coaching sessions"], ["hydra", "Lake Hydra tours"]]],
-      tools.length && ["Tools", tools],
-      ["Teams", [["dt6", "Dive Team 6"], ["divemap", "Dive map"], ["sitemaps", "Site maps"]]],
-      ["Links", [["teamfinder", "Dive Team Finder"], ["packing", "Dive Packing Checklist"], ["gear", "Gear"], ["swag", "Swag"], ["lakehydra", "Lake Hydra"]]],
-      allowed("divemaster") && ["Records", [["students", "Student accounts"]].concat(window.LDCatalogPage ? [["catalog", "Courses"]] : [])],
-      allowed("instructor") && ["Business", [["classes", "Classes"], ["scheduling", "Scheduling"], ["emailgroups", "Email groups"], ["invoices", "Invoices"], ["accounting", "Accounting"], ["program", "Settings"]]]
-    ].filter(Boolean);
+    // The items live in sidenav.js (window.LDNav), shared with the left menu on every other page.
+    const N = window.LDNav, groups = N.groups(allowed, { catalog: !!window.LDCatalogPage });
     // A catalog course without its own nav entry lights up "Courses".
     const on = (m) => view.mode === m || (m === "catalog" && isCourse(view.mode) && COURSES[view.mode].basic);
-    const LINKS = { account: "account.html", values: "core-values.html", available: "available-classes.html",
-      coaching: "offering.html?id=coaching", hydra: "offering.html?id=hydra", nitrox: "nitrox.html", physics: "diving-physics.html", tech: "tech-diving.html", dt6: "dive-team-6.html", divemap: "dive-map.html", sitemaps: "site-maps.html",
-      swag: "swag.html" };  // separate public pages. Swag: when the t-shirt shop is ready, move swag to EXTERNAL with the shop URL.
-    const EXTERNAL = { teamfinder: "https://www.diveteamfinder.com/", packing: "https://www.divepacking.com/", gear: "https://www.etsy.com/shop/TechdiveCreations", lakehydra: "https://www.lakehydra.com/" };  // other websites, new tab
-    const btn = ([m, l]) => EXTERNAL[m] ? `<a class="navbtn ext" href="${EXTERNAL[m]}" target="_blank" rel="noopener">${esc(l)} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>` :
+    const LINKS = Object.assign({}, N.LINKS), EXTERNAL = N.EXTERNAL;
+    delete LINKS.home;  // Home is a view inside this page
+    const btn = ([m, l]) => EXTERNAL[m] ? N.extLink(EXTERNAL[m], l, "navbtn") :
       LINKS[m] ? `<a class="navbtn ${m}" href="${LINKS[m]}">${esc(l)}</a>` : `<button class="navbtn${on(m) ? " active" : ""}" data-mode="${m}"${on(m) ? ' aria-current="page"' : ""}>${esc(l)}</button>`;
     nav.innerHTML = groups.map(([g, items]) => (g ? `<span class="nav-group">${esc(g)}</span>` : "") + items.map(btn).join("")).join("");
   }

@@ -20,8 +20,8 @@
 .acct-auth-art {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 32px; color: var(--deep-ink); text-align: center;
   background:
-    repeating-radial-gradient(circle at 30% 70%, transparent 0 22px, rgba(95, 196, 207, .16) 22px 23.5px),
-    repeating-radial-gradient(circle at 85% 15%, transparent 0 30px, rgba(95, 196, 207, .1) 30px 31.5px),
+    repeating-radial-gradient(circle at 30% 70%, transparent 0 22px, rgba(58, 184, 255, .16) 22px 23.5px),
+    repeating-radial-gradient(circle at 85% 15%, transparent 0 30px, rgba(58, 184, 255, .1) 30px 31.5px),
     linear-gradient(170deg, #0f4a5c 0%, var(--deep) 75%);
 }
 .acct-auth-art .acct-logo { width: min(320px, 85%); height: auto; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .45)); }
@@ -121,9 +121,9 @@
   position: absolute !important; top: 50%; transform: translateY(-50%);
   right: calc(max(16px, env(safe-area-inset-right, 0px)) + clamp(44px, 6vw, 63px) + 14px);
   color: var(--deep-ink); text-decoration: none; font-weight: 600; font-size: 14px; white-space: nowrap;
-  padding: 6px 12px; border: 1.5px solid rgba(230, 244, 245, .55); border-radius: 99px; background: rgba(4, 19, 27, .25);
+  padding: 6px 12px; border: 1.5px solid rgba(232, 238, 246, .55); border-radius: 99px; background: rgba(2, 8, 18, .25);
 }
-.topbar .admin-login:hover { border-color: var(--deep-ink); background: rgba(4, 19, 27, .45); }
+.topbar .admin-login:hover { border-color: var(--deep-ink); background: rgba(2, 8, 18, .45); }
 .topbar .admin-login.on { border-color: var(--shallows); }
 /* Narrower screens: the centered title needs the room, so tuck it into the top-right corner above the flag. */
 @media (max-width: 1000px) {
@@ -138,7 +138,7 @@ a.navbtn { text-decoration: none; display: flex; align-items: center; }
 
 /* Profile photos */
 .avatar { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; object-fit: cover; flex-shrink: 0;
-  background: linear-gradient(160deg, var(--head-1, #0f6a9e), var(--head-3, #08345a)); color: #e6f4f5; font-family: var(--font-display); font-weight: 700;
+  background: linear-gradient(160deg, var(--head-1, #0e2a52), var(--head-3, #081a33)); color: #e8eef6; font-family: var(--font-display); font-weight: 700;
   border: 3px solid var(--surface); box-shadow: 0 0 0 2px var(--shallows); }
 .avatar.photo-lg { width: 112px; height: 112px; font-size: 38px; }
 .avatar.photo-sm { width: 56px; height: 56px; font-size: 20px; }
@@ -198,7 +198,7 @@ body.reading-agreement #my-sites { display: none !important; }
 .agr-sign .chk input { margin-top: 3px; }
 .agr-sign .acct-note { margin-bottom: 10px; }
 @media print {
-  body.reading-agreement .pubnav, body.reading-agreement #my-sites, .agr-view .no-print { display: none !important; }
+  body.reading-agreement .pubnav, body.reading-agreement .sidenav, body.reading-agreement #my-sites, .agr-view .no-print { display: none !important; }
   body.reading-agreement .acct { padding: 0; max-width: none; }
   @page { size: letter; margin: 0.6in; }
 }

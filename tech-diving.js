@@ -1,7 +1,7 @@
 /* Limitless Diving — Elements of tech diving (tech-diving.html).
    A members-only section an Instructor or Admin switches on per student in Records → Students
    (student_profiles.tech_access, supabase/schema.sql). Instructors and Admins always have access.
-   Tabs across the top; Tanks and Gear have sub menus. Each page has its own address: tech-diving.html#dir.
+   Tabs across the top; Tanks, Gear, Pre dive check and Gas management have sub menus. Each page has its own address: tech-diving.html#dir.
    The words live in tech-diving-content.js. Load after cloud.js and tech-diving-content.js. */
 (function () {
   "use strict";
@@ -13,7 +13,7 @@
   const kids = (id) => PAGES.filter(p => p.parent === id);
   const top = PAGES.filter(p => !p.parent);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  let open = "";  // which sub menu is open (tanks or gear)
+  let open = "";  // which sub menu is open (tanks, gear, predive or gas)
 
   function current() {
     const id = decodeURIComponent(location.hash.replace(/^#/, "")).toLowerCase();
@@ -29,13 +29,13 @@
     return C.techAccess ? "open" : "locked";
   }
   function gate(state) {
-    const hdr = `<span class="eyebrow">Elements of tech diving</span><h1>Members only</h1>`;
+    const hdr = `<span class="eyebrow">Elements of Technical Diving</span><h1>Members only</h1>`;
     const msg = {
       offline: `<p>The log in service couldn't be loaded. Check your connection and refresh the page.</p>`,
       loading: `<p class="hint">Checking your log in…</p>`,
       signin: `<p>This section opens for students once their instructor switches it on. Log in to see it.</p>
         <div class="row-actions"><a class="btn primary" href="account.html#then=tech-diving">Log in</a></div>`,
-      locked: `<p>Your instructor hasn't opened Elements of tech diving for your account yet. When you're ready for technical training, ask us and we'll switch it on.</p>
+      locked: `<p>Your instructor hasn't opened Elements of Technical Diving for your account yet. When you're ready for technical training, ask us and we'll switch it on.</p>
         <div class="row-actions"><a class="btn primary" href="account.html">Student portal</a><a class="btn" href="available-classes.html">See technical courses</a></div>`
     }[state];
     return `<section class="panel gate-card">${state === "loading" ? msg : hdr + msg}</section>`;
@@ -53,7 +53,7 @@
         <ul class="td-menu" id="td-sub-${p.id}">${[p].concat(sub).map(s => `<li><a href="#${s.id}"${s.id === cur ? ' aria-current="page"' : ""}>${s.id === p.id ? esc(p.label) + " overview" : esc(s.label)}</a></li>`).join("")}</ul></li>`;
     };
     const row2 = group ? `<nav class="td-subtabs" aria-label="${esc(byId[group].label)}"><a href="#${group}" class="${cur === group ? "on" : ""}"${cur === group ? ' aria-current="page"' : ""}>Overview</a>${kids(group).map(s => `<a href="#${s.id}" class="${s.id === cur ? "on" : ""}"${s.id === cur ? ' aria-current="page"' : ""}>${esc(s.label)}</a>`).join("")}</nav>` : "";
-    return `<nav class="td-tabs" aria-label="Elements of tech diving"><ul>${top.map(item).join("")}</ul></nav>${row2}`;
+    return `<nav class="td-tabs" aria-label="Elements of Technical Diving"><ul>${top.map(item).join("")}</ul></nav>${row2}`;
   }
 
   // ---------- pages ----------
@@ -70,7 +70,8 @@
       [172, 238, "Left wrist: compass"],
       [468, 238, "Right wrist: computer or bottom timer"],
       [262, 292, "Left hip D-ring: SPG"],
-      [380, 292, "Right hip: light canister, knife on the left of the waistband"],
+      [380, 292, "Right hip: light canister, knife on the waistband in front of it"],
+      [346, 302, "Waistband: line cutter on the left side of the belt buckle"],
       [320, 336, "Crotch strap: reel on the rear D-ring"],
       [282, 372, "Left pocket: safety spool, backup mask"],
       [358, 372, "Right pocket: small SMB and spool, wet notes"]
@@ -96,13 +97,9 @@
     const cards = top.filter(p => p.id !== "home").map(p => `<a class="td-card" href="#${p.id}"><b>${esc(p.label)}</b><span>${esc(p.lead || "")}</span>
       ${kids(p.id).length ? `<em>${kids(p.id).map(k => esc(k.label)).join(" · ")}</em>` : ""}</a>`).join("");
     return `<section class="td-hero">
-        <svg class="td-topo" aria-hidden="true" viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor" stroke-width="1">
-          ${[1, .82, .64, .47, .3, .15].map(k => `<ellipse cx="470" cy="150" rx="${220 * k}" ry="${130 * k}" transform="rotate(-14 470 150)"/>`).join("")}
-          ${[1, .7, .42].map(k => `<ellipse cx="90" cy="40" rx="${160 * k}" ry="${70 * k}" transform="rotate(12 90 40)"/>`).join("")}</g></svg>
-        ${ROSE}
         <div class="td-hero-text"><span class="td-eyebrow">Limitless Diving &amp; Technical Training · Dive Team 6</span>
-          <h1>Elements of tech diving</h1>
-          <p class="td-motto"><i lang="la">Submersio · per artem et disciplinam</i><span>Diving, through skill and discipline</span></p>
+          <h1>Elements of Technical Diving</h1>
+          <p class="td-motto"><b lang="la">Submersio · per artem et disciplinam</b><i>Diving, through skill and discipline</i></p>
           <p class="td-lead">Technical diving starts long before you get wet. It starts with a rig where every piece has a reason to be there, in the same place on every diver on the team. Work through these pages from the skin out, the way you'd get dressed for a dive.</p>
           <div class="row-actions"><a class="btn primary" href="#dir">Start with DIR</a><a class="btn" href="#gear">Where the gear goes</a></div></div>
       </section>
@@ -117,11 +114,12 @@
   function page(p) {
     const ph = p.photo ? `<img class="photo-hero td-photo" src="photos/${esc(p.photo[0])}.webp" alt="${esc(p.photo[1])}" style="object-position:${esc(p.photo[2] || "50% 50%")}">` : "";
     const i = PAGES.indexOf(p), prev = PAGES[i - 1], next = PAGES[i + 1];
-    return `${ph}<section class="pub-hero td-head"><span class="eyebrow">${p.parent ? esc(byId[p.parent].label) + " · " : ""}Elements of tech diving</span>
+    return `${ph}<section class="pub-hero td-head"><span class="eyebrow">${p.parent ? esc(byId[p.parent].label) + " · " : ""}Elements of Technical Diving</span>
         <h1>${esc(p.title || p.label)}</h1><p>${esc(p.lead || "")}</p></section>
       <article class="panel td-article">${ROSE.replace('class="td-rose"', 'class="td-rose watermark"')}
         ${(p.sections || []).map(([h, html]) => `<section class="td-sec">${h ? `<h2 class="sec">${esc(h)}</h2>` : ""}${html}</section>`).join("")}
         ${p.id === "gear" ? rigDiagram() : ""}
+        ${p.tool === "gascalc" ? `<section class="td-sec td-calc" id="gascalc"></section>` : ""}
         ${p.check ? `<details class="td-check"><summary><b>Quick check:</b> ${esc(p.check[0])}</summary><p>${esc(p.check[1])}</p></details>` : ""}
       </article>
       <nav class="td-pager" aria-label="Next and previous">${prev ? `<a class="btn" href="#${prev.id}">‹ ${esc(prev.label)}</a>` : "<span></span>"}${next ? `<a class="btn primary" href="#${next.id}">${esc(next.label)} ›</a>` : `<a class="btn" href="#home">Back to the start</a>`}</nav>`;
@@ -129,10 +127,11 @@
 
   function render() {
     const state = access();
-    if (state !== "open") { main.innerHTML = gate(state); document.title = "Elements of tech diving · Limitless Diving"; return; }
+    if (state !== "open") { main.innerHTML = gate(state); document.title = "Elements of Technical Diving · Limitless Diving"; return; }
     const cur = current(), p = byId[cur];
-    document.title = (cur === "home" ? "Elements of tech diving" : (p.title || p.label) + " · Elements of tech diving") + " · Limitless Diving";
+    document.title = (cur === "home" ? "Elements of Technical Diving" : (p.title || p.label) + " · Elements of Technical Diving") + " · Limitless Diving";
     main.innerHTML = tabs(cur) + (cur === "home" ? home() : page(p));
+    if (p.tool === "gascalc" && window.LDGasCalc) window.LDGasCalc.mount(main.querySelector("#gascalc"));
   }
 
   window.addEventListener("hashchange", () => { open = ""; render(); window.scrollTo({ top: Math.max(0, main.offsetTop - 8), behavior: "smooth" }); });

@@ -5,27 +5,27 @@
 
 /* Hero: full-width photo, deep-water gradient, big headline. */
 .home-hero { position: relative; overflow: hidden; border-radius: 18px; min-height: clamp(440px, 62vh, 600px); display: flex; align-items: flex-end;
-  background: var(--deep); color: #e6f4f5; isolation: isolate; }
+  background: var(--deep); color: #e8eef6; isolation: isolate; }
 .home-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .home-hero::after { content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(100deg, rgba(4, 19, 27, .92) 0%, rgba(4, 19, 27, .72) 42%, rgba(4, 19, 27, .15) 75%, rgba(4, 19, 27, .05) 100%),
-    linear-gradient(0deg, rgba(4, 19, 27, .7) 0%, transparent 45%); }
+  background: linear-gradient(100deg, rgba(2, 8, 18, .92) 0%, rgba(2, 8, 18, .72) 42%, rgba(2, 8, 18, .15) 75%, rgba(2, 8, 18, .05) 100%),
+    linear-gradient(0deg, rgba(2, 8, 18, .7) 0%, transparent 45%); }
 .home-hero-text { padding: clamp(22px, 5vw, 56px); max-width: 680px; }
-.home-eyebrow { display: inline-block; font-family: var(--font-mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #5fc4cf;
-  border: 1px solid rgba(95, 196, 207, .5); border-radius: 999px; padding: 4px 12px; }
+.home-eyebrow { display: inline-block; font-family: var(--font-mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #e3b23c;
+  border: 1px solid rgba(227, 178, 60, .55); border-radius: 999px; padding: 4px 12px; }
 .home-hero h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(38px, 6.2vw, 66px); line-height: 1.02; margin: 14px 0 12px; color: #fff; letter-spacing: .01em; }
-.home-motto { margin: 0 0 14px; font-family: var(--font-display); font-style: italic; font-size: clamp(18px, 2.2vw, 22px); color: #5fc4cf; letter-spacing: .04em; }
-.home-motto small { display: block; font-family: var(--font-body); font-style: normal; font-size: 13px; letter-spacing: 0; color: #b9dde1; margin-top: 2px; }
+.home-motto { margin: 0 0 14px; font-family: var(--font-display); font-style: italic; font-size: clamp(18px, 2.2vw, 22px); color: #3ab8ff; letter-spacing: .04em; }
+.home-motto small { display: block; font-family: var(--font-body); font-style: normal; font-size: 13px; letter-spacing: 0; color: #aebdd0; margin-top: 2px; }
 .home-lead { font-size: clamp(16px, 1.6vw, 19px); line-height: 1.55; color: #d6ecef; margin: 0 0 22px; }
 .home-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .home-actions .btn { text-decoration: none; font-weight: 700; padding: 11px 20px; font-size: 16px; border-radius: 999px; }
-.home-actions .btn.primary { background: #5fc4cf; border-color: #5fc4cf; color: #062027; }
-.home-actions .btn.primary:hover { background: #8fdbe2; border-color: #8fdbe2; }
-.home-actions .btn.ghost { background: transparent; color: #fff; border: 1.5px solid rgba(230, 244, 245, .7); }
-.home-actions .btn.ghost:hover { background: rgba(230, 244, 245, .12); border-color: #fff; }
+.home-actions .btn.primary { background: #3ab8ff; border-color: #3ab8ff; color: #021022; }
+.home-actions .btn.primary:hover { background: #8fd0ff; border-color: #8fd0ff; }
+.home-actions .btn.ghost { background: transparent; color: #fff; border: 1.5px solid rgba(232, 238, 246, .7); }
+.home-actions .btn.ghost:hover { background: rgba(232, 238, 246, .12); border-color: #fff; }
 
 .home-bubbles { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-.home-bubbles i { position: absolute; bottom: -20px; border-radius: 50%; border: 1.5px solid rgba(230, 244, 245, .6); background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .7) 0 18%, rgba(230, 244, 245, .1) 22%);
+.home-bubbles i { position: absolute; bottom: -20px; border-radius: 50%; border: 1.5px solid rgba(232, 238, 246, .6); background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .7) 0 18%, rgba(232, 238, 246, .1) 22%);
   animation: home-rise 9s linear infinite; }
 @keyframes home-rise { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translate(8px, -320px); } 100% { transform: translate(-6px, -680px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .home-bubbles { display: none; } }
@@ -44,23 +44,20 @@
 .home-who-card h3 { font-size: 24px; margin: 0 0 6px; }
 .home-who-card p { margin: 0; line-height: 1.55; }
 
-/* What we believe: dark band with topo rings and a compass rose. */
-.home-beliefs { position: relative; overflow: hidden; border-radius: 18px; padding: clamp(24px, 4vw, 44px); color: #e6f4f5;
-  background:
-    repeating-radial-gradient(ellipse at 88% 12%, transparent 0 22px, rgba(108, 192, 234, .14) 22px 23px),
-    repeating-radial-gradient(ellipse at 6% 96%, transparent 0 18px, rgba(108, 192, 234, .1) 18px 19px),
-    linear-gradient(160deg, #0b4a78 0%, #08345a 55%, #04131b 100%); }
+/* What we believe: dark band on Jamie's neon topo-wave texture (bg-waves.jpg). */
+.home-beliefs { position: relative; overflow: hidden; border-radius: 18px; padding: clamp(24px, 4vw, 44px); color: #e8eef6;
+  background: #02070f url("bg-waves.jpg?v=20261215") center / cover no-repeat; border: 1px solid rgba(58, 184, 255, .25); }
 .home-beliefs .home-h2 { color: #fff; }
-.home-beliefs .home-h2::before { background: #5fc4cf; }
-.home-beliefs .home-sub { color: #b9dde1; }
+.home-beliefs .home-h2::before { background: #3ab8ff; }
+.home-beliefs .home-sub { color: #aebdd0; }
 .home-belief-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; }
-.home-belief { background: rgba(4, 19, 27, .45); border: 1px solid rgba(108, 192, 234, .28); border-radius: 14px; padding: 18px; backdrop-filter: blur(2px); }
+.home-belief { background: rgba(2, 8, 18, .72); border: 1px solid rgba(108, 192, 234, .28); border-radius: 14px; padding: 18px; backdrop-filter: blur(2px); }
 .home-belief h3 { color: #fff; font-size: 21px; line-height: 1.15; margin: 12px 0 6px; }
 .home-belief p { margin: 0; color: #cfe6ea; line-height: 1.5; }
-.home-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #5fc4cf; color: #062027; }
+.home-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #3ab8ff; color: #021022; }
 .home-icon svg { width: 26px; height: 26px; }
-.home-more { margin: 18px 0 0; color: #b9dde1; }
-.home-more a { color: #8fdbe2; font-weight: 700; }
+.home-more { margin: 18px 0 0; color: #aebdd0; }
+.home-more a { color: #8fd0ff; font-weight: 700; }
 
 /* Progression: a descent line with depth markers. */
 .home-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; counter-reset: st; position: relative; }
@@ -92,11 +89,14 @@
 .home-strip img { aspect-ratio: 4 / 3; }
 
 /* Closing call to action. */
-.home-cta { text-align: center; border-radius: 18px; padding: clamp(28px, 5vw, 52px) 20px; color: #e6f4f5;
-  background: repeating-radial-gradient(circle at 50% 120%, transparent 0 26px, rgba(108, 192, 234, .13) 26px 27px), linear-gradient(180deg, #0f6a9e, #08345a); }
+.home-cta { text-align: center; border-radius: 18px; padding: clamp(28px, 5vw, 52px) 20px; color: #e8eef6;
+  /* Jamie's neon topo-wave texture (bg-waves.jpg): dark in the middle, so the text sits there. */
+  background: #02070f url("bg-waves.jpg?v=20261215") center / cover no-repeat; border: 1px solid rgba(58, 184, 255, .25);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
 .home-cta h2 { font-family: var(--font-display); font-size: clamp(30px, 4.5vw, 44px); margin: 0 0 8px; color: #fff; }
-.home-cta > p { margin: 0 auto 20px; max-width: 54ch; color: #d6ecef; font-size: 17px; }
+.home-cta > p { margin: 0 auto 20px; max-width: 54ch; color: #e8eef6; font-size: 17px; }
 .home-cta .home-actions { justify-content: center; }
+.home-cta .home-actions a, .home-cta .home-actions .btn { text-shadow: none; }
 .home-motto.small { margin: 22px 0 0; font-size: 16px; opacity: .9; }
 .home-cta .home-motto.small { display: block; text-align: center; max-width: none; margin: 22px auto 0; }
 @media (max-width: 560px) {
