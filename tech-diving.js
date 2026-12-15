@@ -70,7 +70,8 @@
       [172, 238, "Left wrist: compass"],
       [468, 238, "Right wrist: computer or bottom timer"],
       [262, 292, "Left hip D-ring: SPG"],
-      [380, 292, "Right hip: light canister, knife on the left of the waistband"],
+      [380, 292, "Right hip: light canister, knife on the waistband in front of it"],
+      [346, 302, "Waistband: line cutter on the left side of the belt buckle"],
       [320, 336, "Crotch strap: reel on the rear D-ring"],
       [282, 372, "Left pocket: safety spool, backup mask"],
       [358, 372, "Right pocket: small SMB and spool, wet notes"]
