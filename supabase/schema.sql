@@ -328,9 +328,10 @@ $$;
 revoke all on function public.my_tech_access() from public, anon;
 grant execute on function public.my_tech_access() to authenticated;
 
--- ---------- Elements of Technical Diving test (added 2026-12-16) ----------
--- tech-diving.html#test (tech-test.js): 30 questions, 90% to pass. The answer key lives only here, so a result
--- can't be faked from the browser. Change a question in tech-test.js? Change its key below too.
+-- ---------- Elements of Technical Diving test (added 2026-12-16, question bank 2026-12-16) ----------
+-- tech-diving.html#test (tech-test.js): a bank of 60 questions; each attempt draws 30 (at least one from every tab),
+-- 90% to pass. The answer key lives only here, so a result can't be faked from the browser.
+-- Change a question in tech-test.js? Change its key below too. c = the right option (from 0), g = the tab it belongs to.
 -- Students see their own results; Dive Masters and up see everyone's; Instructors and Admins can delete one.
 create table if not exists public.tech_test_results (
   id bigint generated always as identity primary key,
@@ -352,14 +353,123 @@ create policy "Instructors delete test results" on public.tech_test_results
 revoke all on public.tech_test_results from anon, authenticated;
 grant select, delete on public.tech_test_results to authenticated;
 
--- Marks an attempt and saves it. picked = { "q01": 2, ... } (option numbers from 0). Returns the result with the key.
+-- The questions drawn for each member's attempt in progress (one at a time). Only the functions below touch it.
+create table if not exists public.tech_test_draws (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  ids text[] not null,
+  drawn_at timestamptz not null default now()
+);
+alter table public.tech_test_draws enable row level security;
+revoke all on public.tech_test_draws from anon, authenticated;
+
+create or replace function public.tech_test_key()
+returns jsonb
+language sql immutable set search_path = ''
+as $$
+  select '{
+    "q01": {"c": 1, "g": "dir"},
+    "q02": {"c": 2, "g": "exposure"},
+    "q03": {"c": 1, "g": "backplate"},
+    "q04": {"c": 0, "g": "wing"},
+    "q05": {"c": 2, "g": "regulators"},
+    "q06": {"c": 1, "g": "fins"},
+    "q07": {"c": 3, "g": "tanks"},
+    "q08": {"c": 0, "g": "tanks"},
+    "q09": {"c": 2, "g": "gear"},
+    "q10": {"c": 3, "g": "gear"},
+    "q11": {"c": 1, "g": "gear"},
+    "q12": {"c": 2, "g": "predive"},
+    "q13": {"c": 3, "g": "predive"},
+    "q14": {"c": 0, "g": "predive"},
+    "q15": {"c": 0, "g": "gas"},
+    "q16": {"c": 2, "g": "gas"},
+    "q17": {"c": 2, "g": "gas"},
+    "q18": {"c": 0, "g": "buoyancy"},
+    "q19": {"c": 2, "g": "buoyancy"},
+    "q20": {"c": 3, "g": "buoyancy"},
+    "q21": {"c": 0, "g": "skills"},
+    "q22": {"c": 1, "g": "skills"},
+    "q23": {"c": 2, "g": "planning"},
+    "q24": {"c": 1, "g": "planning"},
+    "q25": {"c": 1, "g": "gases"},
+    "q26": {"c": 0, "g": "gases"},
+    "q27": {"c": 1, "g": "gases"},
+    "q28": {"c": 3, "g": "deco"},
+    "q29": {"c": 2, "g": "deco"},
+    "q30": {"c": 0, "g": "safety"},
+    "q31": {"c": 1, "g": "dir"},
+    "q32": {"c": 2, "g": "dir"},
+    "q33": {"c": 0, "g": "exposure"},
+    "q34": {"c": 3, "g": "exposure"},
+    "q35": {"c": 1, "g": "backplate"},
+    "q36": {"c": 0, "g": "backplate"},
+    "q37": {"c": 2, "g": "wing"},
+    "q38": {"c": 1, "g": "regulators"},
+    "q39": {"c": 0, "g": "regulators"},
+    "q40": {"c": 3, "g": "fins"},
+    "q41": {"c": 2, "g": "tanks"},
+    "q42": {"c": 1, "g": "tanks"},
+    "q43": {"c": 0, "g": "tanks"},
+    "q44": {"c": 3, "g": "gear"},
+    "q45": {"c": 1, "g": "gear"},
+    "q46": {"c": 0, "g": "gear"},
+    "q47": {"c": 1, "g": "predive"},
+    "q48": {"c": 2, "g": "predive"},
+    "q49": {"c": 1, "g": "gas"},
+    "q50": {"c": 2, "g": "gas"},
+    "q51": {"c": 3, "g": "buoyancy"},
+    "q52": {"c": 0, "g": "skills"},
+    "q53": {"c": 1, "g": "planning"},
+    "q54": {"c": 2, "g": "gases"},
+    "q55": {"c": 2, "g": "gases"},
+    "q56": {"c": 1, "g": "deco"},
+    "q57": {"c": 3, "g": "deco"},
+    "q58": {"c": 0, "g": "safety"},
+    "q59": {"c": 1, "g": "safety"},
+    "q60": {"c": 2, "g": "safety"}
+  }'::jsonb;
+$$;
+revoke all on function public.tech_test_key() from public, anon, authenticated;
+
+-- Starts an attempt: picks 30 questions, one from every tab first, then the rest at random, in a random order.
+-- An attempt that hasn't been handed in yet keeps its questions (so a refresh doesn't give a new test).
+create or replace function public.start_tech_test()
+returns text[]
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  picked text[];
+begin
+  if (select auth.uid()) is null then
+    raise exception 'Log in first' using errcode = '42501';
+  end if;
+  if not public.my_tech_access() then
+    raise exception 'Elements of Technical Diving isn''t open for your account yet' using errcode = '42501';
+  end if;
+  select d.ids into picked from public.tech_test_draws d where d.user_id = (select auth.uid()) and d.drawn_at > now() - interval '7 days';
+  if picked is not null then return picked; end if;
+  with qs as (select e.key as id, e.value ->> 'g' as g, random() as r from jsonb_each(public.tech_test_key()) e),
+       firsts as (select distinct on (g) id from qs order by g, r),
+       rest as (select id from qs where id not in (select id from firsts) order by random()
+                limit greatest(0, 30 - (select count(*) from firsts)))
+  select array_agg(id order by random()) into picked from (select id from firsts union all select id from rest) x;
+  insert into public.tech_test_draws (user_id, ids, drawn_at) values ((select auth.uid()), picked, now())
+  on conflict (user_id) do update set ids = excluded.ids, drawn_at = excluded.drawn_at;
+  return picked;
+end;
+$$;
+revoke all on function public.start_tech_test() from public, anon;
+grant execute on function public.start_tech_test() to authenticated;
+
+-- Marks the attempt drawn by start_tech_test() and saves it. picked = { "q07": 2, ... } (option numbers from 0).
+-- Questions left out count as wrong. Returns the result with the key.
 create or replace function public.submit_tech_test(picked jsonb)
 returns jsonb
 language plpgsql security definer set search_path = ''
 as $$
 declare
-  answer_key constant jsonb := '{"q01": 1, "q02": 2, "q03": 1, "q04": 0, "q05": 2, "q06": 1, "q07": 3, "q08": 0, "q09": 2, "q10": 3, "q11": 1, "q12": 2, "q13": 3, "q14": 0, "q15": 0, "q16": 2, "q17": 2, "q18": 0, "q19": 2, "q20": 3, "q21": 0, "q22": 1, "q23": 2, "q24": 1, "q25": 1, "q26": 0, "q27": 1, "q28": 3, "q29": 2, "q30": 0}';
-  q text; right_one int; mine int; got int := 0; n int := 0; mark int; ok boolean;
+  answer_key constant jsonb := public.tech_test_key();
+  drawn text[]; q text; right_one int; mine int; got int := 0; n int := 0; mark int; ok boolean;
   graded jsonb := '{}'::jsonb; new_id bigint; taken timestamptz := now();
 begin
   if (select auth.uid()) is null then
@@ -368,16 +478,23 @@ begin
   if not public.my_tech_access() then
     raise exception 'Elements of Technical Diving isn''t open for your account yet' using errcode = '42501';
   end if;
-  for q, right_one in select e.key, e.value::int from jsonb_each_text(answer_key) e loop
+  select d.ids into drawn from public.tech_test_draws d where d.user_id = (select auth.uid());
+  if drawn is null then
+    raise exception 'Start the test first' using errcode = 'P0002';
+  end if;
+  foreach q in array drawn loop
+    continue when not (answer_key ? q);
     n := n + 1;
+    right_one := (answer_key -> q ->> 'c')::int;
     mine := case when jsonb_typeof(picked -> q) = 'number' then (picked ->> q)::numeric::int end;
     if mine = right_one then got := got + 1; end if;
     graded := graded || jsonb_build_object(q, jsonb_build_object('a', mine, 'c', right_one));
   end loop;
   mark := ceil(n * 0.9);
-  ok := got >= mark;
+  ok := n > 0 and got >= mark;
   insert into public.tech_test_results (user_id, taken_at, score, total, passed, answers)
   values ((select auth.uid()), taken, got, n, ok, graded) returning id into new_id;
+  delete from public.tech_test_draws where user_id = (select auth.uid());
   return jsonb_build_object('id', new_id, 'user_id', (select auth.uid()), 'taken_at', taken, 'score', got, 'total', n,
     'passed', ok, 'pass_mark', mark, 'answers', graded);
 end;
