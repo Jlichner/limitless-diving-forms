@@ -328,6 +328,63 @@ $$;
 revoke all on function public.my_tech_access() from public, anon;
 grant execute on function public.my_tech_access() to authenticated;
 
+-- ---------- Elements of Technical Diving test (added 2026-12-16) ----------
+-- tech-diving.html#test (tech-test.js): 30 questions, 90% to pass. The answer key lives only here, so a result
+-- can't be faked from the browser. Change a question in tech-test.js? Change its key below too.
+-- Students see their own results; Dive Masters and up see everyone's; Instructors and Admins can delete one.
+create table if not exists public.tech_test_results (
+  id bigint generated always as identity primary key,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  taken_at timestamptz not null default now(),
+  score int not null,
+  total int not null,
+  passed boolean not null,
+  answers jsonb not null default '{}'::jsonb      -- { "q01": { "a": what they picked, "c": the right answer } }
+);
+create index if not exists tech_test_results_user_idx on public.tech_test_results (user_id, taken_at desc);
+alter table public.tech_test_results enable row level security;
+drop policy if exists "See your own test results; staff see all" on public.tech_test_results;
+create policy "See your own test results; staff see all" on public.tech_test_results
+  for select to authenticated using (user_id = (select auth.uid()) or public.has_role('divemaster'));
+drop policy if exists "Instructors delete test results" on public.tech_test_results;
+create policy "Instructors delete test results" on public.tech_test_results
+  for delete to authenticated using (public.has_role('instructor'));
+revoke all on public.tech_test_results from anon, authenticated;
+grant select, delete on public.tech_test_results to authenticated;
+
+-- Marks an attempt and saves it. picked = { "q01": 2, ... } (option numbers from 0). Returns the result with the key.
+create or replace function public.submit_tech_test(picked jsonb)
+returns jsonb
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  answer_key constant jsonb := '{"q01": 1, "q02": 2, "q03": 1, "q04": 0, "q05": 2, "q06": 1, "q07": 3, "q08": 0, "q09": 2, "q10": 3, "q11": 1, "q12": 2, "q13": 3, "q14": 0, "q15": 0, "q16": 2, "q17": 2, "q18": 0, "q19": 2, "q20": 3, "q21": 0, "q22": 1, "q23": 2, "q24": 1, "q25": 1, "q26": 0, "q27": 1, "q28": 3, "q29": 2, "q30": 0}';
+  q text; right_one int; mine int; got int := 0; n int := 0; mark int; ok boolean;
+  graded jsonb := '{}'::jsonb; new_id bigint; taken timestamptz := now();
+begin
+  if (select auth.uid()) is null then
+    raise exception 'Log in first' using errcode = '42501';
+  end if;
+  if not public.my_tech_access() then
+    raise exception 'Elements of Technical Diving isn''t open for your account yet' using errcode = '42501';
+  end if;
+  for q, right_one in select e.key, e.value::int from jsonb_each_text(answer_key) e loop
+    n := n + 1;
+    mine := case when jsonb_typeof(picked -> q) = 'number' then (picked ->> q)::numeric::int end;
+    if mine = right_one then got := got + 1; end if;
+    graded := graded || jsonb_build_object(q, jsonb_build_object('a', mine, 'c', right_one));
+  end loop;
+  mark := ceil(n * 0.9);
+  ok := got >= mark;
+  insert into public.tech_test_results (user_id, taken_at, score, total, passed, answers)
+  values ((select auth.uid()), taken, got, n, ok, graded) returning id into new_id;
+  return jsonb_build_object('id', new_id, 'user_id', (select auth.uid()), 'taken_at', taken, 'score', got, 'total', n,
+    'passed', ok, 'pass_mark', mark, 'answers', graded);
+end;
+$$;
+revoke all on function public.submit_tech_test(jsonb) from public, anon;
+grant execute on function public.submit_tech_test(jsonb) to authenticated;
+
 -- ---------- Tools access: Nitrox calculator and Diving physics (added 2026-11-22) ----------
 -- On for everyone by default. Instructors and Admins switch a tool off (or back on) for one person from
 -- Records → Student accounts. tool is 'nitrox' or 'physics'. Makes their profile row if they don't have one yet.

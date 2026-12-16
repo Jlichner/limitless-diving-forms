@@ -23,7 +23,7 @@
 
   // view.auth: "signin" | "signup" | "forgot" | "recover" (set a new password after the email link)
   const view = { auth: "signin", note: "", noteKind: "", busy: false, vals: {} };  // vals: what was typed in the sign-in form (not passwords)
-  let profile = null, progress = [], classes = [], agreements = [], signups = [], loadError = "", lastUser = null;
+  let profile = null, progress = [], classes = [], agreements = [], signups = [], tests = [], loadError = "", lastUser = null;
   let optOut = null;   // opted out of group emails (null: not known yet, or email groups not set up in Supabase)
   // The agreement being read (from the email link, account.html#agreement=<id>, or "Read and sign").
   function hashAgreement() { const m = /^#agreement=([^&]+)$/.exec(location.hash); return m ? decodeURIComponent(m[1]) : ""; }
@@ -135,6 +135,12 @@
   }
   // Each entry links to its information page (event.html) to join or sign up; the member's own sign-up shows as a badge.
   const SIGNUP_BADGE = { joined: "You're going", pending: "Sign-up sent", enrolled: "You're enrolled" };
+  // The Elements of Technical Diving test (tech-test.js): best result so far. 90% passes.
+  function testLine() {
+    if (!tests.length) return `<p class="hint">Test: not taken yet. 30 questions, 90% to pass.</p>`;
+    const pass = tests.find(x => x.passed), best = pass || tests.slice().sort((a, b) => b.score - a.score)[0];
+    return `<p class="hint"><b>Test: ${pass ? "passed" : "not passed yet"}</b> · ${pass ? "" : "best "}${best.score} / ${best.total} (${Math.round(best.score / best.total * 100)}%) on ${esc(fmtWhen(best.taken_at))}${tests.length > 1 ? ` · ${tests.length} attempts` : ""}</p>`;
+  }
   function classCard(k, mine) {
     const su = signups.find(x => x.class_id === k.id), badge = mine ? "You're enrolled" : su && SIGNUP_BADGE[su.status];
     return `<li class="acct-class${badge ? " mine" : ""}"><i class="cal-dot ${/^k[0-5]$/.test(k.color || "") ? k.color : "k0"}" aria-hidden="true"></i>
@@ -190,7 +196,8 @@
           <button class="btn small${x.signed_at ? "" : " primary"}" data-act="agr-open" data-id="${esc(x.id)}">${x.signed_at ? "View or print" : "Read and sign"}</button></li>`).join("")}</ul></section>` : ""}
         ${C.techAccess ? `<section class="panel tech-card"><span class="eyebrow">Unlocked for you</span><h2 class="sec">Elements of Technical Diving</h2>
           <p class="hint"><i lang="la">Submersio · per artem et disciplinam</i>. ${C.instructor ? "You can open it as staff. Switch it on for a student in Records → Student accounts." : "Your instructor has opened the tech diving gear and configuration lessons for you."}</p>
-          <a class="btn primary" href="tech-diving.html">Open Elements of Technical Diving</a></section>` : ""}
+          ${testLine()}
+          <div class="row-actions"><a class="btn primary" href="tech-diving.html">Open Elements of Technical Diving</a><a class="btn" href="tech-diving.html#test">${tests.some(x => x.passed) ? "Test results" : "Take the test"}</a></div></section>` : ""}
         <section class="panel"><h2 class="sec">Upcoming events</h2>
           ${upcoming.length ? `<ul class="acct-classes">${upcoming.slice(0, 6).map(k => classCard(k, mineIds.has(k.id))).join("")}</ul>` : `<p class="hint">Nothing is scheduled right now.</p>`}
           <p class="hint">Click one for its details, to join or to sign up. <a href="classes.html">See the full class calendar</a></p></section>
@@ -310,14 +317,16 @@
   async function loadAll() {
     const C = window.LDCloud, sb = C.client, uid = C.user.id;
     loadError = "";
-    const [p, pr, cl, ag, su, mo] = await Promise.all([
+    const [p, pr, cl, ag, su, mo, tt] = await Promise.all([
       sb.from("student_profiles").select("*").eq("id", uid).maybeSingle(),
       sb.from("student_progress").select("*").eq("student_id", uid).order("updated_at", { ascending: false }),
       sb.from("classes").select("*"),
       sb.from("agreements").select("*").eq("student_id", uid).order("sent_at", { ascending: false }),
       sb.from("event_signups").select("class_id,status").eq("student_id", uid),
-      sb.rpc("my_email_opt_out").then(r => r, err => ({ error: err }))
+      sb.rpc("my_email_opt_out").then(r => r, err => ({ error: err })),
+      sb.from("tech_test_results").select("score,total,passed,taken_at").eq("user_id", uid).order("taken_at", { ascending: false }).limit(20).then(r => r, err => ({ error: err }))
     ]);
+    tests = tt.error ? [] : tt.data || [];
     optOut = mo.error ? null : mo.data === true;
     signups = su.error ? [] : su.data || [];
     agreements = ag.error ? [] : ag.data || [];
@@ -485,7 +494,7 @@
     if (event === "PASSWORD_RECOVERY") { view.auth = "recover"; setNote(""); render(); return; }
     const uid = C.user && C.user.id;
     if (uid !== lastUser) {
-      lastUser = uid; profile = null; progress = []; classes = []; agreements = []; signups = []; optOut = null;
+      lastUser = uid; profile = null; progress = []; classes = []; agreements = []; signups = []; tests = []; optOut = null;
       render();
       if (uid) { setNote(""); try { await loadAll(); } catch (err) { loadError = C.explain(err); profile = profile || blankProfile(uid); render(); } }
     }
