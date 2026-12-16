@@ -797,9 +797,8 @@
           <tr><td>Wetsuit</td><td>+6</td><td>+22</td><td>+6</td><td>+22</td></tr>
           <tr><td><b>Weight belt</b></td><td>−12</td><td>−12</td><td>−8</td><td>−8</td></tr>
           <tr><td><b>Wing needed</b></td><td>+22</td><td>0</td><td>+24</td><td>0</td></tr>
-          <tr><td><b>Wing fails: drop the belt and you're</b></td><td>−10</td><td></td><td>−16</td><td></td></tr>
           </tbody></table></div>
-          <p>Read the last row carefully. Even after dropping the belt, the diver at 100 ft is 10 to 16 lb heavy with a dead wing, because the wetsuit has lost most of its lift. That's a hard swim. It's why tech divers carry redundant buoyancy (a drysuit or a second bladder), and why you keep the <b>droppable</b> part of your weight as small as the plan allows.</p>`],
+          <p>If the wing fails at 100 ft, dropping the belt still leaves this diver 10 to 16 lb heavy, because the wetsuit has lost most of its lift. That's a hard swim, and it's why tech divers carry redundant buoyancy (a drysuit or a second bladder).</p>`],
         ["Test it", ol([
           "At the end of a dive, in your normal suit, with tanks nearly empty, hold a 10 ft stop with an empty wing.",
           "Hand weight to your buddy a pound or two at a time until you can just hold the stop.",
