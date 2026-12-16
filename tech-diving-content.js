@@ -852,7 +852,417 @@
           </tbody></table></div></div>`],
         ["Kicks that keep you on depth", `<p>Every kick only works if you're already neutral and flat. If you're heavy, your fins push down to hold you up and the silt comes up. Get <a href="#buoyancy">buoyancy</a> and <a href="#trim">trim</a> right first, then kick.</p>
           ${note("For tech training we look for at least three kicks you can use in silt, and a working back kick. Fins matter here too: see <a href=\"#fins\">Fins</a> for why split fins make these kicks hard.")}`]],
-      check: ["You're over a silty bottom and need to back up 3 feet. Which kick?", "The back kick. Then a helicopter turn if you need to face another way."] }
+      check: ["You're over a silty bottom and need to back up 3 feet. Which kick?", "The back kick. Then a helicopter turn if you need to face another way."] },
+
+    { id: "skills", label: "Skills & drills", title: "Skills and drills",
+      lead: "Tech training builds on the skills you already have. If a mask flood or a lost regulator still makes your heart rate jump, that's where the work starts.",
+      photo: ["regulator", "Close-up of a diver's regulator underwater", "50% 50%"],
+      sections: [
+        ["What every tech diver should have", `${ul([
+            "<b>Total control:</b> you move exactly where you mean to, stop and hover at will.",
+            "<b>Know your gear blind:</b> eyes closed, you can find your backup regulator, inflator, backup lights, cutter and spools.",
+            "<b>Comfort:</b> nothing about the mask, the regulator or the water makes you anxious.",
+            "<b>Arms still:</b> fins do the work. Hands that paddle usually mean you're a little heavy."])}
+          <p>Logged dives and certification cards don't prove any of this. The way you behave in the water does.</p>`],
+        ["Rate yourself", `<p>Be honest. Mark each one <b>excellent</b>, <b>good enough</b> or <b>needs work</b>, and bring the list to class.</p>
+          <div class="td-table"><table>
+          <thead><tr><th>Comfort and mask</th><th>Regulator and gear</th><th>Buoyancy and finning</th></tr></thead>
+          <tbody><tr>
+          <td>${ul(["Overall comfort underwater", "Mask clearing", "Mask removal and replacement", "Swimming without a mask"])}</td>
+          <td>${ul(["Regulator recovery", "Regulator clearing", "Long hose deployment", "Assembling and checking your rig", "Finding critical items by feel", "A streamlined rig"])}</td>
+          <td>${ul(["Proper weighting", "Hovering still", "Trim and balance", "Arms still while finning", "Frog, modified frog and back kick", "Planning with a computer and with tables"])}</td>
+          </tr></tbody></table></div>`],
+        ["In this section", `<p><a href="#basicskills">The basic five</a> (mask and regulator skills) and <a href="#drills">Team drills</a> (S-drill, gas sharing, valve drill, SMB, gas checks).</p>`]],
+      check: ["Your hands keep sculling while you swim. What's the most likely cause?", "You're slightly heavy. Add a little gas to the wing, get flat, and let the fins do the work."] },
+
+    { id: "basicskills", label: "The basic five", parent: "skills", title: "The basic five",
+      lead: "Five skills you learned in open water, done again until they're boring: in trim, on depth, with nothing else moving.",
+      sections: [
+        ["The five", `<div class="td-table"><table>
+          <thead><tr><th>Skill</th><th>How we want it done</th></tr></thead>
+          <tbody>
+          <tr><td><b>1. Regulator removal and replacement</b></td><td>Take it out, exhale a slow stream of bubbles the whole time it's out, put it back and clear it.</td></tr>
+          <tr><td><b>2. Regulator exchange</b></td><td>Switch from the long hose to the necklace backup and back again, smoothly, without losing depth.</td></tr>
+          <tr><td><b>3. Long hose deployment</b></td><td>Donate the long hose to an out-of-gas teammate, switch to your necklace backup, and get the hose untangled and clear of the canister.</td></tr>
+          <tr><td><b>4. Mask flood and clear</b></td><td>Press the top of the mask to your forehead, look slightly up and exhale gently through your nose. A slow push beats a blast.</td></tr>
+          <tr><td><b>5. Mask removal and replacement</b></td><td>Off, breathe calmly without it, then back on. Check it's the right way up and no hair or hood is under the skirt before you clear it.</td></tr>
+          </tbody></table></div>
+          ${note("Use as little gas as you can to clear a mask or a regulator. It's good gas management, and on a rebreather it really counts.")}`],
+        ["Getting a lost regulator back", `${ul([
+            "<b>Sweep:</b> lean slightly right, sweep your right arm from your hip back and forward to hook the hose.",
+            "<b>Reach:</b> reach behind your head with your right hand and follow the hose from the first stage."])}
+          <p>Clear it by exhaling into it, or press the purge with your tongue blocking the mouthpiece. Keep a small stream of bubbles going while it's out of your mouth; never hold your breath.</p>`],
+        ["Swim without a mask", `<p>You should be able to swim calmly a short distance with no mask, eyes open or closed, breathing only through your mouth. Then put on your backup mask from your left pocket and carry on. There's no room in tech diving for the mask to be a worry.</p>`],
+        ["The standard", `<p>Every skill is done in a hover, flat, without sculling, and without drifting more than a few feet off depth. Break each skill into steps and settle back into trim between them. If buoyancy falls apart during a skill, slow down and practice it in smaller pieces.</p>`]],
+      check: ["You're flooding your mask and water keeps coming in. What are you probably doing?", "Pulling the bottom of the mask away from your face. Press the top to your forehead, look slightly up and exhale gently through your nose."] },
+
+    { id: "drills", label: "Team drills", parent: "skills", title: "Team drills",
+      lead: "Drills that turn basic skills into reactions you don't have to think about, so they still work when you're stressed, cold or narced.",
+      sections: [
+        ["S-drill (safety drill)", `<p>The whole team does it in the water, at the start of every dive, before going deep.</p>
+          ${ol([
+            "<b>Gear match:</b> look over each teammate. Everything in place and working, hoses routed, nothing dangling.",
+            "<b>Bubble check:</b> one diver hovers while the other looks for leaks at the valves, first stages, hoses, inflator, wing and drysuit.",
+            "<b>Gas share:</b> one diver signals out of gas, the other donates the long hose, and the pair swims a short distance sharing. It checks the hose is free and both divers are comfortable."])}
+          <p>Any problem gets fixed before the dive goes on. See <a href="#predive">Pre dive check</a> for the full routine on land.</p>`],
+        ["Gas-sharing ascent", `<p>Practice the real thing: share gas at the bottom, then make a controlled ascent together, holding stops, staying close and in contact. Agree before the dive who leads and who controls the ascent.</p>`],
+        ["Valve drill", `<p>On doubles, reach back and work each valve in turn: right post, isolator, left post. Switch regulators as you go. It proves you can reach the valves and fix a leak or free flow quickly. See <a href="#manifolds">Manifolds and valve failures</a> for the full drill.</p>`],
+        ["SMB from a spool", `<p>Send up a marker from your stop depth without going up with it: clip off, inflate, let it go, and keep the spool line tight. Practice until you can hold your stop within a foot or two the whole time. See <a href="#smb">SMB</a>.</p>`],
+        ["Gas checks", `<p>Check your gas on a schedule, not only when you remember: at the start of the bottom time, every few minutes, before every turn, and at every stop. Tell your team. See <a href="#gasuse">Gas use</a> for what the number should be.</p>`],
+        ["Practice drills", ul([
+          "Lights out: find each other and the line by touch.",
+          "Team separation: what you do if you lose sight of your team (see <a href=\"#contingency\">Contingencies</a>).",
+          "Lost mask, lost regulator, and a free flow, in any order your instructor picks.",
+          "Deco gas switch: confirm the MOD and the bottle with your teammate before every switch."])]],
+      check: ["During the bubble check you spot small bubbles at your teammate's right first stage. What now?", "Stop and fix it before the dive goes on. Tell them, check whether it's a loose fitting or an o-ring, and call the dive if it can't be fixed."] },
+
+    { id: "planning", label: "Dive planning", title: "Dive planning",
+      lead: "Plan the dive, dive the plan. Tech dives are won or lost on land, long before anyone gets wet.",
+      photo: ["scooters-dock", "Three scooters standing on a dock by a lake at sunset", "50% 60%"],
+      sections: [
+        ["How a tech dive comes together", ol([
+          "The team agrees the <b>goal</b>: what you want to see or do.",
+          "Each diver writes their own plan: gases, gas volumes, deco schedule.",
+          "The team compares plans and settles on one: the most conservative wins.",
+          "<b>Briefing</b> just before the dive: goal, plan, roles, signals, and what you'll do if things go wrong.",
+          "<b>Checks</b> on land and an S-drill in the water (see <a href=\"#predive\">Pre dive check</a> and <a href=\"#drills\">Team drills</a>)."])],
+        ["Four rules for every dive", ol([
+          "<b>The plan beats the goal.</b> Depth and time limits are fixed. If you run out of time, the goal waits for another dive.",
+          "<b>Nothing beats safety.</b>",
+          "<b>If it seems wrong, it is wrong.</b> Start the planned response straight away, no debating.",
+          "<b>Anyone can call the dive</b>, any time, for any reason, with no questions asked underwater."])],
+        ["Things that change the plan", ul([
+          "Your training and experience, and your teammates'.",
+          "Fitness, fatigue, hydration and how you feel on the day.",
+          "The environment: current, temperature, visibility, sea state, overhead.",
+          "Logistics: boat or shore, support, gas fills, how far to help.",
+          "Rules from the boat, the site, the land owner or the law."])],
+        ["In this section", `<p><a href="#team">The team</a>, <a href="#writtenplan">The written plan</a> and <a href="#awareness">Awareness in the water</a>.</p>`]],
+      check: ["You reach the planned max time just as you spot the wreck's bell. What do you do?", "Turn the dive. The plan beats the goal; the bell will still be there next time."] },
+
+    { id: "team", label: "The team", parent: "planning", title: "The team",
+      lead: "A tech dive is a team effort. Everyone in it, in the water and on the surface, has a job.",
+      sections: [
+        ["Buddy team", `<p>Your buddy or team has the same training, similar ability, the same goal, the same gear configuration, matched gases and the same plan. You start the dive together and you end it together. Each of you can and must call the dive if something's wrong.</p>
+          ${note("A teammate with a deco obligation, a different gas or a different plan can't help you the way you expect. That's why we match everything.")}`],
+        ["Who does what on a bigger dive", `<div class="td-table"><table>
+          <thead><tr><th>Role</th><th>Job</th></tr></thead>
+          <tbody>
+          <tr><td><b>Dive team</b></td><td>The divers going deepest or furthest. Dive in matched pairs or a three.</td></tr>
+          <tr><td><b>In-water support</b></td><td>Fully trained tech divers with <b>no deco of their own</b>, so they can go anywhere. They check on the team at the first stop, bring extra gas and gear, and are the first responders.</td></tr>
+          <tr><td><b>Surface support</b></td><td>Watches bubbles or markers, keeps the run times, handles gear and spare parts, and keeps oxygen and first aid ready.</td></tr>
+          <tr><td><b>Dive supervisor</b></td><td>Holds the written plans and the emergency plan, communications, and makes sure every team's plan fits together.</td></tr>
+          <tr><td><b>Boat captain</b></td><td>Has the final say over the boat and everyone on it.</td></tr>
+          </tbody></table></div>`],
+        ["The most common problem", `<p>On big dives, the most common thing support divers are asked for is <b>more gas</b>. Plan where spare cylinders are, who brings them, and how you'll ask for them (see <a href="#signals">Signals</a>).</p>`],
+        ["Leave a plan on the surface", `<p>Before every tech dive, leave a written copy of each team's plan with someone on the surface: names, gases, max depth, planned run time, and the emergency plan with the nearest chamber and emergency numbers.</p>`]],
+      check: ["Why should in-water support divers have no deco obligation?", "So they can go wherever they're needed, at any depth, and come back up without having to stop for their own deco."] },
+
+    { id: "writtenplan", label: "The written plan", parent: "planning", title: "The written plan",
+      lead: "Every number you'll need underwater, worked out on land and written in your wet notes.",
+      sections: [
+        ["What goes in the plan", `<div class="td-table"><table>
+          <thead><tr><th>Item</th><th>What to decide</th></tr></thead>
+          <tbody>
+          <tr><td>Max depth</td><td>The deepest point of the dive.</td></tr>
+          <tr><td>Bottom time</td><td>From leaving the surface until you start up.</td></tr>
+          <tr><td>Bottom gas</td><td>PO₂ no higher than 1.4 on the bottom, and narcosis (END) no deeper than 100 ft. See <a href="#gases">Breathing gases</a>.</td></tr>
+          <tr><td>Deco gases</td><td>Which mixes, and the depth you'll switch to each (no higher than PO₂ 1.6).</td></tr>
+          <tr><td>Deco schedule</td><td>Every stop depth and time, from software or tables.</td></tr>
+          <tr><td>Gas volumes</td><td>Minimum gas and turn pressure for every cylinder (see <a href="#gas">Gas management</a>).</td></tr>
+          <tr><td>Oxygen exposure</td><td>CNS % for the dive and the day.</td></tr>
+          <tr><td>Environment</td><td>Current, temperature, visibility, sea state.</td></tr>
+          <tr><td>Support</td><td>Who's on the surface and in the water, and where the oxygen and first aid are.</td></tr>
+          <tr><td>What if?</td><td>Your planned response to each likely problem (see <a href="#contingency">Contingencies</a>).</td></tr>
+          </tbody></table></div>`],
+        ["Carry the backup schedules", `<p>Write at least three schedules in your wet notes:</p>
+          ${ol(["<b>The plan:</b> your planned depth and time.", "<b>Deeper and longer:</b> the next deeper depth and the next longer time, in case you go past the plan.", "<b>Lost deco gas:</b> the schedule if you have to decompress on your bottom gas."])}
+          ${note("Copy the schedules onto your slate or wet notes yourself. Printed tables are tiny and easy to misread when you're cold and busy.")}`],
+        ["Run time, not stop time", `<p>Tables show your stops one of two ways:</p>
+          ${ul(["<b>Stop time:</b> how long to stay at each stop.", "<b>Run time:</b> the total dive time when you finish each stop."])}
+          <p>Your computer and timer count total dive time, so plan and dive in <b>run time</b>. Then you just leave each stop when your timer shows the planned run time.</p>`]],
+      check: ["Name the three schedules you should carry.", "The planned dive, the next deeper and longer schedule, and a schedule for decompressing on bottom gas if you lose your deco gas."] },
+
+    { id: "awareness", label: "Awareness", parent: "planning", title: "Awareness in the water",
+      lead: "Know what your gear, the water and your team are doing, every minute of the dive.",
+      sections: [
+        ["Three things to watch", `<div class="td-table"><table>
+          <thead><tr><th>Equipment</th><th>Environment</th><th>Team</th></tr></thead>
+          <tbody><tr>
+          <td>${ul(["Gas, against the plan", "Depth and run time", "Leaks, free flows, buoyancy changes"])}</td>
+          <td>${ul(["Current and its direction", "Visibility and silt", "Where the line, the exit or the boat is"])}</td>
+          <td>${ul(["Where everyone is", "Their breathing rate and calm", "Light signals and responses"])}</td>
+          </tr></tbody></table></div>
+          <p>A solid base of skills is what frees up your attention. If buoyancy takes all your focus, there's nothing left to notice that your teammate has drifted away.</p>`],
+        ["What the water can do", ul([
+          "<b>Current:</b> strong, changing direction, different on the bottom than at the surface, or pulling down.",
+          "<b>Visibility:</b> light and silt change quickly. Plan for a silt-out.",
+          "<b>Thermoclines:</b> sudden cold layers change gas use, buoyancy and how you feel.",
+          "<b>Overheads:</b> wrecks, caves and ice need training and a line to the exit."])],
+        ["Keep it simple", `<p>Check gas, depth and team on a rhythm, the way a pilot scans instruments. Say less with lights and hands, but say it often. A short, clear OK every few minutes keeps the whole team aware.</p>`]],
+      check: ["Name the three areas you keep track of during a dive.", "Equipment, environment and team."] },
+
+    { id: "gases", label: "Breathing gases", title: "Breathing gases",
+      lead: "What a gas does to you depends on its pressure, not its percentage. Understand partial pressure and the rest of gas choice makes sense.",
+      photo: ["dpv-purple-light", "Diver on a scooter with a purple light in dark water", "50% 50%"],
+      sections: [
+        ["Pressure and partial pressure", `<p>Every 33 ft of seawater adds one atmosphere. Each gas in a mix pushes with its share of that pressure, its <b>partial pressure</b>:</p>
+          <p><b>Partial pressure = fraction of the gas × absolute pressure (ATA)</b></p>
+          <div class="td-table"><table>
+          <thead><tr><th>Depth</th><th>ATA</th><th>PO₂ in air (21%)</th><th>PN₂ in air (79%)</th><th>PO₂ in EAN32</th></tr></thead>
+          <tbody>
+          <tr><td>Surface</td><td>1</td><td>0.21</td><td>0.79</td><td>0.32</td></tr>
+          <tr><td>33 ft</td><td>2</td><td>0.42</td><td>1.58</td><td>0.64</td></tr>
+          <tr><td>66 ft</td><td>3</td><td>0.63</td><td>2.37</td><td>0.96</td></tr>
+          <tr><td>99 ft</td><td>4</td><td>0.84</td><td>3.16</td><td>1.28</td></tr>
+          <tr><td>132 ft</td><td>5</td><td>1.05</td><td>3.95</td><td>1.60</td></tr>
+          <tr><td>198 ft</td><td>7</td><td>1.47</td><td>5.53</td><td>2.24</td></tr>
+          </tbody></table></div>
+          <p>The percentages never change. The pressures do, and that's what your body feels.</p>`],
+        ["What each gas does", `<div class="td-table"><table>
+          <thead><tr><th>Gas</th><th>Good</th><th>Watch out</th></tr></thead>
+          <tbody>
+          <tr><td><b>Oxygen</b></td><td>Keeps you alive; more of it means less inert gas to off-gas.</td><td>Too little: blackout. Too much: seizures. See <a href="#oxygen">Oxygen</a>.</td></tr>
+          <tr><td><b>Nitrogen</b></td><td>Dilutes oxygen so air is safe to breathe.</td><td>Narcotic and dense at depth; the main gas you decompress from.</td></tr>
+          <tr><td><b>Helium</b></td><td>Barely narcotic and very light, so it's easy to breathe deep.</td><td>Steals body heat, never use it in a drysuit; changes deco.</td></tr>
+          <tr><td><b>Carbon dioxide</b></td><td>Tells your body to breathe.</td><td>Builds up with hard work and dense gas; makes narcosis and oxygen toxicity worse.</td></tr>
+          </tbody></table></div>`],
+        ["In this section", `<p><a href="#oxygen">Oxygen</a>, <a href="#inert">Narcosis, density and CO₂</a> and <a href="#mixes">Mixes and labeling</a>. Practice the MOD and EAD math on the <a href="nitrox.html#learn">Nitrox learning page</a>.</p>`]],
+      check: ["What's the PO₂ of EAN32 at 99 ft?", "1.28. 0.32 × 4 ATA."] },
+
+    { id: "oxygen", label: "Oxygen", parent: "gases", title: "Oxygen: too little and too much",
+      lead: "Oxygen has a safe band. Below it you black out; above it you can have a seizure with no warning.",
+      sections: [
+        ["The safe band", `<div class="td-table"><table>
+          <thead><tr><th>PO₂</th><th>What it means</th></tr></thead>
+          <tbody>
+          <tr><td>Below 0.16</td><td><b>Hypoxia:</b> drowsy, euphoric, weak, blue lips. Below about 0.10, unconsciousness.</td></tr>
+          <tr><td>0.21</td><td>Air at the surface.</td></tr>
+          <tr><td>Up to 1.4</td><td><b>Working limit</b> for the bottom of the dive, while you're swimming and working.</td></tr>
+          <tr><td>Up to 1.6</td><td><b>Deco limit</b>, only while resting at a stop.</td></tr>
+          </tbody></table></div>
+          ${note("A gas with less than 16 to 18% oxygen (hypoxic trimix) is not safe to breathe at the surface or in the shallows. Divers who use it switch to a travel gas on the way down and up.")}`],
+        ["CNS oxygen toxicity", `<p>High PO₂ over a short time can cause a <b>seizure</b>. Underwater, a seizure usually means losing the regulator and drowning. Warning signs may come first, or not at all. Remember <b>VENTID</b>:</p>
+          ${ul(["<b>V</b>ision: tunnel vision, spots", "<b>E</b>ars: ringing or other sounds", "<b>N</b>ausea", "<b>T</b>witching or tingling, often around the lips and face", "<b>I</b>rritability, a change in mood", "<b>D</b>izziness"])}
+          <p>Cold, hard work, CO₂ buildup and being underwater all make it more likely. The leading cause is simply breathing the wrong gas at the wrong depth.</p>
+          <p><b>At the first sign:</b> signal your team and lower your PO₂ straight away. Go up if you can, or switch to the gas with the least oxygen.</p>`],
+        ["The CNS clock", `<p>Every minute at a raised PO₂ uses up part of your daily allowance. Add the minutes ÷ limit for each part of the dive.</p>
+          <div class="td-table"><table>
+          <thead><tr><th>PO₂</th><th>0.6</th><th>0.8</th><th>1.0</th><th>1.2</th><th>1.4</th><th>1.6</th></tr></thead>
+          <tbody><tr><td>Single dive limit (min)</td><td>720</td><td>450</td><td>300</td><td>210</td><td>150</td><td>45</td></tr></tbody></table></div>
+          <p>Example: 40 minutes at PO₂ 1.4 = 40 ÷ 150 ≈ <b>27%</b>. Your CNS load roughly halves every 90 minutes on the surface. If you hit a single-dive limit, take at least 2 hours on air before diving again.</p>`],
+        ["Whole-body (pulmonary) toxicity", `<p>Long exposures above about PO₂ 0.5, like long deco on oxygen or several days of nitrox, can irritate the lungs: a dry cough, chest tightness, short of breath. It's tracked in <b>OTUs</b> by your software or computer. It matters most on multi-day trips.</p>`]],
+      check: ["During a stop on oxygen at 20 ft, your lips start twitching. What do you do?", "Signal your team and switch to the gas with the least oxygen right away (your bottom gas). Stay calm, stay on the line, and let your teammate watch you."] },
+
+    { id: "inert", label: "Narcosis, density and CO₂", parent: "gases", title: "Narcosis, density and CO₂",
+      lead: "Three ways deep gas fights you: it dulls your brain, it gets harder to breathe, and it lets CO₂ build up. Helium helps with all three.",
+      sections: [
+        ["Narcosis", `<p>At depth, nitrogen (and oxygen) acts like a drink: slower thinking, poorer judgment, poor short-term memory, less awareness and more stress. You may feel it from about 60 ft on air; most divers notice it by 100 ft. Cold, dark, stress, work and CO₂ make it worse. You don't build up a real tolerance; you only get used to hiding it.</p>
+          ${ul(["Plan an <b>END</b> (equivalent narcotic depth) of <b>100 ft or less</b>, and shallower for a hard dive.", "If you feel it, ascend a few feet. It eases almost at once.", "Treat oxygen as narcotic too: count both when you work out END."])}`],
+        ["Gas density", `<p>Gas gets denser with depth: at 99 ft, air is four times as dense as at the surface. Dense gas is harder to move through the regulator and your airways, so at depth you can't breathe as fast as you might need to. Hard work at depth can leave you short of breath, and that's how CO₂ builds up.</p>`],
+        ["CO₂ buildup (hypercapnia)", `<p><b>Causes:</b> hard work, skip breathing, dense gas, a stiff regulator, a tight drysuit neck seal.</p>
+          <p><b>Signs:</b> fast breathing and air hunger, headache, anxiety, narrowed attention, fixed ideas, panic, unconsciousness.</p>
+          ${ol(["<b>Stop.</b> All work, all kicking.", "Hold onto something if you can, and signal your team.", "Slow, deep breaths: long exhales.", "Ascend a little or end the dive."])}`],
+        ["Why helium", `${ul(["About a quarter as narcotic as nitrogen.", "Much lighter, so deep gas is easier to breathe and CO₂ builds up less.", "Goes in and out of tissues faster than nitrogen."])}
+          <p><b>The trade-offs:</b> it carries heat away fast (you'll get colder, and it's never used for drysuit inflation; use argon or air), and it changes your deco. Plan it with software built for trimix.</p>`]],
+      check: ["You're short of breath at 110 ft after swimming hard into a current. What do you do?", "Stop all work, hold onto something, signal your team, and take slow deep breaths with long exhales. Ascend a little or end the dive if it doesn't settle."] },
+
+    { id: "mixes", label: "Mixes and labeling", parent: "gases", title: "Mixes and labeling",
+      lead: "Know what's in every cylinder, prove it with an analyzer, and label it so nobody can breathe the wrong gas at the wrong depth.",
+      sections: [
+        ["Naming mixes", `<div class="td-table"><table>
+          <thead><tr><th>Mix</th><th>Written</th><th>What's in it</th><th>Used for</th></tr></thead>
+          <tbody>
+          <tr><td>Air</td><td>21%</td><td>21% O₂, 79% N₂</td><td>Shallow dives, drysuit gas</td></tr>
+          <tr><td>Nitrox</td><td>EAN32</td><td>32% O₂, rest N₂</td><td>Longer no-stop time to about 100 ft</td></tr>
+          <tr><td>Rich nitrox and oxygen</td><td>EAN50, 100%</td><td>50% or 100% O₂</td><td>Deco gas</td></tr>
+          <tr><td>Helitrox</td><td>Tx 25/25</td><td>25% O₂, 25% He, rest N₂</td><td>Less narcosis to about 150 ft</td></tr>
+          <tr><td>Trimix</td><td>Tx 21/35, 18/45</td><td>O₂ first, then helium</td><td>Deeper dives with a clear head</td></tr>
+          <tr><td>Hypoxic trimix</td><td>Tx 15/55</td><td>Less than 18% O₂</td><td>Very deep; needs a travel gas</td></tr>
+          </tbody></table></div>`],
+        ["The three depths of a mix", `${ul([
+            "<b>MOD</b> (max operating depth): where PO₂ reaches your limit. Never go deeper.",
+            "<b>END</b> (equivalent narcotic depth): how narced the mix makes you, compared to air.",
+            "<b>Minimum depth</b>, for hypoxic mixes: where PO₂ is high enough to breathe it safely."])}
+          <p>Work these out for every cylinder and write them in your plan. Practice on the <a href="nitrox.html#learn">Nitrox learning page</a>.</p>`],
+        ["Analyze every cylinder, every dive", `${ol([
+            "Analyze it yourself, before every dive, even if the shop did. An oxygen analyzer for nitrox; a helium analyzer as well for trimix.",
+            "Label it: <b>oxygen % (and helium %)</b>, <b>MOD</b>, <b>your initials</b> and the <b>date</b>.",
+            "Deco cylinders: the MOD goes on in big numbers you can read underwater, on both sides of the cylinder."])}
+          ${note("Before every gas switch, show your teammate the cylinder and the MOD, check your depth, and both confirm. Breathing a deco gas too deep is one of the fastest ways to die in tech diving.")}`],
+        ["Oxygen and your gear", `<p>Pure oxygen can make things burn that normally wouldn't. Cylinders filled by adding pure oxygen must be cleaned and labeled for oxygen service. Regulators for mixes over 40% oxygen should be cleaned and set up for oxygen by a trained technician. Only a certified blender should mix gas.</p>`]],
+      check: ["What goes on a nitrox cylinder label?", "The oxygen % (to one decimal), the MOD, your initials and the date you analyzed it."] },
+
+    { id: "deco", label: "Decompression", title: "Decompression",
+      lead: "Every dive is a decompression dive. The only question is whether you can come straight up slowly, or have to stop on the way.",
+      photo: ["lift-bags", "Diver sending up two orange marker buoys", "50% 35%"],
+      sections: [
+        ["On-gassing and off-gassing", `${ul([
+            "<b>Going down</b>, the inert gas you breathe (nitrogen, helium) is at a higher pressure than in your body, so it soaks into your tissues: <b>on-gassing</b>.",
+            "<b>Coming up</b>, the pressure drops, so the gas comes back out to your lungs and you breathe it off: <b>off-gassing</b>.",
+            "Deeper and longer means more gas in. Faster ascents mean more risk that the gas forms bubbles in your tissues instead."])}
+          <p>Your body can handle some extra gas on the way up. Decompression is about keeping it within that margin: ascend slowly and, when the dive needs it, stop at set depths to let gas out.</p>`],
+        ["Fast and slow tissues", `<p>Deco models split the body into theoretical "compartments" that take up and release gas at different speeds. Fast ones (like blood) fill and empty in minutes; slow ones (like joints and fat) take hours. Short deep dives load the fast tissues; long dives load the slow ones. Your computer or software tracks them all.</p>`],
+        ["Not an exact science", `<p>No table or computer can guarantee you won't get bent. They work for most people, most of the time. Be conservative: slow ascents, extra time at the shallow stops, and stay warm, rested and hydrated.</p>`],
+        ["In this section", `<p><a href="#ascents">Ascents and stops</a>, <a href="#decomodels">Deco models</a> and <a href="#dci">DCI and first aid</a>.</p>`]],
+      check: ["Why is every dive a decompression dive?", "Because you always on-gas on the way down and off-gas on the way up. The only question is whether you need stops during the ascent."] },
+
+    { id: "ascents", label: "Ascents and stops", parent: "deco", title: "Ascents and stops",
+      lead: "Ascend slowly, hold every stop on depth, and rest while you do it.",
+      sections: [
+        ["Ascent rate", `${ul([
+            "No faster than <b>30 ft a minute</b> from the bottom to your first stop and between stops.",
+            "<b>10 ft a minute or slower</b> from the last stop to the surface. Slower is better.",
+            "On a no-stop dive, still make a <b>safety stop</b>: about 3 minutes around 15 to 20 ft."])}`],
+        ["Holding stops", `${ul([
+            "Stay on depth: every foot matters. Use the shot line, an anchor line or your SMB as a reference.",
+            "Keep your trim and rest. Light movement is fine; hard work slows off-gassing.",
+            "Leave each stop by <b>run time</b>, from your wet notes (see <a href=\"#writtenplan\">The written plan</a>).",
+            "Add time at the shallow stops if the dive was cold or hard. Cold slows off-gassing; work on the bottom adds gas in."])}`],
+        ["Deco gases", `${ul([
+            "A rich nitrox (like EAN50) or pure oxygen speeds up off-gassing at the shallow stops.",
+            "Switch only at or shallower than the gas's MOD, with your teammate confirming (see <a href=\"#mixes\">Mixes and labeling</a>).",
+            "Watch your CNS clock: deco on oxygen adds up fast (see <a href=\"#oxygen\">Oxygen</a>).",
+            "Lost your deco gas? Use your backup schedule for bottom gas, or share a teammate's."])}`],
+        ["After the dive", `${ul([
+            "Wait at least <b>12 to 18 hours</b> after no-stop diving, and <b>24 to 36 hours</b> after several deco dives, before flying or driving over mountains (above about 8,000 ft).",
+            "Avoid hot tubs, hard exercise and heavy lifting right after a deco dive.",
+            "Drink water and stay warm."])}`]],
+      check: ["How fast do you ascend from your last stop to the surface?", "10 ft a minute or slower. Slower is better."] },
+
+    { id: "decomodels", label: "Deco models", parent: "deco", title: "Deco models and planning tools",
+      lead: "You don't need to do the math, but you should know roughly what your software or computer is doing and why its stops look the way they do.",
+      sections: [
+        ["Dissolved gas models", `<p>The classic approach, going back to the early 1900s, tracks gas dissolved in each tissue compartment and sets a limit, called an <b>M-value</b>, for how much extra each can hold on the way up. Most computers use a version of this with <b>gradient factors</b>, which let you choose how close to that limit you're willing to go: lower numbers mean more conservative.</p>`],
+        ["Bubble models and deeper stops", `<p>Newer models also try to control the tiny bubbles that form on every dive. They add short stops deeper in the ascent to keep bubbles small, then often less time shallow. Research since then suggests very deep stops can add gas to the slow tissues, so modern planning tends to use moderate first stops rather than very deep ones.</p>
+          ${note("Pick one model and one set of settings with your team, and use it the same way every dive. Mixing models in one team makes the deco plan harder to share.")}`],
+        ["Helium and switching gases", `<p>Helium moves in and out of tissues faster than nitrogen. Switching from a helium-rich gas to a nitrogen-rich one deep on the ascent can briefly increase the gas load in some tissues (called <b>isobaric counterdiffusion</b>). The practical rule: on trimix dives, avoid switching to air deep, and let your planning software choose the deco gases and switch depths.</p>`],
+        ["Tables, software and computers", `${ul([
+            "<b>Software</b> on land: the full plan, backup schedules and gas volumes.",
+            "<b>Wet notes</b>: the schedules copied out so you can dive without a screen.",
+            "<b>Computer</b> in the water: real time, with a second computer or timer as backup.",
+            "If your computer dies, finish the dive on the plan in your wet notes, and add time at the deeper stops."])}`]],
+      check: ["Your computer floods at your first stop. What now?", "Signal your team, stay with your teammate for depth and time, and finish the ascent on the schedule in your wet notes. Add a few minutes at the deeper stops for extra margin."] },
+
+    { id: "dci", label: "DCI and first aid", parent: "deco", title: "DCI and first aid",
+      lead: "Know the signs, give oxygen early, and get help. Don't wait to see if it goes away.",
+      sections: [
+        ["What DCI is", `<p><b>Decompression illness (DCI)</b> covers decompression sickness (bubbles from dissolved gas) and lung overexpansion injuries (gas forced into the blood). Bubbles can block blood flow and damage tissue and nerves. Symptoms usually show within an hour or two of surfacing, but can take longer.</p>
+          <p><b>Raises the risk:</b> dehydration, cold, hard work, poor fitness, being overweight, smoking, many dives in a row, fast ascents, flying too soon, and a heart opening called a PFO.</p>`],
+        ["Signs and symptoms", `<div class="td-table"><table>
+          <thead><tr><th>Where</th><th>What you might see</th></tr></thead>
+          <tbody>
+          <tr><td>Head</td><td>Dizziness, poor balance, confusion, nausea, unusual tiredness, unconsciousness</td></tr>
+          <tr><td>Joints</td><td>Aching pain in the shoulders, elbows or knees</td></tr>
+          <tr><td>Skin</td><td>Itching, a blotchy rash</td></tr>
+          <tr><td>Chest</td><td>Dry cough, chest pain, shortness of breath</td></tr>
+          <tr><td>Spine and belly</td><td>Back or belly pain, can't pee, weakness or paralysis</td></tr>
+          <tr><td>Hands and feet</td><td>Tingling, pins and needles, numbness</td></tr>
+          </tbody></table></div>`],
+        ["First aid", ol([
+          "Give <b>oxygen</b> straight away, the highest concentration you can. Don't wait.",
+          "Call <b>emergency services</b> and <b>DAN</b> for advice and the nearest chamber.",
+          "Basic life support if needed. Keep them lying down, warm (not hot) and calm.",
+          "Fluids by mouth only if they're fully awake and not sick.",
+          "Write down the dive: depths, times, gases, deco, and earlier dives. Send it with them.",
+          "Do a quick neuro check (below) and repeat it every few minutes."])],
+        ["5-minute neuro check", `<p>Remember <b>"My Crazy Mother Sells Balloons"</b>. Look for any difference between left and right:</p>
+          ${ul(["<b>Mind:</b> confused? Knows who and where they are?", "<b>Cranial nerves:</b> face, eyes, mouth, hearing: even on both sides?", "<b>Motor:</b> grip, arms, legs: equally strong?", "<b>Sensation:</b> can they feel touch the same on both sides?", "<b>Balance:</b> stand on one foot; heel to shin."])}`],
+        ["Missed deco", `<p>If a diver surfaces having missed stops and feels fine, there are procedures to go back down and make up the deco, but only with plenty of gas, a teammate with them the whole time, surface support, and training in how to do it. If there's any symptom, do not go back in: oxygen and emergency help.</p>`]],
+      check: ["Your teammate feels tingling in one hand 30 minutes after a deco dive. What do you do?", "Treat it as DCI: oxygen straight away, call emergency services and DAN, keep them lying down and warm, write down the dive, and repeat the neuro check."] },
+
+    { id: "safety", label: "Diving safety", title: "Diving safety",
+      lead: "Accidents rarely start with one big failure. They start with a small problem nobody fixed, and then another.",
+      photo: ["wreck-trolley", "Diver with a light exploring a sunken trolley", "50% 50%"],
+      sections: [
+        ["How accidents happen", ul([
+          "Diving beyond your training and experience.",
+          "Using a gas outside its safe range.",
+          "No standard gear or team plan.",
+          "Poor planning or poor awareness in the water.",
+          "Weak basic skills.",
+          "The wrong gear, or gear that's not looked after: too much weight, too little lift, the wrong gas."])],
+        ["The incident pit", `<div class="td-table"><table>
+          <thead><tr><th>Stage</th><th>What's happening</th><th>What you need</th></tr></thead>
+          <tbody>
+          <tr><td>Normal diving</td><td>Small problems, easy to fix</td><td>Basic skills</td></tr>
+          <tr><td>Problems pile up</td><td>Stress rises; fixes take more thought</td><td>A clear head</td></tr>
+          <tr><td>Emergency</td><td>Risk of panic</td><td>Fast, correct, automatic responses</td></tr>
+          <tr><td>Too late</td><td>Can't be fixed</td><td></td></tr>
+          </tbody></table></div>
+          <p>The pit's sides get steeper the deeper you go. Fix small things early, and end the dive while it's still an easy call.</p>`],
+        ["Preventing them", ul([
+          "Plan every dive and assess the risk honestly.",
+          "Stay fit, rested and sober.",
+          "Build a rock-solid base of skills.",
+          "Dive with a team you know, in matched gear.",
+          "Stay within your limits.",
+          "Get rescue, CPR, first aid and oxygen training, and keep it current."])],
+        ["In this section", `<p><a href="#stress">Stress and problem solving</a>, <a href="#contingency">Contingencies</a> and <a href="#signals">Signals</a>.</p>`]],
+      check: ["Your inflator sticks a little on descent and you have a slight headache. Carry on?", "Small problems add up. Fix the inflator before you go deeper, think about the headache (CO₂? tired?), and call the dive if either doesn't clear up."] },
+
+    { id: "stress", label: "Stress", parent: "safety", title: "Stress and problem solving",
+      lead: "Stress is normal. Panic is not, and once it starts you can't control it. Catch stress early.",
+      sections: [
+        ["What stress does", ul([
+          "Makes it hard to think clearly.",
+          "Speeds up your breathing and heart rate, so you use gas faster.",
+          "Narrows your attention to one thing, often the wrong one."])],
+        ["Where it comes from", ul([
+          "Pressure from friends or the group.",
+          "Gear that doesn't fit or that you don't know.",
+          "Seasickness, injury, cold, being tired or unfit.",
+          "Tasks you haven't practiced enough."])],
+        ["Stop, breathe, think, act", `${ol([
+            "<b>Stop</b> everything you're doing. Hover. Hold onto the line or your teammate if you can.",
+            "<b>Breathe</b>: slow, deep breaths with long exhales.",
+            "<b>Think</b>: what happened? What do I and my team still have? What's the safest way up or out?",
+            "<b>Act</b>: deliberately, one step at a time."])}`],
+        ["One problem, one answer", `<p>The more options you have to choose from in an emergency, the longer it takes to act. So decide the <b>one best response</b> to each likely problem on land, practice it until it's automatic, and use it. That's what the <a href="#contingency">Contingencies</a> page is for.</p>`]],
+      check: ["You realize you're breathing hard and only watching your SPG. What do you do?", "Stop, hover and breathe slowly. Then look around, find your team, and think about what you actually need to fix."] },
+
+    { id: "contingency", label: "Contingencies", parent: "safety", title: "Contingencies",
+      lead: "Something will go wrong eventually. Decide now what you'll do, so underwater you just do it.",
+      sections: [
+        ["Common problems and the response", `<div class="td-table"><table>
+          <thead><tr><th>Problem</th><th>Response</th></tr></thead>
+          <tbody>
+          <tr><td>Hard to breathe from doubles</td><td>Check the post and isolator are fully open. Still bad: switch regulators and end the dive.</td></tr>
+          <tr><td>Regulator free flow or failure</td><td>Switch to the other regulator, shut the bad post, end the dive. Move toward your teammate while you do it, in case you need their long hose.</td></tr>
+          <tr><td>Big gas loss</td><td>Switch and shut off (valve drill). Signal your team. Share gas if you're short. End the dive.</td></tr>
+          <tr><td>Out of gas</td><td>Signal; take the long hose from your teammate; sort yourself out; end the dive together.</td></tr>
+          <tr><td>Lost deco gas</td><td>Use your bottom-gas backup schedule or a teammate's deco gas.</td></tr>
+          <tr><td>Wing torn or dump stuck open</td><td>Use your backup buoyancy (drysuit or second bladder). End the dive.</td></tr>
+          <tr><td>Inflator stuck on</td><td>Dump gas and pull off the inflator hose. Inflate by mouth if needed. End the dive.</td></tr>
+          <tr><td>Computer or timer dies</td><td>Signal, stay with your teammate's depth and time, finish on your wet-notes schedule, add time at the deeper stops.</td></tr>
+          <tr><td>Oxygen toxicity signs</td><td>Signal; lower your PO₂ by going up or switching to the gas with the least oxygen.</td></tr>
+          <tr><td>Breathing hard</td><td>Stop, rest, slow deep breaths. End the dive if it doesn't settle.</td></tr>
+          <tr><td>Tangled</td><td>Stop. Don't spin. Back out, find the snag, or cut it with your cutter. Let your teammate help.</td></tr>
+          <tr><td>Lost your team</td><td>Check depth, time and gas. Look for lights, listen, tap your tank; wait up to a minute. Not found: end the dive, do your deco, and start the missing-diver plan.</td></tr>
+          </tbody></table></div>`],
+        ["Practice it", `<p>Each response is drilled in class, starting on land, then in shallow water, then on real dives. If you can't do one smoothly in gloves, in the dark, it isn't ready yet.</p>`],
+        ["Be ready to help", `<p>Every tech diver should be trained in <b>diver rescue</b>, <b>CPR</b>, <b>first aid</b> and <b>emergency oxygen</b>. Know where the oxygen kit is before every dive.</p>`]],
+      check: ["Your right post regulator starts free flowing at 120 ft. What do you do?", "Breathe from the necklace backup, shut the right post, signal your team and end the dive. Move toward your teammate in case you need their long hose."] },
+
+    { id: "signals", label: "Signals", parent: "safety", title: "Signals",
+      lead: "Agree on your signals before every dive. A signal nobody understands is just waving.",
+      sections: [
+        ["Light signals", `<div class="td-table"><table>
+          <thead><tr><th>Signal</th><th>Means</th></tr></thead>
+          <tbody>
+          <tr><td>Slow circle on the ground or a teammate's hand</td><td><b>OK?</b> / <b>OK</b> (reply with the same circle)</td></tr>
+          <tr><td>Side to side</td><td><b>Look at me</b> / attention</td></tr>
+          <tr><td>Fast up and down or side to side, again and again</td><td><b>Emergency</b>: come now</td></tr>
+          </tbody></table></div>`],
+        ["Touch contact", `<p>In bad visibility, keep a hand on your teammate's arm, leg or the line.</p>
+          ${ul(["<b>Push</b> = go forward", "<b>Pull</b> = back up", "<b>Squeeze</b> = stop", "Five or more tugs or taps = emergency"])}
+          <p>A short buddy line (3 to 6 ft) works too: agree on what each number of pulls means.</p>`],
+        ["Hand signals worth adding", ul([
+          "<b>Narcosis:</b> circle a finger beside your head.",
+          "<b>Oxygen toxicity:</b> make an O with your hand, then two fingers, beside your head.",
+          "<b>Gas checks:</b> show pressure in fingers (hundreds of psi or thirds), the way your team agreed.",
+          "<b>Turn the dive</b> and <b>end the dive</b>: thumb back over the shoulder, thumb up."])]],
+      check: ["In zero visibility your teammate squeezes your arm. What does it mean?", "Stop."] }
   ];
 
   window.LDTechContent = { PAGES };
