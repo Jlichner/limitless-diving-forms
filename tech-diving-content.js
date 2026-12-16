@@ -1261,9 +1261,7 @@
           "<b>Narcosis:</b> circle a finger beside your head.",
           "<b>Oxygen toxicity:</b> make an O with your hand, then two fingers, beside your head.",
           "<b>Gas checks:</b> show pressure in fingers (hundreds of psi or thirds), the way your team agreed.",
-          "<b>Turn the dive</b> and <b>end the dive</b>: thumb back over the shoulder, thumb up."])],
-        ["Signals to the surface", `${ul(["<b>Yellow or orange SMB:</b> here we are, all OK.", "<b>Red SMB</b>, or a second SMB on the same line, if your team and boat agree it: problem, send help."])}
-          ${note("Check the signal plan with your boat or surface support before the dive. Different operators use different colors.")}`]],
+          "<b>Turn the dive</b> and <b>end the dive</b>: thumb back over the shoulder, thumb up."])]],
       check: ["In zero visibility your teammate squeezes your arm. What does it mean?", "Stop."] }
   ];
 
