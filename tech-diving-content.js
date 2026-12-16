@@ -11,6 +11,44 @@
   const note = (t, title) => `<div class="td-note"><b>${title || "Instructor's note"}</b><p>${t}</p></div>`;
   const today = (t) => `<div class="td-note today"><b>Gear today</b><p>${t}</p></div>`;
 
+  // Side view of a diver in trim, for the Trim and balance page (Buoyancy section). Our own drawing.
+  const trimFig = () => `<figure class="td-mf big td-trimfig"><svg viewBox="0 0 640 240" role="img" aria-labelledby="td-trim-t">
+      <title id="td-trim-t">Side view of a diver in horizontal trim: head up, back arched, body flat from chest to knees, knees bent with the lower legs up, fins flat</title>
+      <line class="tr-ref" x1="20" y1="142" x2="620" y2="142"/>
+      <rect class="tr-tank" x="150" y="94" width="182" height="28" rx="13"/><rect class="tr-tank" x="132" y="100" width="22" height="14" rx="3"/>
+      <path class="tr-body" d="M128 128 Q140 120 160 122 L290 122 Q304 128 316 124 Q332 120 340 128 L432 128 Q446 130 446 142 Q446 154 432 156 L336 156 Q320 160 300 160 L170 162 Q140 162 128 152 Z"/>
+      <path class="tr-body" d="M428 154 Q418 148 424 136 L452 92 Q460 82 470 88 Q476 96 470 104 L446 148 Q440 158 428 154 Z"/>
+      <path class="tr-boot" d="M448 84 Q456 76 472 80 L478 96 L456 100 Z"/>
+      <path class="tr-fin" d="M470 82 L590 76 Q596 82 590 90 L474 100 Z"/>
+      <path class="tr-body" d="M168 152 Q150 176 120 176 L84 170 Q78 164 86 160 L118 164 Q138 160 150 142 Z"/>
+      <path class="tr-neck" d="M118 134 L136 126 L138 146 L122 148 Z"/>
+      <circle class="tr-head" cx="110" cy="124" r="21"/>
+      <rect class="tr-mask" x="86" y="114" width="15" height="17" rx="5"/>
+      <g class="tr-lab">
+        <line x1="104" y1="102" x2="96" y2="44"/><text x="36" y="36">Head up, eyes forward</text>
+        <line x1="304" y1="126" x2="330" y2="44"/><text x="280" y="36">Back arched</text>
+        <line x1="260" y1="162" x2="260" y2="196"/><text x="190" y="212">Flat from chest to knees</text>
+        <line x1="440" y1="118" x2="500" y2="150"/><text x="470" y="170">Knees bent,</text><text x="470" y="186">lower legs up</text>
+        <line x1="560" y1="78" x2="560" y2="44"/><text x="490" y="36">Fins flat, soles up</text>
+      </g>
+      <text class="tr-ref-t" x="616" y="134" text-anchor="end">horizontal</text>
+    </svg>
+    <figcaption>The trim position. The dashed line is horizontal: chest, hips and knees sit on it.</figcaption></figure>`;
+
+  // How far off horizontal is OK: ±15° recreational, ±5° technical.
+  const trimWedge = () => {
+    const ray = (a, r) => { const t = a * Math.PI / 180; return `${(200 - r * Math.cos(t)).toFixed(1)} ${(110 - r * Math.sin(t)).toFixed(1)}`; };
+    const wedge = (a, r, cls) => `<path class="${cls}" d="M200 110 L${ray(a, r)} A${r} ${r} 0 0 0 ${ray(-a, r)} Z"/>`;
+    return `<figure class="td-mf td-trimfig"><svg viewBox="0 0 400 150" role="img" aria-labelledby="td-wedge-t" style="max-width:420px">
+      <title id="td-wedge-t">Allowed trim angle: within 15 degrees of horizontal for recreational divers, within 5 degrees for technical divers</title>
+      ${wedge(15, 170, "tr-w15")}${wedge(5, 170, "tr-w5")}
+      <line class="tr-ref" x1="20" y1="110" x2="380" y2="110"/>
+      <circle cx="200" cy="110" r="5" class="tr-dot"/>
+      <line class="tr-lead" x1="60" y1="78" x2="230" y2="40"/><text class="tr-wt" x="236" y="44">±15° recreational</text>
+      <line class="tr-lead" x1="60" y1="104" x2="230" y2="76"/><text class="tr-wt b" x="236" y="80">±5° technical</text>
+    </svg><figcaption>How far off horizontal you can be and still pass. Measured along your body, head to knees.</figcaption></figure>`;
+  };
+
   /* Our own manifold drawing, seen from behind the tanks (the way you wear them).
      o = { r, i, l } marks the right post, isolator or left post closed; big = labelled version; cap = caption html.
      Blue pipes carry gas; grey dashed ones don't. A regulator is live when its post is open (its own tank always feeds its post). */
@@ -816,13 +854,14 @@
           "Your kicks push you forward instead of up or down, so less work and less gas.",
           "Easier buoyancy: a head-up diver kicks themselves upward without noticing.",
           "Fins stay off the bottom, so no silt and no damage."])],
-        ["The trim position", `${ul([
+        ["The trim position", `${trimFig()}${ul([
             "Head up, looking forward.",
             "Back arched.",
             "Body flat from chest to knees.",
             "Knees bent, lower legs up.",
             "Fins flat, soles facing up, which keeps you stable."])}
-          <p>Gear placement can help, but it should be the last thing you change, not the first. Learn the body position, then fine-tune with weight.</p>`],
+          <p>Gear placement can help, but it should be the last thing you change, not the first. Learn the body position, then fine-tune with weight.</p>
+          ${trimWedge()}`],
         ["Balance", `<p>Balance is staying level side to side and not tipping head or feet down. It's thrown off by gear that doesn't fit and by small, unconscious movements. To fix it:</p>
           ${ul([
             "Adjust your body position.",
