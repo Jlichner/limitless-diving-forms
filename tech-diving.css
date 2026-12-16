@@ -157,18 +157,9 @@
 .td-calc-out b { font-family: var(--font-display); font-size: 24px; color: var(--accent); }
 .td-calc-out em { font-style: normal; font-size: 12px; color: var(--muted); }
 
-/* ---------- trim drawings (Buoyancy → Trim and balance) ---------- */
-.td-trimfig .tr-ref { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 8 6; }
-.td-trimfig .tr-ref-t { font-family: var(--font-mono); font-size: 12px; fill: var(--accent); }
-.td-trimfig .tr-body, .td-trimfig .tr-head { fill: #1d2733; stroke: #0a1628; stroke-width: 2; }
-.td-trimfig .tr-tank { fill: #c7d0da; stroke: #5d6b7a; stroke-width: 2; }
-.td-trimfig .tr-fin { fill: #e3b23c; stroke: #8a6510; stroke-width: 2; }
-.td-trimfig .tr-mask { fill: #3ab8ff; stroke: #0864b0; stroke-width: 1.5; }
-.td-trimfig .tr-lab line { stroke: var(--muted); stroke-width: 1.5; }
-.td-trimfig .tr-lab text, .td-trimfig .tr-wt { font-family: var(--font-display); font-size: 15px; font-weight: 600; fill: var(--ink); }
-.td-trimfig .tr-w15 { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1; }
-.td-trimfig .tr-w5 { fill: var(--accent); opacity: .55; }
-.td-trimfig .tr-wt.b { fill: var(--accent); }
-.td-trimfig .tr-dot { fill: var(--ink); }
-.td-trimfig .tr-boot, .td-trimfig .tr-neck { fill: #1d2733; stroke: #0a1628; stroke-width: 2; }
-.td-trimfig .tr-lead { stroke: var(--muted); stroke-width: 1; }
+/* Jamie's trim infographic: wider than the text column on computers */
+.td-sec:has(.td-infographic) { max-width: none; }
+.td-sec:has(.td-infographic) > :not(.td-infographic) { max-width: 74ch; }
+.td-infographic { margin: 8px 0 14px; }
+.td-infographic img { width: 100%; max-width: 1000px; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
+.td-infographic figcaption { font-size: 13px; color: var(--muted); margin-top: 4px; }
