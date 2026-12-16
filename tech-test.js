@@ -1,5 +1,5 @@
 /* Limitless Diving — Elements of Technical Diving test (tech-diving.html#test).
-   30 multiple choice questions drawn from every tab. 90% (27 of 30) passes.
+   30 multiple choice questions drawn from every tab, answer choices shuffled each attempt. 90% (27 of 30) passes.
    The answer key is NOT in this file: it lives in submit_tech_test() in supabase/schema.sql, which grades the
    attempt and saves it to tech_test_results on the student's account. If you change a question here, change
    its key there too (and re-run schema.sql). After grading, the site walks the student through every answer.
@@ -112,10 +112,17 @@
   const fmtWhen = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) + ", " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }); };
 
   let el = null;
-  const st = { mode: "intro", picked: {}, result: null, past: null, pastFor: null, busy: false, error: "", staffView: false };
-  try { const s = JSON.parse(sessionStorage.getItem(SAVE) || "null"); if (s && s.picked) { st.picked = s.picked; st.mode = "taking"; } } catch (e) { /* none saved */ }
-  const keep = () => { try { if (st.mode === "taking") sessionStorage.setItem(SAVE, JSON.stringify({ picked: st.picked })); else sessionStorage.removeItem(SAVE); } catch (e) { /* private mode */ } };
+  const st = { mode: "intro", picked: {}, order: null, reviewOrder: null, result: null, past: null, pastFor: null, busy: false, error: "", staffView: false };
+  try { const s = JSON.parse(sessionStorage.getItem(SAVE) || "null"); if (s && s.picked) { st.picked = s.picked; st.order = s.order || null; st.mode = "taking"; } } catch (e) { /* none saved */ }
+  const keep = () => { try { if (st.mode === "taking") sessionStorage.setItem(SAVE, JSON.stringify({ picked: st.picked, order: st.order })); else sessionStorage.removeItem(SAVE); } catch (e) { /* private mode */ } };
   const answered = () => QUESTIONS.filter(q => Number.isInteger(st.picked[q.id])).length;
+  // Answer choices are shuffled for each attempt. The radio values stay the original option numbers, so the key in schema.sql still matches.
+  function shuffled() {
+    const o = {};
+    QUESTIONS.forEach(q => { const a = q.o.map((x, i) => i); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } o[q.id] = a; });
+    return o;
+  }
+  const orderOf = (q, order) => (order && Array.isArray(order[q.id]) && order[q.id].length === q.o.length) ? order[q.id] : q.o.map((x, i) => i);
   const resultParam = () => { const m = /[?&]result=(\d+)/.exec(location.search); return m ? m[1] : ""; };
 
   // ---------- data ----------
@@ -132,7 +139,7 @@
     const r = await c.client.from("tech_test_results").select("*").eq("id", id).maybeSingle();
     st.busy = false;
     if (r.error || !r.data) { st.error = r.error ? c.explain(r.error) : "That test result wasn't found, or it isn't yours to see."; st.mode = "intro"; draw(); return; }
-    st.result = r.data; st.staffView = !!(c.user && r.data.user_id !== c.user.id); st.mode = "review"; st.error = ""; draw();
+    st.result = r.data; st.reviewOrder = null; st.staffView = !!(c.user && r.data.user_id !== c.user.id); st.mode = "review"; st.error = ""; draw();
     if (st.staffView) {   // put the student's name on it
       const m = await c.client.rpc("member_directory").then(x => x, () => ({ error: true }));
       const who = !m.error && (m.data || []).find(a => a.id === r.data.user_id);
@@ -152,7 +159,7 @@
         : "Not saved. " + c.explain(r.error) + " Your answers are kept on this device.";
       draw(); return;
     }
-    st.result = r.data; st.staffView = false; st.mode = "review"; st.picked = {}; keep();
+    st.result = r.data; st.staffView = false; st.mode = "review"; st.reviewOrder = st.order; st.picked = {}; st.order = null; keep();
     st.past = null; draw(); await loadPast(); draw();
     el.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -182,7 +189,7 @@
     return `<p class="hint">Pick one answer for each question, then hand it in at the bottom.</p>
       <ol class="tt-qs">${QUESTIONS.map((q, i) => `<li class="tt-q${Number.isInteger(st.picked[q.id]) ? " done" : ""}" id="tt-${q.id}">
         <fieldset><legend><span class="tt-n">${i + 1}.</span> ${esc(q.q)}</legend>
-          ${q.o.map((o, j) => `<label class="tt-opt"><input type="radio" name="${q.id}" value="${j}"${st.picked[q.id] === j ? " checked" : ""}><span class="tt-l">${LETTERS[j]}</span><span>${esc(o)}</span></label>`).join("")}
+          ${orderOf(q, st.order).map((j, pos) => `<label class="tt-opt"><input type="radio" name="${q.id}" value="${j}"${st.picked[q.id] === j ? " checked" : ""}><span class="tt-l">${LETTERS[pos]}</span><span>${esc(q.o[j])}</span></label>`).join("")}
         </fieldset></li>`).join("")}</ol>
       <p class="tt-progress" role="status"><b>${n}</b> of ${QUESTIONS.length} answered</p>
       ${st.error ? `<p class="acct-note bad" role="alert">${esc(st.error)}</p>` : ""}
@@ -206,7 +213,7 @@
         if (!g) return `<li class="tt-q"><p class="tt-qtext"><span class="tt-n">${i + 1}.</span> ${esc(q.q)}</p><p class="hint">This question wasn't in that version of the test.</p></li>`;
         const ok = g.a === g.c;
         return `<li class="tt-q ${ok ? "right" : "wrong"}"><p class="tt-qtext"><span class="tt-n">${i + 1}.</span> ${esc(q.q)} <span class="tt-pill ${ok ? "pass" : "fail"}">${ok ? "Right" : "Wrong"}</span></p>
-          <ul class="tt-opts">${q.o.map((o, j) => `<li class="${j === g.c ? "is-correct" : ""}${j === g.a && !ok ? " is-picked" : ""}"><span class="tt-l">${LETTERS[j]}</span><span>${esc(o)}</span>
+          <ul class="tt-opts">${orderOf(q, st.reviewOrder).map((j, pos) => `<li class="${j === g.c ? "is-correct" : ""}${j === g.a && !ok ? " is-picked" : ""}"><span class="tt-l">${LETTERS[pos]}</span><span>${esc(q.o[j])}</span>
             ${j === g.c ? `<em>Correct answer</em>` : ""}${j === g.a ? `<em>${st.staffView ? "Their answer" : "Your answer"}</em>` : ""}</li>`).join("")}</ul>
           <p class="tt-why"><b>Why:</b> ${esc(q.why)} <a href="tech-diving.html#${esc(q.page)}">Read: ${esc(pageLabel(q.page))}</a></p></li>`;
       }).join("")}</ol>
@@ -228,8 +235,8 @@
     const b = e.target.closest("[data-tt]");
     if (!b || !el || !el.contains(b)) return;
     const act = b.dataset.tt;
-    if (act === "start") { st.mode = "taking"; st.error = ""; keep(); draw(); el.scrollIntoView({ behavior: "smooth", block: "start" }); }
-    if (act === "later") { st.mode = "intro"; st.error = ""; try { sessionStorage.setItem(SAVE, JSON.stringify({ picked: st.picked })); } catch (x) { /* private mode */ } draw(); }
+    if (act === "start") { st.mode = "taking"; st.error = ""; if (!st.order) st.order = shuffled(); keep(); draw(); el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    if (act === "later") { st.mode = "intro"; st.error = ""; try { sessionStorage.setItem(SAVE, JSON.stringify({ picked: st.picked, order: st.order })); } catch (x) { /* private mode */ } draw(); }
     if (act === "submit") submit();
     if (act === "open") openResult(b.dataset.id);
     if (act === "intro") {
