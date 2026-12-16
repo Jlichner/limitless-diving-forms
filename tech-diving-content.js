@@ -766,11 +766,10 @@
         ["What we look for", `<div class="td-table"><table>
           <thead><tr><th>Level</th><th>Depth</th><th>Trim</th></tr></thead>
           <tbody>
-          <tr><td>Recreational (GUE Fundamentals rec pass)</td><td>Within 5 ft of target</td><td>Within 30° of horizontal</td></tr>
-          <tr><td>Technical (GUE Fundamentals tech pass)</td><td>Within 3 ft of target</td><td>Within 20° of horizontal</td></tr>
+          <tr><td>Recreational</td><td>Within 5 ft of target</td><td>Within 15° of horizontal</td></tr>
+          <tr><td>Technical</td><td>Within 3 ft of target</td><td>Within 5° of horizontal</td></tr>
           </tbody></table></div>
-          <p>TDI Intro to Tech asks the same in its own words: hover in a fixed position in the water column <b>without moving your hands or feet</b>, and stay horizontal through the descent, the bottom and the ascent. TDI's rebreather courses set it at ±3 ft for 90 seconds.</p>
-          ${note("All of these skills are done in that hover. If you need a hand or a fin to stay on depth, that's the thing we practice next.")}`],
+          ${note("Every skill is done in this hover. If you need a hand or a fin to stay on depth, that's the thing we practice next.")}`],
         ["In this section", `<p><a href="#balanced">Balanced rig</a> (how much weight, and where), <a href="#trim">Trim and balance</a> and <a href="#kicks">Propulsion</a>.</p>`]],
       check: ["You're sinking slowly on a stop. Wing or a bigger breath?", "If it's a small change, breathe a little bigger. If you keep sinking, add a short puff to the wing. Never fin to hold depth."] },
 
