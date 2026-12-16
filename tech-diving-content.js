@@ -885,7 +885,7 @@
           <tr><td>Helicopter turn</td><td>Turning on the spot without moving forward.</td></tr>
           </tbody></table></div>`],
         ["Kicks that keep you on depth", `<p>Every kick only works if you're already neutral and flat. If you're heavy, your fins push down to hold you up and the silt comes up. Get <a href="#buoyancy">buoyancy</a> and <a href="#trim">trim</a> right first, then kick.</p>
-          ${note("GUE Fundamentals asks for at least three kicks you can use in silt, and a working back kick. Fins matter here too: see <a href=\"#fins\">Fins</a> for why split fins make these kicks hard.")}`]],
+          ${note("For tech training we look for at least three kicks you can use in silt, and a working back kick. Fins matter here too: see <a href=\"#fins\">Fins</a> for why split fins make these kicks hard.")}`]],
       check: ["You're over a silty bottom and need to back up 3 feet. Which kick?", "The back kick. Then a helicopter turn if you need to face another way."] }
   ];
 
