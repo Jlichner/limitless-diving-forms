@@ -163,3 +163,25 @@
 .td-infographic { margin: 8px 0 14px; }
 .td-infographic img { width: 100%; max-width: 1000px; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
 .td-infographic figcaption { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+/* Propulsion: "Three jobs, six kicks" sits on Jamie's blue cave picture (photos/cave-kicks.webp). The diver is on the right,
+   so a dark wash keeps the table readable on the left. Always light text on dark, in light and dark mode. */
+.td-sec:has(.td-cavebg) { max-width: none; }
+.td-cavebg { position: relative; border-radius: 12px; overflow: hidden; padding: 18px 20px 14px; color: #e8eef6; min-height: 420px;
+  background: linear-gradient(90deg, rgba(2, 8, 18, .92) 0%, rgba(2, 8, 18, .82) 48%, rgba(2, 8, 18, .25) 78%, rgba(2, 8, 18, 0) 100%),
+    #02070f url("photos/cave-kicks.webp") right center / cover no-repeat; }
+.td-cavebg h2.sec { color: #ffffff; margin-top: 0; }
+.td-cavebg .td-table { max-width: 62ch; }
+.td-cavebg .td-table th { color: #9fd8ff; border-bottom-color: rgba(232, 238, 246, .25); }
+.td-cavebg .td-table td { color: #e8eef6; border-bottom-color: rgba(232, 238, 246, .18); }
+.td-cavebg .td-table td b { color: #e3b23c; }
+@media (max-width: 760px) {
+  .td-cavebg { min-height: 0; padding: calc(68% + 8px) 10px 8px; background: #02070f; }
+  .td-cavebg::before { content: ""; position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 1 / 0.9; pointer-events: none;
+    background: url("photos/cave-kicks.webp") 70% top / 135% auto no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+  .td-cavebg > * { position: relative; }
+  .td-cavebg h2.sec { margin-top: 0; text-shadow: 0 1px 4px rgba(0, 0, 0, .8); }
+  .td-cavebg .td-table table { font-size: 14px; }
+  .td-cavebg .td-table th, .td-cavebg .td-table td { padding: 7px 6px; }
+}

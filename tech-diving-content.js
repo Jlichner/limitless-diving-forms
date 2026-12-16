@@ -840,7 +840,7 @@
       lead: "Different kicks for different jobs: power to cover distance, precision to work close to the bottom, and positioning to back up and turn on the spot.",
       photo: ["dpv-line", "Diver frog kicking along a line over the bottom", "50% 50%"],
       sections: [
-        ["Three jobs, six kicks", `<div class="td-table"><table>
+        ["", `<div class="td-cavebg" role="img" aria-label="Background: a technical diver frog kicking through a blue cave with a light in hand"><h2 class="sec">Three jobs, six kicks</h2><div class="td-table"><table>
           <thead><tr><th>Job</th><th>Kick</th><th>Use it for</th></tr></thead>
           <tbody>
           <tr><td rowspan="2"><b>Power</b></td><td>Flutter kick</td><td>Swimming against current, open water, distance.</td></tr>
@@ -849,7 +849,7 @@
           <tr><td>Modified frog</td><td>Short frog kicks from the ankles only, close to a silty bottom or inside a wreck.</td></tr>
           <tr><td rowspan="2"><b>Positioning</b></td><td>Back kick</td><td>Backing away from the bottom, a line or a teammate without turning.</td></tr>
           <tr><td>Helicopter turn</td><td>Turning on the spot without moving forward.</td></tr>
-          </tbody></table></div>`],
+          </tbody></table></div></div>`],
         ["Kicks that keep you on depth", `<p>Every kick only works if you're already neutral and flat. If you're heavy, your fins push down to hold you up and the silt comes up. Get <a href="#buoyancy">buoyancy</a> and <a href="#trim">trim</a> right first, then kick.</p>
           ${note("For tech training we look for at least three kicks you can use in silt, and a working back kick. Fins matter here too: see <a href=\"#fins\">Fins</a> for why split fins make these kicks hard.")}`]],
       check: ["You're over a silty bottom and need to back up 3 feet. Which kick?", "The back kick. Then a helicopter turn if you need to face another way."] }
