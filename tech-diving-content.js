@@ -1262,7 +1262,10 @@
           "<b>Oxygen toxicity:</b> make an O with your hand, then two fingers, beside your head.",
           "<b>Gas checks:</b> show pressure in fingers (hundreds of psi or thirds), the way your team agreed.",
           "<b>Turn the dive</b> and <b>end the dive</b>: thumb back over the shoulder, thumb up."])]],
-      check: ["In zero visibility your teammate squeezes your arm. What does it mean?", "Stop."] }
+      check: ["In zero visibility your teammate squeezes your arm. What does it mean?", "Stop."] },
+    { id: "test", label: "Test", title: "Elements of Technical Diving test",
+      lead: "Thirty questions from every part of these pages. Score 90% to pass. Your result is saved to your account, and then we go through every answer with you.",
+      tool: "techtest", sections: [] }
   ];
 
   window.LDTechContent = { PAGES };

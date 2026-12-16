@@ -101,7 +101,7 @@
           <h1>Elements of Technical Diving</h1>
           <p class="td-motto"><b lang="la">Submersio · per artem et disciplinam</b><i>Diving, through skill and discipline</i></p>
           <p class="td-lead">Technical diving starts long before you get wet. It starts with a rig where every piece has a reason to be there, in the same place on every diver on the team. Work through these pages from the skin out, the way you'd get dressed for a dive.</p>
-          <div class="row-actions"><a class="btn primary" href="#dir">Start with DIR</a><a class="btn" href="#gear">Where the gear goes</a></div></div>
+          <div class="row-actions"><a class="btn primary" href="#dir">Start with DIR</a><a class="btn" href="#gear">Where the gear goes</a><a class="btn" href="#test">Take the test</a></div></div>
       </section>
       <section class="td-cards" aria-label="Sections">${cards}</section>
       <section class="panel"><h2 class="sec">Where everything goes</h2>
@@ -120,6 +120,7 @@
         ${(p.sections || []).map(([h, html]) => `<section class="td-sec">${h ? `<h2 class="sec">${esc(h)}</h2>` : ""}${html}</section>`).join("")}
         ${p.id === "gear" ? rigDiagram() : ""}
         ${p.tool === "gascalc" ? `<section class="td-sec td-calc" id="gascalc"></section>` : ""}
+        ${p.tool === "techtest" ? `<section class="td-sec td-test" id="techtest"></section>` : ""}
         ${p.check ? `<details class="td-check"><summary><b>Quick check:</b> ${esc(p.check[0])}</summary><p>${esc(p.check[1])}</p></details>` : ""}
       </article>
       <nav class="td-pager" aria-label="Next and previous">${prev ? `<a class="btn" href="#${prev.id}">‹ ${esc(prev.label)}</a>` : "<span></span>"}${next ? `<a class="btn primary" href="#${next.id}">${esc(next.label)} ›</a>` : `<a class="btn" href="#home">Back to the start</a>`}</nav>`;
@@ -132,6 +133,7 @@
     document.title = (cur === "home" ? "Elements of Technical Diving" : (p.title || p.label) + " · Elements of Technical Diving") + " · Limitless Diving";
     main.innerHTML = tabs(cur) + (cur === "home" ? home() : page(p));
     if (p.tool === "gascalc" && window.LDGasCalc) window.LDGasCalc.mount(main.querySelector("#gascalc"));
+    if (p.tool === "techtest" && window.LDTechTest) window.LDTechTest.mount(main.querySelector("#techtest"));
   }
 
   window.addEventListener("hashchange", () => { open = ""; render(); window.scrollTo({ top: Math.max(0, main.offsetTop - 8), behavior: "smooth" }); });

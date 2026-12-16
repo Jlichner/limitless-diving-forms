@@ -415,7 +415,29 @@ on conflict (user_id) do update set role = 'admin';</code></pre></details>
       body = `<p class="hint tech-state"><span class="sa-badge${on ? "" : " wait"}">${on ? "On" : "Off"}</span> ${on ? "They see Elements of Technical Diving in their menu and Student portal." : "Hidden from them. Switch it on when they're ready."}</p>
         ${C().can("instructor") ? `<div class="row-actions"><button class="btn${on ? "" : " primary"}" data-sa="tech" data-acc="${esc(acc.id)}" data-on="${on ? "0" : "1"}" aria-pressed="${on}"${v.busy ? " disabled" : ""}>${on ? "Turn off access" : "Turn on access"}</button></div>` : ""}`;
     }
-    return `<h2 class="sec">Elements of Technical Diving</h2>${body}`;
+    return `<h2 class="sec">Elements of Technical Diving</h2>${body}${testResults(acc)}`;
+  }
+  // Their Elements of Technical Diving test results (tech_test_results, saved by tech-test.js). 90% passes.
+  function testResults(acc) {
+    const { esc } = L();
+    v.tests = v.tests || {};
+    const t = v.tests[acc.id];
+    if (t === undefined) {
+      v.tests[acc.id] = null;
+      C().client.from("tech_test_results").select("id,taken_at,score,total,passed").eq("user_id", acc.id).order("taken_at", { ascending: false }).limit(10)
+        .then(r => { v.tests[acc.id] = r.error ? { error: true } : r.data || []; rerender(); }, () => { v.tests[acc.id] = { error: true }; rerender(); });
+    }
+    let body;
+    if (!t) body = `<p class="hint">Loading…</p>`;
+    else if (t.error) body = `<p class="hint">Test results show here once the latest <code>supabase/schema.sql</code> has been run.</p>`;
+    else if (!t.length) body = `<p class="hint">They haven't taken the test yet.</p>`;
+    else {
+      const when = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); };
+      const review = C().techAccess;
+      body = `<p class="hint tech-state"><span class="sa-badge${t.some(x => x.passed) ? "" : " wait"}">${t.some(x => x.passed) ? "Passed" : "Not passed yet"}</span> ${t.length} attempt${t.length === 1 ? "" : "s"}. 90% passes.</p>
+        <ul class="dir-certs">${t.map(x => `<li>${x.passed ? "Pass" : "Not yet"}: <b>${x.score} / ${x.total}</b> (${Math.round(x.score / x.total * 100)}%) · ${esc(when(x.taken_at))}${review ? ` · <a href="tech-diving.html?result=${esc(x.id)}#test" target="_blank" rel="noopener">Review answers</a>` : ""}</li>`).join("")}</ul>`;
+    }
+    return `<h3 class="sec" style="font-size:1em">Test results</h3>${body}`;
   }
   // Tools (nitrox.html, diving-physics.html): on for every account unless an Instructor or Admin switches one off.
   const TOOLS = [["nitrox", "Nitrox calculator"], ["physics", "Diving physics"]];
