@@ -10,9 +10,10 @@
   const LINKS = { home: "index.html", account: "account.html", values: "core-values.html", available: "available-classes.html",
     request: "request.html", coaching: "offering.html?id=coaching", hydra: "offering.html?id=hydra", nitrox: "nitrox.html",
     physics: "diving-physics.html", tech: "tech-diving.html", dt6: "dive-team-6.html", divemap: "dive-map.html",
-    sitemaps: "site-maps.html", swag: "swag.html" };  // Swag: when the t-shirt shop is ready, move swag to EXTERNAL with the shop URL.
+    sitemaps: "site-maps.html" };
   const EXTERNAL = { teamfinder: "https://www.diveteamfinder.com/", packing: "https://www.divepacking.com/",
-    gear: "https://www.etsy.com/shop/TechdiveCreations", lakehydra: "https://www.lakehydra.com/" };
+    gear: "https://www.etsy.com/shop/TechdiveCreations", lakehydra: "https://www.lakehydra.com/",
+    swag: "https://dive-team-6.printful.me" };  // Swag = the Printful t-shirt shop.
 
   // allowed(role) says whether the signed-in person may see staff groups ("divemaster" / "instructor").
   function groups(allowed, opts) {
