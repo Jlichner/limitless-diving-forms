@@ -14,7 +14,7 @@
   const TANKS_FT = [["None", 0, 0], ["AL 40", 1, 3000], ["AL 80", 2.5, 3000], ["LP 85 or HP 100", 3, 3400], ["LP 95, HP 120 or HP 130", 3.5, 3400], ["LP 104", 4, 2640],
     ["Double AL 40s", 2, 3000], ["Double AL 80s", 5, 3000], ["Double LP 85s or HP 100s", 6, 3400], ["Double LP 95s, HP 120s or HP 130s", 7, 3400], ["Double LP 104s", 8, 2640]];
   const TANKS_M = [["None", 0, 0], ["5.7 L (AL 40)", 5.7, 207], ["7 L", 7, 232], ["11.1 L (AL 80)", 11.1, 207], ["12 L", 12, 232], ["15 L", 15, 232], ["Twin 7 L", 14, 232], ["Twin 10 L", 20, 232], ["Twin 12 L", 24, 232]];
-  const QUICK = [["Air", 21, 0], ["EAN32", 32, 0], ["EAN50", 50, 0, true], ["Oxygen", 100, 0, true], ["Tx 21/35", 21, 35], ["Tx 18/45", 18, 45]];
+  const QUICK = [["Air", 21, 0], ["EAN32", 32, 0], ["EAN50", 50, 0, "deco"], ["Oxygen", 100, 0, "deco"], ["Tx 21/35", 21, 35], ["Tx 18/45", 18, 45], ["Tx 10/70", 10, 70], ["Travel Tx 35/25", 35, 25, "travel"]];
   const COLORS = ["#0864b0", "#1e8a5a", "#d9a83c", "#8a4fc9", "#d0473b", "#2aa3b8"];
 
   const DEFAULTS = {
@@ -64,7 +64,7 @@
     const step = imp() ? 10 * FT : 3;
     const levels = (o.levels || v.levels).map((L) => ({ depth: toM(+L.depth), time: +L.time, gas: +L.gas }));
     return {
-      levels, gases: v.gases.map((g) => ({ o2: +g.o2, he: +g.he || 0, deco: !!g.deco })),
+      levels, gases: v.gases.map((g) => ({ o2: +g.o2, he: +g.he || 0, deco: !!g.deco, travel: !!g.travel })),
       gfLow: v.gfLow / 100, gfHigh: v.gfHigh / 100, water: v.water, altitude: imp() ? v.altitude * FT : v.altitude,
       descRate: toM(v.desc), ascRate: toM(v.asc), stopRate: toM(v.stopRate), surfRate: toM(v.surf),
       step, lastStop: imp() ? v.lastStop * FT : v.lastStop, maxPo2: v.maxPo2, decoPo2: v.decoPo2, switchTime: +v.switchTime || 0,
@@ -140,6 +140,8 @@
     });
   }
 
+  const useOf = (g) => (g.travel ? "2" : g.deco ? "1" : "0");
+
   // ---------- page ----------
   function num(k, label, attrs, val) {
     return `<label>${label}<input type="number" inputmode="decimal" data-k="${k}" value="${esc(val !== undefined ? val : v[k])}" ${attrs || ""}></label>`;
@@ -192,12 +194,12 @@
           <div class="row-actions"><button type="button" class="btn small" data-act="add-level">+ Add level</button></div>
 
           <h2 class="dp-h">Gases</h2>
-          <p class="hint">Mark the gases you carry for deco. The planner switches to the richest one whose PO2 is within ${v.decoPo2} at each stop.</p>
+          <p class="hint">Back gas is what you breathe at the levels. <b>Deco stages</b> are used on the way up: the planner switches to the richest one whose PO2 is within ${v.decoPo2} at each stop. A <b>travel stage</b> is breathed on the way down until a hypoxic back gas reaches PO2 0.18, and again on the way up.</p>
           <div class="dp-list">${v.gases.map((g, i) => `<div class="dp-item dp-gas" data-gas="${i}" style="--k:${COLORS[i % COLORS.length]}">
               <span class="dp-swatch" aria-hidden="true"></span>
               <label>O₂ %<input type="number" inputmode="decimal" min="5" max="100" step="1" data-g="o2" value="${esc(g.o2)}"></label>
               <label>He %<input type="number" inputmode="decimal" min="0" max="95" step="1" data-g="he" value="${esc(g.he)}"></label>
-              <label>Use<select data-g="deco"><option value="0"${g.deco ? "" : " selected"}>Bottom</option><option value="1"${g.deco ? " selected" : ""}>Deco</option></select></label>
+              <label>Use<select data-g="use">${[["0", "Back gas"], ["1", "Deco stage"], ["2", "Travel stage"]].map(([val, lab]) => `<option value="${val}"${useOf(g) === val ? " selected" : ""}>${lab}</option>`).join("")}</select></label>
               <label>Cylinder<select data-g="tank">${T.map((t, j) => `<option value="${j}"${j === +g.tank ? " selected" : ""}>${esc(t[0])}</option>`).join("")}</select></label>
               <label>Fill (${pu()})<input type="number" inputmode="decimal" min="0" step="${imp() ? 100 : 10}" data-g="fill" value="${esc(g.fill)}"></label>
               ${v.gases.length > 1 ? `<button type="button" class="btn small danger" data-act="del-gas" data-i="${i}" aria-label="Remove gas ${i + 1}">✕</button>` : ""}
@@ -427,7 +429,7 @@
           ${(() => { let rt = 0; return v.levels.map((L, i) => { rt += +L.time; return `<tr><td>${i + 1}</td><td>${fmtD(toM(+L.depth))}</td><td>${rt} min</td><td>${esc(r.gases[L.gas].label)}</td></tr>`; }).join(""); })()}
           </tbody></table>
           <h2>Gas</h2><table><thead><tr><th>Gas</th><th>Needed</th><th>+ ⅓</th><th>Cylinder</th><th>Left</th></tr></thead><tbody>
-          ${rows.map((x) => `<tr><td><span class="dp-dot" style="--k:${COLORS[x.i % COLORS.length]}"></span>${esc(x.label)}${x.label && r.gases[x.i].deco ? " (deco)" : ""}</td><td>${fmtV(x.need)}</td><td>${fmtV(x.withReserve)}</td><td>${x.cap ? esc(x.tank[0]) + " @ " + Math.round(v.gases[x.i].fill) + " " + pu() : "—"}</td><td>${x.left !== null ? Math.floor(x.left) + " " + pu() : "—"}</td></tr>`).join("")}
+          ${rows.map((x) => `<tr><td><span class="dp-dot" style="--k:${COLORS[x.i % COLORS.length]}"></span>${esc(x.label)}${r.gases[x.i].deco ? " (deco)" : r.gases[x.i].travel ? " (travel)" : ""}</td><td>${fmtV(x.need)}</td><td>${fmtV(x.withReserve)}</td><td>${x.cap ? esc(x.tank[0]) + " @ " + Math.round(v.gases[x.i].fill) + " " + pu() : "—"}</td><td>${x.left !== null ? Math.floor(x.left) + " " + pu() : "—"}</td></tr>`).join("")}
           </tbody></table><p class="set">Minimum gas at ${fmtD(r.maxDepth)}: ${fmtV(mg)} for the team.</p></div>
         <div><h2>Wet notes</h2><div class="slate"><table><thead><tr><th>Stop</th><th>Min</th><th>RT</th><th>Gas</th></tr></thead><tbody>${slateRows(stopList(r))}</tbody></table></div></div></div>
       ${backups ? `<h2>Backup schedules</h2><div class="bks">${backups}</div>` : ""}
@@ -477,7 +479,8 @@
     if (li && t.dataset.l) { v.levels[+li.dataset.level][t.dataset.l] = readNum(t.value); output(); return; }
     if (gi && t.dataset.g) {
       const g = v.gases[+gi.dataset.gas], k = t.dataset.g;
-      g[k] = k === "deco" ? t.value === "1" : readNum(t.value);
+      if (k === "use") { g.deco = t.value === "1"; g.travel = t.value === "2"; if ((g.deco || g.travel) && !g.tank) { g.tank = imp() ? 2 : 3; g.fill = tanks()[g.tank][2]; render(); return; } }
+      else g[k] = readNum(t.value);
       if (k === "o2" || k === "he") { // keep the gas names in the level menus current
         main.querySelectorAll('select[data-l="gas"]').forEach((s) => { const o = s.options[+gi.dataset.gas]; if (o && g.o2 > 0) o.textContent = P.gasName(P.gas(g.o2, g.he || 0)); });
       }
@@ -498,7 +501,7 @@
     if (act === "del-level") v.levels.splice(+b.dataset.i, 1);
     if (act === "add-gas") {
       const q = QUICK[+b.dataset.i], T = tanks(), tank = q[3] ? (imp() ? 2 : 3) : 0;
-      v.gases.push({ o2: q[1], he: q[2], deco: !!q[3], tank, fill: tank ? T[tank][2] : 0 });
+      v.gases.push({ o2: q[1], he: q[2], deco: q[3] === "deco", travel: q[3] === "travel", tank, fill: tank ? T[tank][2] : 0 });
     }
     if (act === "del-gas") {
       const i = +b.dataset.i; v.gases.splice(i, 1);

@@ -110,13 +110,13 @@
   }
 
   // ---------- the plan ----------
-  /* s: { levels:[{depth m, time min (runtime at that level, travel included), gas index}], gases:[{o2,he,deco:boolean}],
+  /* s: { levels:[{depth m, time min (runtime at that level, travel included), gas index}], gases:[{o2,he,deco:boolean,travel:boolean}],
           gfLow, gfHigh (0–1), water, altitude (m), descRate, ascRate, stopRate, surfRate (m/min), step (m), lastStop (m),
           maxPo2 (working), decoPo2, switchTime (min), safetyStop:{depth m, time min}|null, rmv, rmvDeco (surface volume/min),
           model (optional table), noDecoGas (ignore deco gases) } */
   function plan(s) {
     const E = env(s), model = s.model || (MODELS[s.modelId] || MODELS.zhl16c)[1];
-    const gases = s.gases.map((g) => Object.assign(gas(g.o2, g.he), { deco: !!g.deco, label: gasName(gas(g.o2, g.he)) }));
+    const gases = s.gases.map((g) => Object.assign(gas(g.o2, g.he), { deco: !!g.deco, travel: !!g.travel, label: gasName(gas(g.o2, g.he)) }));
     const T = tissues(E, model);
     const segs = [];
     let rt = 0, depth = 0, cur = null;
@@ -138,6 +138,13 @@
     for (const L of s.levels) {
       levelGas = L.gas;
       const startRt = rt;
+      // Travel stage: breathe it on the way down until the level gas reaches PO2 0.18, then switch.
+      if (L.depth > depth && po2At(E, depth, gases[L.gas]) < 0.18 - EPS) {
+        const sd = Math.min(L.depth, Math.ceil((modM(E, gases[L.gas], 0.18) - 1e-6) / s.step) * s.step);
+        const tIdx = gases.map((g, i) => i).filter((i) => gases[i].travel && po2At(E, sd, gases[i]) <= s.maxPo2 + 0.005)
+          .sort((a, b) => gases[b].o2 - gases[a].o2)[0];
+        if (tIdx !== undefined && sd > depth) travel("descent", sd, s.descRate, tIdx);
+      }
       travel(L.depth >= depth ? "descent" : "ascent", L.depth, L.depth >= depth ? s.descRate : s.ascRate, L.gas);
       const stay = L.time - (rt - startRt);
       if (stay > EPS) seg("level", L.depth, stay, L.gas);
@@ -145,7 +152,7 @@
     const bottomEnd = rt, maxDepth = Math.max(...s.levels.map((l) => l.depth));
 
     // Deco gases you can switch to at depth d: richest oxygen whose PO2 stays within decoPo2.
-    const decoIdx = gases.map((g, i) => i).filter((i) => gases[i].deco && !s.noDecoGas);
+    const decoIdx = gases.map((g, i) => i).filter((i) => (gases[i].deco && !s.noDecoGas) || gases[i].travel);   // travel stages are used on the way up too
     // Switch at the deepest stop where PO2 is within decoPo2, allowing 0.01 so oxygen still goes on at 20 ft (PO2 1.606) as is usual.
     const switchDepth = (i) => Math.floor((modM(E, gases[i], s.decoPo2 + 0.01) + 1e-6) / s.step) * s.step;
     function bestGas(d) {
