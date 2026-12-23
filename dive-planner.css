@@ -64,6 +64,3 @@
 .td-table th, .td-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .td-table th { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .pub.dp-page { max-width: 1320px; }
-.dp-hero { display: flex; align-items: center; gap: 18px; }
-.dp-logo { width: clamp(84px, 12vw, 130px); height: auto; flex: none; filter: drop-shadow(0 6px 14px rgba(2, 8, 18, .35)); }
-@media print { .dp-logo { width: 70px; filter: none; } }
