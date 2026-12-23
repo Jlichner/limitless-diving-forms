@@ -30,6 +30,15 @@ for (const [g, d, t, gl, gh, rt, deco] of [
 // No-stop limits vs decotengu (air, GF 100/100): 18 m 63, 24 m 33, 30 m 20, 40 m 11
 for (const [d, want] of [[18, 63], [24, 33], [30, 20], [40, 11]]) { const r = dt([[21]], d, d / 20, 1, 1); ok(`NDL ${d} m air GF 100/100`, Math.floor(r.ndl + d / 20), want, 1); }
 
+// ZH-L16B vs decotengu's ZH_L16B_GF (same half-times as ours): runtimes 71 and 64.5 min
+const dtB = (gases, depth, time, gfl, gfh) => P.plan(Object.assign({}, base, { modelId: "zhl16b", p0: 1.01325, barPerM: 0.09985, descRate: 20, ascRate: 10, stopRate: 10, surfRate: 10, switchTime: 0,
+  levels: [{ depth, time, gas: 0 }], gases: gases.map((g, i) => ({ o2: g[0], he: g[1] || 0, deco: i > 0 })), gfLow: gfl, gfHigh: gfh }));
+ok("ZH-L16B air 40 m 30 min GF 30/85 runtime", Math.round(dtB([[21]], 40, 30, .3, .85).runtime), 71, 3);
+ok("ZH-L16B air+EAN50 45 m 30 min GF 50/80 runtime", dtB([[21], [50]], 45, 30, .5, .8).runtime, 64.5, 3);
+// A is the least conservative, C the most
+{ const run = (m) => P.plan(Object.assign({}, base, { modelId: m, levels: [{ depth: 40, time: 30, gas: 0 }], gfLow: .3, gfHigh: .85 })).decoTime;
+  const a = run("zhl16a"), b = run("zhl16b"), c = run("zhl16c"); ok("Deco time A ≤ B ≤ C", a <= b && b <= c ? 1 : 0, 1); }
+
 const r60 = P.plan(Object.assign({}, base, { gases: [{ o2: 100, he: 0 }], levels: [{ depth: P.modM(E, P.gas(100, 0), 1.4), time: 60, gas: 0 }], descRate: 1e6, ascRate: 1e6, stopRate: 1e6, surfRate: 1e6 }));
 ok("CNS 60 min at PO2 1.4 (%)", +(r60.segs.filter((s) => s.kind === "level")[0].cns * 100).toFixed(1), 40, 0.2);
 ok("OTU 60 min at PO2 1.4", Math.round(r60.segs.filter((s) => s.kind === "level")[0].otu), 98, 1);

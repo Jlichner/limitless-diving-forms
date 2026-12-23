@@ -18,7 +18,7 @@
   const COLORS = ["#0864b0", "#1e8a5a", "#d9a83c", "#8a4fc9", "#d0473b", "#2aa3b8"];
 
   const DEFAULTS = {
-    units: "ft", water: "salt", altitude: 0, gfLow: 50, gfHigh: 80,
+    units: "ft", water: "salt", altitude: 0, model: "zhl16c", gfLow: 50, gfHigh: 80,
     levels: [{ depth: 60, time: 20, gas: 0 }],
     gases: [{ o2: 21, he: 0, deco: false, tank: 2, fill: 3000 }],
     rmv: 0.75, rmvDeco: 0.6, maxPo2: 1.4, decoPo2: 1.6,
@@ -69,7 +69,7 @@
       descRate: toM(v.desc), ascRate: toM(v.asc), stopRate: toM(v.stopRate), surfRate: toM(v.surf),
       step, lastStop: imp() ? v.lastStop * FT : v.lastStop, maxPo2: v.maxPo2, decoPo2: v.decoPo2, switchTime: +v.switchTime || 0,
       safetyStop: v.safety ? { depth: imp() ? 15 * FT : 5, time: 3 } : null,
-      rmv: +v.rmv, rmvDeco: +v.rmvDeco, noDecoGas: !!o.noDecoGas
+      rmv: +v.rmv, rmvDeco: +v.rmvDeco, noDecoGas: !!o.noDecoGas, modelId: v.model
     };
   }
 
@@ -180,13 +180,16 @@
             </div>`).join("")}</div>
           <div class="row-actions">${QUICK.map((q, i) => `<button type="button" class="btn small" data-act="add-gas" data-i="${i}">+ ${q[0]}</button>`).join("")}</div>
 
-          <h2 class="dp-h">Conservatism</h2>
+          <h2 class="dp-h">Model and conservatism</h2>
+          <div class="dp-row">
+            <label>Decompression model<select data-k="model" data-text="1">${Object.keys(P.MODELS).map((k) => `<option value="${k}"${v.model === k ? " selected" : ""}>Bühlmann ${P.MODELS[k][0]}</option>`).join("")}</select></label>
+          </div>
           <div class="dp-row">
             ${num("gfLow", "GF low", 'min="10" max="100" step="5"')}
             ${num("gfHigh", "GF high", 'min="10" max="100" step="5"')}
             <div class="dp-presets">${[[30, 70], [40, 85], [50, 80], [70, 85]].map(([a, b]) => `<button type="button" class="btn small${v.gfLow === a && v.gfHigh === b ? " active" : ""}" data-act="gf" data-a="${a}" data-b="${b}">${a}/${b}</button>`).join("")}</div>
           </div>
-          <p class="hint">Lower numbers are more conservative. GF low sets how deep the first stop is; GF high how close to the limit you surface. 100/100 is plain Bühlmann.</p>
+          <p class="hint">C is the set dive computers use (most conservative), B the set for printed tables, A Bühlmann's original 1986 set. Lower gradient factors are more conservative: GF low sets how deep the first stop is, GF high how close to the limit you surface. 100/100 is plain Bühlmann.</p>
 
           <details class="dp-adv"${v.advanced ? " open" : ""}><summary>More settings</summary>
             <div class="dp-row">
@@ -231,7 +234,7 @@
     const totalGas = r.use.reduce((a, x) => a + x, 0);
     const W = warnings(r);
     box.innerHTML = `<section class="panel dp-sum">
-        <span class="eyebrow">ZH-L16C · GF ${v.gfLow}/${v.gfHigh} · ${v.water === "salt" ? "salt" : "fresh"} water${+v.altitude ? ` · ${v.altitude} ${du()} altitude` : ""}</span>
+        <span class="eyebrow">${(P.MODELS[v.model] || P.MODELS.zhl16c)[0]} · GF ${v.gfLow}/${v.gfHigh} · ${v.water === "salt" ? "salt" : "fresh"} water${+v.altitude ? ` · ${v.altitude} ${du()} altitude` : ""}</span>
         <h2>${esc(title)}</h2>
         <div class="dp-tiles">
           <div><span>Runtime</span><b>${Math.ceil(r.runtime - 1e-6)} min</b></div>
@@ -338,7 +341,7 @@
   main.addEventListener("input", (e) => {
     const t = e.target;
     if (t.dataset.k) {
-      v[t.dataset.k] = t.type === "checkbox" ? t.checked : t.tagName === "SELECT" ? readNum(t.value) : readNum(t.value);
+      v[t.dataset.k] = t.type === "checkbox" ? t.checked : t.dataset.text ? t.value : readNum(t.value);
       output(); return;
     }
     const li = t.closest("[data-level]"), gi = t.closest("[data-gas]");

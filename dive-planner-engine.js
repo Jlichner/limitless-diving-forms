@@ -16,6 +16,13 @@
   const HE_A = [1.6189, 1.3830, 1.1919, 1.0458, 0.9220, 0.8205, 0.7305, 0.6502, 0.5950, 0.5545, 0.5333, 0.5189, 0.5181, 0.5176, 0.5172, 0.5119];
   const HE_B = [0.4770, 0.5747, 0.6527, 0.7223, 0.7582, 0.7957, 0.8279, 0.8553, 0.8757, 0.8903, 0.8997, 0.9073, 0.9122, 0.9171, 0.9217, 0.9267];
   const ZHL16C = { n2ht: N2_HT, n2a: N2_A, n2b: N2_B, heht: HE_HT, hea: HE_A, heb: HE_B };
+  // ZH-L16B (printed tables) and ZH-L16A (Bühlmann's 1986 set): same half-times, b values and helium; only nitrogen a differs.
+  // B matches decotengu's ZH_L16B_GF; A differs from B only in compartments 6, 7, 8 and 13 (Bühlmann).
+  const N2_A_B = [1.1696, 1.0, 0.8618, 0.7562, 0.6667, 0.5600, 0.4947, 0.4500, 0.4187, 0.3798, 0.3497, 0.3223, 0.2850, 0.2737, 0.2523, 0.2327];
+  const N2_A_A = N2_A_B.map((x, i) => ({ 5: 0.5933, 6: 0.5282, 7: 0.4701, 12: 0.2971 }[i] || x));
+  const ZHL16B = Object.assign({}, ZHL16C, { n2a: N2_A_B });
+  const ZHL16A = Object.assign({}, ZHL16C, { n2a: N2_A_A });
+  const MODELS = { "zhl16c": ["ZH-L16C", ZHL16C], "zhl16b": ["ZH-L16B", ZHL16B], "zhl16a": ["ZH-L16A", ZHL16A] };
 
   const ATM = 1.01325;          // bar
   const H2O = 0.0627;           // water vapour in the lungs, bar (Bühlmann)
@@ -108,7 +115,7 @@
           maxPo2 (working), decoPo2, switchTime (min), safetyStop:{depth m, time min}|null, rmv, rmvDeco (surface volume/min),
           model (optional table), noDecoGas (ignore deco gases) } */
   function plan(s) {
-    const E = env(s), model = s.model || ZHL16C;
+    const E = env(s), model = s.model || (MODELS[s.modelId] || MODELS.zhl16c)[1];
     const gases = s.gases.map((g) => Object.assign(gas(g.o2, g.he), { deco: !!g.deco, label: gasName(gas(g.o2, g.he)) }));
     const T = tissues(E, model);
     const segs = [];
@@ -252,6 +259,6 @@
     return Math.max(0, dAt(E, pAt(E, d) * (1 - g.he)));
   }
 
-  const api = { plan, po2At, gas, gasName, env, pAt, dAt, modM, cnsLimit, minimumGas, endM, tissues, load, ceilingP, ceilingD, ZHL16C, ATM, H2O, FT };
+  const api = { plan, po2At, MODELS, ZHL16A, ZHL16B, gas, gasName, env, pAt, dAt, modM, cnsLimit, minimumGas, endM, tissues, load, ceilingP, ceilingD, ZHL16C, ATM, H2O, FT };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LDPlannerEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);
