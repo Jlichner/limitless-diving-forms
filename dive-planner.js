@@ -148,7 +148,32 @@
     return `<div class="seg-switch" role="group" data-seg="${k}">${opts.map(([val, lab]) => `<button type="button" data-val="${val}" class="${String(v[k]) === String(val) ? "on" : ""}" aria-pressed="${String(v[k]) === String(val)}">${lab}</button>`).join("")}</div>`;
   }
 
+  // ---------- warning to accept before the planner opens (once per browser; bump the key to show it again after a wording change) ----------
+  const ACCEPT_KEY = "ld-planner-accepted-v1";
+  function accepted() { try { return localStorage.getItem(ACCEPT_KEY) === "yes"; } catch (e) { return false; } }
+  function renderGate() {
+    main.innerHTML = `<section class="pub-hero"><span class="eyebrow">Tools</span><h1>Dive planner</h1></section>
+      <section class="panel dp-gate" aria-labelledby="dp-gate-h">
+        <h2 id="dp-gate-h">Before you plan a dive</h2>
+        <p><b>A planning aid for trained divers.</b> It doesn't replace your training, your team's plan or your dive computer.</p>
+        <ul>
+          <li>Diving, and decompression diving above all, carries a real risk of injury or death, even when every plan is followed.</li>
+          <li>No decompression model can promise you won't be bent. These plans are worked out from published models and may contain errors.</li>
+          <li>Stay within your certification and your experience. Decompression, trimix and gas-switch dives need training for them.</li>
+          <li>Check every plan with a second tool before you dive it, and dive it with a dive computer.</li>
+          <li>Limitless Diving gives this planner as-is, with no promise that it's accurate or fit for your dive. You use it, and dive any plan from it, at your own risk.</li>
+        </ul>
+        <label class="dp-check"><input type="checkbox" id="dp-accept"> I have read this, I understand it, and I accept the risk.</label>
+        <div class="row-actions"><button type="button" class="btn primary" id="dp-go" disabled>Continue to the planner</button></div>
+      </section>`;
+    const box = main.querySelector("#dp-accept"), go = main.querySelector("#dp-go");
+    box.addEventListener("change", () => { go.disabled = !box.checked; });
+    go.addEventListener("click", () => { if (!box.checked) return; try { localStorage.setItem(ACCEPT_KEY, "yes"); } catch (e) { /* private window: ask again next visit */ } gateOpen = true; render(); });
+  }
+  let gateOpen = accepted();
+
   function render() {
+    if (!gateOpen) return renderGate();
     const T = tanks();
     main.innerHTML = `<section class="pub-hero"><span class="eyebrow">Tools</span><h1>Dive planner</h1>
         <p>Enter your levels and gases. The ascent, deco stops, gas switches, gas needed and oxygen exposure are worked out as you type.</p></section>
