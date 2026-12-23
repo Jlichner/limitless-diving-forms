@@ -17,6 +17,7 @@
 .home-motto { margin: 0 0 14px; font-family: var(--font-display); font-style: italic; font-size: clamp(18px, 2.2vw, 22px); color: #3ab8ff; letter-spacing: .04em; }
 .home-motto small { display: block; font-family: var(--font-body); font-style: normal; font-size: 13px; letter-spacing: 0; color: #aebdd0; margin-top: 2px; }
 .home-lead { font-size: clamp(16px, 1.6vw, 19px); line-height: 1.55; color: #d6ecef; margin: 0 0 22px; }
+.home-where { font-size: 15px; font-weight: 600; color: #8fd6ff; margin: -10px 0 22px; }
 .home-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .home-actions .btn { text-decoration: none; font-weight: 700; padding: 11px 20px; font-size: 16px; border-radius: 999px; }
 .home-actions .btn.primary { background: #3ab8ff; border-color: #3ab8ff; color: #021022; }
@@ -96,6 +97,8 @@
 .home-cta h2 { font-family: var(--font-display); font-size: clamp(30px, 4.5vw, 44px); margin: 0 0 8px; color: #fff; }
 .home-cta > p { margin: 0 auto 20px; max-width: 54ch; color: #e8eef6; font-size: 17px; }
 .home-cta .home-actions { justify-content: center; }
+.home-cta .home-email { margin: 14px auto 0; font-size: 15px; color: #e8eef6; }
+.home-cta .home-email a { color: #8fd6ff; font-weight: 600; }
 .home-cta .home-actions a, .home-cta .home-actions .btn { text-shadow: none; }
 .home-motto.small { margin: 22px 0 0; font-size: 16px; opacity: .9; }
 .home-cta .home-motto.small { display: block; text-align: center; max-width: none; margin: 22px auto 0; }

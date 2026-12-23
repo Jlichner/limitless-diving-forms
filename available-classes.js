@@ -117,7 +117,7 @@
     const m = /^#course=([\w-]+)$/.exec(location.hash), c = m && CAT.find(m[1]);
     if (c) { document.title = c.name + " · Limitless Diving"; detail(c); }
     else {
-      document.title = "Limitless Diving Available Classes"; list();
+      document.title = "Available Scuba Classes · Limitless Diving"; list();
       // A link straight to one Coaching and tours card (the left menu's Coaching sessions / Lake Hydra tours).
       const sp = /^#special-[\w-]+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
       if (sp) { sp.classList.add("picked"); window.scrollTo(0, Math.max(0, sp.getBoundingClientRect().top + window.scrollY - 80)); }

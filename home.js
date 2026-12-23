@@ -16,6 +16,7 @@
     motto: "Submersio · per artem et disciplinam",
     mottoNote: "Into the water, through skill and discipline.",
     lead: "Every class is taught to the highest standards, with your progression in mind. From your first breath underwater to your first exploration dive, we train you for where you're headed, not just for the next card.",
+    where: "Based in the Lehigh Valley, Pennsylvania, with mobile training anywhere on the East Coast of the US.",
 
     whoTitle: "Who we are",
     who: [
@@ -51,7 +52,8 @@
     ],
 
     ctaTitle: "Ready to go further?",
-    cta: "Tell us where you want your diving to take you, and we'll build the training program to get you there."
+    cta: "Tell us where you want your diving to take you, and we'll build the training program to get you there.",
+    email: "info@limitless-diving.com"
   };
   // ===================== END OF EDITABLE TEXT =====================
 
@@ -87,6 +89,7 @@
           <h1 id="home-title">${esc(T.title)}</h1>
           <p class="home-motto"><span lang="la">${esc(T.motto)}</span><small>${esc(T.mottoNote)}</small></p>
           <p class="home-lead">${esc(T.lead)}</p>
+          <p class="home-where">${esc(T.where)}</p>
           <div class="home-actions"><a class="btn primary" href="available-classes.html">See available classes</a><a class="btn ghost" href="request.html">Request a class</a></div>
         </div>
       </section>
@@ -124,6 +127,7 @@
         <h2 id="home-cta-title">${esc(T.ctaTitle)}</h2>
         <p>${esc(T.cta)}</p>
         <div class="home-actions"><a class="btn primary" href="request.html">Request a class</a><a class="btn ghost" href="account.html">Student portal</a></div>
+        <p class="home-email">Or email us at <a href="mailto:${esc(T.email)}">${esc(T.email)}</a></p>
         <p class="home-motto small" lang="la">${esc(T.motto)}</p>
       </section>
     </div>`;
