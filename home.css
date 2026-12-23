@@ -97,6 +97,8 @@
 .home-cta h2 { font-family: var(--font-display); font-size: clamp(30px, 4.5vw, 44px); margin: 0 0 8px; color: #fff; }
 .home-cta > p { margin: 0 auto 20px; max-width: 54ch; color: #e8eef6; font-size: 17px; }
 .home-cta .home-actions { justify-content: center; }
+.home-cta .home-email { margin: 14px auto 0; font-size: 15px; color: #e8eef6; }
+.home-cta .home-email a { color: #8fd6ff; font-weight: 600; }
 .home-cta .home-actions a, .home-cta .home-actions .btn { text-shadow: none; }
 .home-motto.small { margin: 22px 0 0; font-size: 16px; opacity: .9; }
 .home-cta .home-motto.small { display: block; text-align: center; max-width: none; margin: 22px auto 0; }

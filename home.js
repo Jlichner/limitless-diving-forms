@@ -52,7 +52,8 @@
     ],
 
     ctaTitle: "Ready to go further?",
-    cta: "Tell us where you want your diving to take you, and we'll build the training program to get you there."
+    cta: "Tell us where you want your diving to take you, and we'll build the training program to get you there.",
+    email: "info@limitless-diving.com"
   };
   // ===================== END OF EDITABLE TEXT =====================
 
@@ -126,6 +127,7 @@
         <h2 id="home-cta-title">${esc(T.ctaTitle)}</h2>
         <p>${esc(T.cta)}</p>
         <div class="home-actions"><a class="btn primary" href="request.html">Request a class</a><a class="btn ghost" href="account.html">Student portal</a></div>
+        <p class="home-email">Or email us at <a href="mailto:${esc(T.email)}">${esc(T.email)}</a></p>
         <p class="home-motto small" lang="la">${esc(T.motto)}</p>
       </section>
     </div>`;
