@@ -37,6 +37,20 @@
 
   window.LDNav = { groups, LINKS, EXTERNAL, esc, extLink };
 
+  // "Admin Log in" / "✓ Admin" button: at the bottom of the left menu on computers; on phones (menu is one
+  // scrolling row) it sits in the header's bottom-right corner under the title. Same element, moved.
+  function placeAdmin() {
+    const b = document.getElementById("admin-login"), nav = document.querySelector("nav.sidenav"), head = document.querySelector(".topbar .head-right");
+    if (!b || !nav || !head) return;
+    const wide = !window.matchMedia("(max-width: 820px)").matches;
+    if (wide && b.parentNode !== nav) nav.appendChild(b);
+    else if (!wide && b.parentNode !== head) head.appendChild(b);
+  }
+  if (typeof document !== "undefined") {
+    const go = () => { placeAdmin(); window.matchMedia("(max-width: 820px)").addEventListener("change", placeAdmin); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else setTimeout(go, 0);
+  }
+
   // ---------- other pages: build the left menu ----------
   const old = typeof document !== "undefined" && document.querySelector("nav.pubnav");
   if (!old) return;   // index.html (app.js draws its own) or a page without a menu
