@@ -341,7 +341,7 @@ body::before { background: #10232f; }
 /* Right side: second diver (tech-diver-2.webp, facing left) in the empty space right of the banner (mirror of the left one). */
 .topbar .hdr-diver-r { left: auto; right: 0; }
 /* Both divers the same size (Jamie, 2026-12-23). */
-.topbar .hdr-diver img { max-height: 72%; }
+.topbar .hdr-diver img { max-height: 72%; max-width: 86%; }
 @media (max-width: 1199px) { .topbar .hdr-diver { display: none; } }
 @media (max-width: 1599px) { .topbar .hdr-diver-r { display: none; } }
 @media (max-width: 560px) {
