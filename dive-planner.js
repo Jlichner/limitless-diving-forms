@@ -14,7 +14,9 @@
   const TANKS_FT = [["None", 0, 0], ["AL 40", 1, 3000], ["AL 80", 2.5, 3000], ["LP 85 or HP 100", 3, 3400], ["LP 95, HP 120 or HP 130", 3.5, 3400], ["LP 104", 4, 2640],
     ["Double AL 40s", 2, 3000], ["Double AL 80s", 5, 3000], ["Double LP 85s or HP 100s", 6, 3400], ["Double LP 95s, HP 120s or HP 130s", 7, 3400], ["Double LP 104s", 8, 2640]];
   const TANKS_M = [["None", 0, 0], ["5.7 L (AL 40)", 5.7, 207], ["7 L", 7, 232], ["11.1 L (AL 80)", 11.1, 207], ["12 L", 12, 232], ["15 L", 15, 232], ["Twin 7 L", 14, 232], ["Twin 10 L", 20, 232], ["Twin 12 L", 24, 232]];
-  const QUICK = [["Air", 21, 0], ["EAN32", 32, 0], ["EAN50", 50, 0, "deco"], ["Oxygen", 100, 0, "deco"], ["Tx 21/35", 21, 35], ["Tx 18/45", 18, 45], ["Tx 10/70", 10, 70], ["Travel Tx 35/25", 35, 25, "travel"]];
+  const BACK_PICKS = [["Air", 21, 0], ["EAN32", 32, 0], ["EAN36", 36, 0], ["Tx 21/35", 21, 35], ["Tx 18/45", 18, 45], ["Tx 15/55", 15, 55], ["Tx 10/70", 10, 70]];
+  const STAGE_PICKS = [["EAN50 deco", 50, 0, "deco"], ["EAN80 deco", 80, 0, "deco"], ["Oxygen deco", 100, 0, "deco"], ["Tx 35/25 travel", 35, 25, "travel"], ["EAN32 travel", 32, 0, "travel"]];
+  let openPicker = null;   // which "add" menu is open: "back", "stage" or null
   const COLORS = ["#0864b0", "#1e8a5a", "#d9a83c", "#8a4fc9", "#d0473b", "#2aa3b8"];
 
   const DEFAULTS = {
@@ -141,6 +143,24 @@
   }
 
   const useOf = (g) => (g.travel ? "2" : g.deco ? "1" : "0");
+  function gasRow(g, i, stage) {
+    const T = tanks(), backs = v.gases.filter((x) => !x.deco && !x.travel).length;
+    const canDel = stage || backs > 1;
+    return `<div class="dp-item dp-gas${stage ? " dp-stage" : ""}" data-gas="${i}" style="--k:${COLORS[i % COLORS.length]}">
+        <span class="dp-swatch" aria-hidden="true"></span>
+        ${stage ? `<div class="dp-stage-top"><b>${esc(P.gasName(P.gas(g.o2, g.he || 0)))}</b>
+          <div class="seg-switch small" role="group" aria-label="Stage use">${[["1", "Deco"], ["2", "Travel"]].map(([val, lab]) => `<button type="button" data-act="stage-use" data-i="${i}" data-val="${val}" class="${useOf(g) === val ? "on" : ""}" aria-pressed="${useOf(g) === val}">${lab}</button>`).join("")}</div></div>` : ""}
+        <label>O₂ %<input type="number" inputmode="decimal" min="5" max="100" step="1" data-g="o2" value="${esc(g.o2)}"></label>
+        <label>He %<input type="number" inputmode="decimal" min="0" max="95" step="1" data-g="he" value="${esc(g.he)}"></label>
+        <label class="dp-cyl">Cylinder<select data-g="tank">${T.map((t, j) => `<option value="${j}"${j === +g.tank ? " selected" : ""}>${esc(t[0])}</option>`).join("")}</select></label>
+        <label>Fill (${pu()})<input type="number" inputmode="decimal" min="0" step="${imp() ? 100 : 10}" data-g="fill" value="${esc(g.fill)}"></label>
+        ${canDel ? `<button type="button" class="btn small danger dp-del" data-act="del-gas" data-i="${i}" aria-label="Remove ${esc(P.gasName(P.gas(g.o2, g.he || 0)))}">✕</button>` : ""}
+      </div>`;
+  }
+  function picker(kind, label, picks) {
+    return `<div class="row-actions dp-picker"><button type="button" class="btn small${openPicker === kind ? " active" : ""}" data-act="picker" data-kind="${kind}" aria-expanded="${openPicker === kind}">${label}</button>
+      ${openPicker === kind ? `<span class="dp-picks">${picks.map((q, j) => `<button type="button" class="btn small" data-act="add-gas" data-kind="${kind}" data-i="${j}">${esc(q[0])}</button>`).join("")}</span>` : ""}</div>`;
+  }
 
   // ---------- page ----------
   function num(k, label, attrs, val) {
@@ -188,23 +208,20 @@
           <div class="dp-list">${v.levels.map((L, i) => `<div class="dp-item" data-level="${i}">
               <label>Depth (${du()})<input type="number" inputmode="decimal" min="1" step="1" data-l="depth" value="${esc(L.depth)}"></label>
               <label>Time (min)<input type="number" inputmode="decimal" min="1" step="1" data-l="time" value="${esc(L.time)}"></label>
-              <label>Gas<select data-l="gas">${v.gases.map((g, j) => `<option value="${j}"${j === +L.gas ? " selected" : ""}>${esc(P.gasName(P.gas(g.o2, g.he)))}</option>`).join("")}</select></label>
+              <label>Gas<select data-l="gas">${v.gases.map((g, j) => `<option value="${j}"${j === +L.gas ? " selected" : ""}>${esc(P.gasName(P.gas(g.o2, g.he)))}${g.deco || g.travel ? " (stage)" : ""}</option>`).join("")}</select></label>
               ${v.levels.length > 1 ? `<button type="button" class="btn small danger" data-act="del-level" data-i="${i}" aria-label="Remove level ${i + 1}">✕</button>` : ""}
             </div>`).join("")}</div>
           <div class="row-actions"><button type="button" class="btn small" data-act="add-level">+ Add level</button></div>
 
-          <h2 class="dp-h">Gases</h2>
-          <p class="hint">Back gas is what you breathe at the levels. <b>Deco stages</b> are used on the way up: the planner switches to the richest one whose PO2 is within ${v.decoPo2} at each stop. A <b>travel stage</b> is breathed on the way down until a hypoxic back gas reaches PO2 0.18, and again on the way up.</p>
-          <div class="dp-list">${v.gases.map((g, i) => `<div class="dp-item dp-gas" data-gas="${i}" style="--k:${COLORS[i % COLORS.length]}">
-              <span class="dp-swatch" aria-hidden="true"></span>
-              <label>O₂ %<input type="number" inputmode="decimal" min="5" max="100" step="1" data-g="o2" value="${esc(g.o2)}"></label>
-              <label>He %<input type="number" inputmode="decimal" min="0" max="95" step="1" data-g="he" value="${esc(g.he)}"></label>
-              <label>Use<select data-g="use">${[["0", "Back gas"], ["1", "Deco stage"], ["2", "Travel stage"]].map(([val, lab]) => `<option value="${val}"${useOf(g) === val ? " selected" : ""}>${lab}</option>`).join("")}</select></label>
-              <label>Cylinder<select data-g="tank">${T.map((t, j) => `<option value="${j}"${j === +g.tank ? " selected" : ""}>${esc(t[0])}</option>`).join("")}</select></label>
-              <label>Fill (${pu()})<input type="number" inputmode="decimal" min="0" step="${imp() ? 100 : 10}" data-g="fill" value="${esc(g.fill)}"></label>
-              ${v.gases.length > 1 ? `<button type="button" class="btn small danger" data-act="del-gas" data-i="${i}" aria-label="Remove gas ${i + 1}">✕</button>` : ""}
-            </div>`).join("")}</div>
-          <div class="row-actions">${QUICK.map((q, i) => `<button type="button" class="btn small" data-act="add-gas" data-i="${i}">+ ${q[0]}</button>`).join("")}</div>
+          <h2 class="dp-h">Back gas</h2>
+          <p class="hint">The cylinders on your back: what you breathe at the levels.</p>
+          <div class="dp-list">${v.gases.map((g, i) => (g.deco || g.travel) ? "" : gasRow(g, i, false)).join("")}</div>
+          ${picker("back", "+ Add back gas", BACK_PICKS)}
+
+          <h2 class="dp-h">Stage bottles</h2>
+          <p class="hint"><b>Deco</b> bottles are used on the way up, switching at the deepest stop where PO2 is within ${v.decoPo2}. A <b>travel</b> bottle is breathed on the way down until a hypoxic back gas is safe (PO2 0.18), and on the way up.</p>
+          ${v.gases.some((g) => g.deco || g.travel) ? `<div class="dp-list">${v.gases.map((g, i) => (g.deco || g.travel) ? gasRow(g, i, true) : "").join("")}</div>` : `<p class="dp-empty">No stage bottles.</p>`}
+          ${picker("stage", "+ Add stage bottle", STAGE_PICKS)}
 
           <h2 class="dp-h">Model and conservatism</h2>
           <div class="dp-row">
@@ -483,6 +500,7 @@
       else g[k] = readNum(t.value);
       if (k === "o2" || k === "he") { // keep the gas names in the level menus current
         main.querySelectorAll('select[data-l="gas"]').forEach((s) => { const o = s.options[+gi.dataset.gas]; if (o && g.o2 > 0) o.textContent = P.gasName(P.gas(g.o2, g.he || 0)); });
+        const tb = gi.querySelector(".dp-stage-top b"); if (tb && g.o2 > 0) tb.textContent = P.gasName(P.gas(g.o2, g.he || 0));
       }
       if (k === "tank" && g.fill === 0) { g.fill = tanks()[g.tank][2]; t.closest("[data-gas]").querySelector('[data-g="fill"]').value = g.fill; }
       output();
@@ -499,10 +517,14 @@
     const act = b.dataset.act; if (!act) return;
     if (act === "add-level") { const last = v.levels[v.levels.length - 1]; v.levels.push({ depth: Math.max(1, Math.round(last.depth * 0.6)), time: last.time + 10, gas: last.gas }); }
     if (act === "del-level") v.levels.splice(+b.dataset.i, 1);
+    if (act === "picker") { openPicker = openPicker === b.dataset.kind ? null : b.dataset.kind; }
     if (act === "add-gas") {
-      const q = QUICK[+b.dataset.i], T = tanks(), tank = q[3] ? (imp() ? 2 : 3) : 0;
+      const stage = b.dataset.kind === "stage", q = (stage ? STAGE_PICKS : BACK_PICKS)[+b.dataset.i], T = tanks();
+      const tank = stage ? (imp() ? 2 : 3) : (v.gases.find((g) => !g.deco && !g.travel) || { tank: imp() ? 2 : 3 }).tank;
       v.gases.push({ o2: q[1], he: q[2], deco: q[3] === "deco", travel: q[3] === "travel", tank, fill: tank ? T[tank][2] : 0 });
+      openPicker = null;
     }
+    if (act === "stage-use") { const g = v.gases[+b.dataset.i]; g.deco = b.dataset.val === "1"; g.travel = b.dataset.val === "2"; }
     if (act === "del-gas") {
       const i = +b.dataset.i; v.gases.splice(i, 1);
       v.levels.forEach((L) => { if (+L.gas === i) L.gas = 0; else if (+L.gas > i) L.gas = +L.gas - 1; });

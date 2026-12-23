@@ -12,9 +12,18 @@
 .dp-row .seg-switch { flex: 1 1 140px; }
 .dp-list { display: flex; flex-direction: column; gap: 8px; }
 .dp-item { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 8px; align-items: end; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
-.dp-gas { grid-template-columns: 8px minmax(0, .8fr) minmax(0, .8fr) minmax(0, 1.6fr) auto; }
-.dp-gas > label:nth-of-type(4) { grid-column: 2 / 4; }
-.dp-gas > label:nth-of-type(5) { grid-column: 4 / 5; }
+.dp-gas { grid-template-columns: 8px repeat(2, minmax(0, 1fr)) auto; }
+.dp-gas .dp-cyl { grid-column: 2 / 3; }
+.dp-gas .dp-del { grid-column: 4; grid-row: 1; }
+.dp-stage { background: var(--surface); border-style: dashed; }
+.dp-stage .dp-swatch { grid-row: span 3; }
+.dp-stage .dp-stage-top { grid-column: 2 / 4; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dp-stage .dp-stage-top b { font-family: var(--font-display); font-size: 18px; }
+.dp-stage .dp-del { grid-row: 1; }
+.seg-switch.small button { min-height: 28px; padding: 3px 12px; font-size: 13px; }
+.dp-picker { align-items: center; }
+.dp-picks { display: flex; flex-wrap: wrap; gap: 6px; }
+.dp-empty { margin: 0; font-size: 14px; color: var(--muted); font-style: italic; }
 .dp-gas .dp-swatch { grid-row: span 2; align-self: stretch; border-radius: 4px; background: var(--k); }
 .dp-presets { display: flex; gap: 6px; flex-wrap: wrap; flex: 1 1 100%; }
 .dp-check { flex-direction: row !important; align-items: center; gap: 8px !important; flex: 1 1 100% !important; }
