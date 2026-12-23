@@ -1,7 +1,7 @@
 /* Layout: top bar, student roster on the left, working record on the right; proposal renders as a printable letter-size document. */
 /* Layout: deep-water header with the compass banner, student roster on the left, working record on the right.
    Palette follows the header banner (2026-12-15): deep navy, electric blue, gold and silver.
-   The dive-flag red is used only for the flag. */
+   The dive-flag red is used only for the map pins. */
 :root {
   --bg: #eef3f8;          /* surface */
   --surface: #ffffff;
@@ -298,8 +298,8 @@ select.st[data-v="R"]  { background: var(--bad-bg); color: var(--bad); }
 /* ---------- Header banner (header.webp, 1800 × 600, sides fade to transparent: compass rose and the "Limitless Diving & Technical Training" title) ----------
    The picture carries the title, so the drawn compass, title and contour lines are hidden on screen but stay
    readable for screen readers. The whole picture is always shown (never cropped): on computers it sits in the
-   middle of a near-black bar, sized to leave room for the dive flag on the right; on phones it fills the width
-   and the flag + Admin Log in sit in the empty bottom-right corner under the title. */
+   middle of a near-black bar; on phones it fills the width and Admin Log in sits in the empty bottom-right
+   corner under the title. (Dive flag removed 2026-12-23, Jamie.) */
 .topbar {
   /* Banner on top; Jamie's neon topo-wave texture (bg-waves.jpg) fills the bar around it on wide screens. */
   background: url("header.webp?v=20261215") center / contain no-repeat,
@@ -322,12 +322,11 @@ body::before { background: #10232f; }
   background: url("bg-waves.jpg?v=20261215") center / cover no-repeat; opacity: .35; }
 @media print { body::after { display: none !important; } }
 
-/* Dive flag, large, with Admin Log in under it, on the right of the header. */
+/* Header right corner: holds Admin Log in on phones only (on computers it moves to the bottom of the left menu, sidenav.js). */
 .topbar .head-right {
   position: absolute !important; right: max(16px, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%);
-  display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1vw, 10px);
+  display: flex; align-items: center;
 }
-.topbar .head-right .flag { position: static !important; transform: none; width: clamp(64px, 11vw, 150px); }
 .topbar .head-right .admin-login { position: static !important; transform: none; }
 
 /* Home page only (index.html): Gemini tech diver photo (tech-diver.webp, transparent) in the empty space LEFT of the banner.
@@ -339,20 +338,17 @@ body::before { background: #10232f; }
 }
 .topbar .hdr-diver img { display: block; max-width: 100%; max-height: 88%; width: auto; height: auto;
   filter: drop-shadow(0 0 14px rgba(58, 184, 255, .25)); }
-/* Right side: second diver (tech-diver-2.webp, facing left) between the banner and the dive flag; the flag column is kept clear. */
-.topbar .hdr-diver-r { left: auto; right: calc(clamp(64px, 11vw, 150px) + 20px); width: calc((100vw - 3 * var(--hh)) / 2 - clamp(64px, 11vw, 150px) - 20px + 10px); padding: 4px 0; }
-/* Sizes picked by Jamie (2026-12-23): male diver a little smaller, female diver a little bigger (she reaches into the banner's faded edge). */
-.topbar .hdr-diver:not(.hdr-diver-r) img { max-height: 72%; max-width: 80%; }
-.topbar .hdr-diver-r img { max-height: 96%; }
+/* Right side: second diver (tech-diver-2.webp, facing left) in the empty space right of the banner (mirror of the left one). */
+.topbar .hdr-diver-r { left: auto; right: 0; }
+/* Both divers the same size (Jamie, 2026-12-23). */
+.topbar .hdr-diver img { max-height: 72%; max-width: 86%; }
 @media (max-width: 1199px) { .topbar .hdr-diver { display: none; } }
 @media (max-width: 1599px) { .topbar .hdr-diver-r { display: none; } }
 @media (max-width: 560px) {
   .topbar { height: calc(100vw / 3); background-size: 100% auto; }
   .topbar .head-right {
     top: auto; bottom: 5px; transform: none; right: max(8px, env(safe-area-inset-right, 0px));
-    flex-direction: row; gap: 8px;
   }
-  .topbar .head-right .flag { width: clamp(30px, 9vw, 44px); }
 }
 
 /* ---------- email compose box (email.js) ---------- */

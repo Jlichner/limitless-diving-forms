@@ -116,19 +116,21 @@
 .sa-copy code { font-family: var(--font-mono); font-size: 13px; background: var(--surface-2); border: 1px solid var(--line); padding: 4px 8px; border-radius: 6px; overflow-wrap: anywhere; }
 .sa-sql { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; overflow-x: auto; font-family: var(--font-mono); font-size: 13px; }
 
-/* "Admin Log in" in the header, just left of the dive flag (flag: clamp(44px, 6vw, 63px) wide). */
-.topbar .admin-login {
-  position: absolute !important; top: 50%; transform: translateY(-50%);
-  right: calc(max(16px, env(safe-area-inset-right, 0px)) + clamp(44px, 6vw, 63px) + 14px);
+/* "Admin Log in" / "✓ Admin": bottom of the left menu on computers, header bottom-right corner on phones (sidenav.js moves it). */
+.admin-login {
   color: var(--deep-ink); text-decoration: none; font-weight: 600; font-size: 14px; white-space: nowrap;
   padding: 6px 12px; border: 1.5px solid rgba(232, 238, 246, .55); border-radius: 99px; background: rgba(2, 8, 18, .25);
 }
-.topbar .admin-login:hover { border-color: var(--deep-ink); background: rgba(2, 8, 18, .45); }
-.topbar .admin-login.on { border-color: var(--shallows); }
-/* Narrower screens: the centered title needs the room, so tuck it into the top-right corner above the flag. */
-@media (max-width: 1000px) {
-  .topbar .admin-login { top: 8px; transform: none; right: max(10px, env(safe-area-inset-right, 0px)); font-size: 12px; padding: 3px 9px; }
+.admin-login:hover { border-color: var(--deep-ink); background: rgba(2, 8, 18, .45); }
+.admin-login.on { border-color: var(--shallows); }
+/* Computers: the menu scrolls inside itself when taller than the window, and the button stays pinned at its bottom. */
+@media (min-width: 821px) {
+  .sidenav { max-height: calc(100vh - 28px); overflow-y: auto; }
+  .sidenav > .admin-login { position: sticky; bottom: 0; align-self: stretch; text-align: center; margin: 4px 0 0;
+    background: var(--head-3); box-shadow: 0 -10px 12px -4px var(--head-3), 0 0 0 12px var(--head-3); }
+  .sidenav > .admin-login:hover { background: #10264a; }
 }
+@media (max-width: 560px) { .topbar .admin-login { font-size: 12px; padding: 3px 9px; } }
 .sa-addrole { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-top: 12px; }
 .sa-addrole .field { min-width: 200px; }
 .sa-addrole select, .sa-row select, table.m select { padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
