@@ -339,10 +339,9 @@ body::before { background: #10232f; }
 .topbar .hdr-diver img { display: block; max-width: 100%; max-height: 88%; width: auto; height: auto;
   filter: drop-shadow(0 0 14px rgba(58, 184, 255, .25)); }
 /* Right side: second diver (tech-diver-2.webp, facing left) in the empty space right of the banner (mirror of the left one). */
-.topbar .hdr-diver-r { left: auto; right: 0; width: calc((100vw - 3 * var(--hh)) / 2 + 10px); padding: 4px 0; }
-/* Sizes picked by Jamie (2026-12-23): male diver a little smaller, female diver a little bigger (she reaches into the banner's faded edge). */
-.topbar .hdr-diver:not(.hdr-diver-r) img { max-height: 72%; max-width: 80%; }
-.topbar .hdr-diver-r img { max-height: 96%; }
+.topbar .hdr-diver-r { left: auto; right: 0; }
+/* Both divers the same size (Jamie, 2026-12-23). */
+.topbar .hdr-diver img { max-height: 84%; }
 @media (max-width: 1199px) { .topbar .hdr-diver { display: none; } }
 @media (max-width: 1599px) { .topbar .hdr-diver-r { display: none; } }
 @media (max-width: 560px) {
