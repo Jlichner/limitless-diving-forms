@@ -8,7 +8,7 @@
   // Items are [id, label]. Ids in LINKS are separate pages, ids in EXTERNAL open another website in a new tab,
   // anything else is a view inside index.html (index.html#id).
   const LINKS = { home: "index.html", account: "account.html", values: "core-values.html", available: "available-classes.html",
-    request: "request.html", coaching: "offering.html?id=coaching", hydra: "offering.html?id=hydra", nitrox: "nitrox.html",
+    request: "request.html", coaching: "offering.html?id=coaching", hydra: "offering.html?id=hydra", nitrox: "nitrox.html", planner: "dive-planner.html",
     physics: "diving-physics.html", tech: "tech-diving.html", dt6: "dive-team-6.html", divemap: "dive-map.html",
     sitemaps: "site-maps.html" };
   const EXTERNAL = { teamfinder: "https://www.diveteamfinder.com/", packing: "https://www.divepacking.com/",
@@ -18,7 +18,7 @@
   // allowed(role) says whether the signed-in person may see staff groups ("divemaster" / "instructor").
   function groups(allowed, opts) {
     const LC = window.LDCloud || {}, o = opts || {};
-    const tools = [["nitrox", "Nitrox calculator"], ["physics", "Diving physics"]]
+    const tools = [["nitrox", "Nitrox calculator"], ["planner", "Dive planner"], ["physics", "Diving physics"]]
       .filter(([m]) => !(LC.toolAccess && LC.toolAccess[m] === false)).concat(LC.techAccess ? [["tech", "Elements of Technical Diving"]] : []);
     return [
       [null, [["home", "Home"], ["account", "Student portal"]]],
