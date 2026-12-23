@@ -195,3 +195,8 @@ Optional fields (defaults in `registerCourse`): `cols` (`"three"` for Confined /
 - `invoices`, `invoiceSettings`: invoices.
 
 Backups from the first version are converted automatically on import.
+
+## Search engines (SEO)
+
+- `robots.txt`, `sitemap.xml` and `llms.txt` live at the site root. Add new public pages to `sitemap.xml`.
+- The Home page is copied into `index.html` as plain HTML so crawlers that skip JavaScript can read it. After changing `home.js`, run `node tools/prerender-home.js`.

@@ -1,0 +1,7 @@
+# Limitless Diving: search engines and AI assistants are welcome to read the public pages.
+User-agent: *
+Allow: /
+Disallow: /supabase/
+Disallow: /tools/
+
+Sitemap: https://limitless-diving.com/sitemap.xml
