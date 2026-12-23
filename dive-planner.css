@@ -54,7 +54,7 @@
 .dp-slate span { font-family: var(--font-display); font-size: 22px; font-weight: 600; text-align: right; }
 .dp-slate em { grid-column: 1 / -1; font-style: normal; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 @media print {
-  .topbar, .wave, .pubnav, .ld-sidenav, .sidenav, .dp-form, .dp-print, .members-gate { display: none !important; }
+  .topbar, .wave, .pubnav, .ld-sidenav, .sidenav, .dp-form, .dp-print, .dp-report-box, .members-gate { display: none !important; }
   .dp-grid { display: block; }
   .dp-out .panel { break-inside: avoid; border: 1px solid #999; }
   body { background: #fff; color: #000; }
@@ -71,3 +71,6 @@
 .dp-gate .dp-check input { width: 20px; height: 20px; }
 .dp-gate .btn.primary { padding: 10px 18px; font-weight: 700; }
 .dp-gate .btn[disabled] { opacity: .5; cursor: not-allowed; }
+.dp-report-box label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; font-weight: 600; color: var(--muted); flex: 1 1 160px; }
+.dp-report-box input { padding: 7px 9px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); font-size: 15px; font-weight: 400; width: 100%; }
+.dp-report-box .btn.primary { padding: 9px 16px; font-weight: 700; }

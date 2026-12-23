@@ -23,7 +23,7 @@
     gases: [{ o2: 21, he: 0, deco: false, tank: 2, fill: 3000 }],
     rmv: 0.75, rmvDeco: 0.6, maxPo2: 1.4, decoPo2: 1.6,
     desc: 60, asc: 30, stopRate: 30, surf: 10, lastStop: 10, switchTime: 1, safety: true,
-    deeper: 10, longer: 5, advanced: false
+    deeper: 10, longer: 5, advanced: false, rName: "", rTeam: "", rSite: "", rDate: ""
   };
   let v = JSON.parse(JSON.stringify(DEFAULTS));
   try { const saved = JSON.parse(localStorage.getItem("ld-planner") || "null"); if (saved && typeof saved === "object" && Array.isArray(saved.levels)) v = Object.assign(v, saved); } catch (e) { /* private window */ }
@@ -273,7 +273,21 @@
       <section class="panel"><h2>Schedule</h2>${schedule(r)}${slate(r)}</section>
       <section class="panel"><h2>Gas</h2>${gasTable(r)}</section>
       <section class="panel"><h2>Contingencies</h2>${contingencies(r)}</section>
-      <div class="row-actions dp-print"><button type="button" class="btn" data-act="print">Print plan</button></div>`;
+      <section class="panel dp-report-box"><h2>Dive report</h2>
+        <p class="hint">A one-page plan to print or save: summary, schedule, wet notes slate, gas, oxygen and backup schedules.</p>
+        <div class="dp-row">
+          <label>Dive name<input type="text" data-k="rName" data-text="1" maxlength="80" value="${esc(v.rName)}" placeholder="e.g. Wreck dive, day 2"></label>
+          <label>Team<input type="text" data-k="rTeam" data-text="1" maxlength="120" value="${esc(v.rTeam)}" placeholder="Names"></label>
+          <label>Dive site<input type="text" data-k="rSite" data-text="1" maxlength="80" value="${esc(v.rSite)}"></label>
+          <label>Date<input type="date" data-k="rDate" data-text="1" value="${esc(v.rDate)}"></label>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="btn primary dp-print-btn" data-act="print">Print report</button>
+          <button type="button" class="btn dp-save-btn" data-act="save-report" hidden>Save report</button>
+        </div>
+        <p class="hint dp-save-note" hidden></p>
+      </section>`;
+    previewButtons();
     save();
   }
 
@@ -321,7 +335,7 @@
       </div>`;
   }
 
-  function contingencies(base) {
+  function caseList(base) {
     const deepest = v.levels.reduce((bi, L, i) => (+L.depth > +v.levels[bi].depth ? i : bi), 0);
     const mod = (dd, dt) => v.levels.map((L, i) => (i === deepest ? { depth: +L.depth + dd, time: +L.time + dt, gas: L.gas } : L));
     const cases = [["Plan", base]];
@@ -330,7 +344,10 @@
     if (+v.longer > 0) cases.push([`${v.longer} min longer`, run({ levels: mod(0, +v.longer) })]);
     if (+v.deeper > 0 && +v.longer > 0) cases.push(["Deeper and longer", run({ levels: mod(+v.deeper, +v.longer) })]);
     if (v.gases.some((g) => g.deco)) cases.push(["Lost deco gas", run({ noDecoGas: true })]);
-    const bottomIdx = v.levels[deepest].gas;
+    return { cases, bottomIdx: v.levels[deepest].gas };
+  }
+  function contingencies(base) {
+    const { cases, bottomIdx } = caseList(base);
     return `<div class="td-table dp-table"><table><thead><tr><th>If…</th><th>Runtime</th><th>Deco</th><th>First stop</th><th>${esc(base.gases[bottomIdx].label)} needed</th><th>CNS</th></tr></thead><tbody>
       ${cases.map(([name, r]) => r ? `<tr><td>${esc(name)}</td><td>${Math.ceil(r.runtime - 1e-6)} min</td><td>${r.ndl !== null ? "none" : r.decoTime + " min"}</td><td>${r.ndl !== null ? "—" : fmtD(r.firstStop)}</td><td>${fmtV(r.use[bottomIdx])}</td><td>${Math.round(r.cns * 100)}%</td></tr>` : "").join("")}
       </tbody></table></div>
@@ -360,12 +377,100 @@
       <p class="dp-legend">${used.map((i) => `<span><span class="dp-dot" style="--k:${COLORS[i % COLORS.length]}"></span>${esc(r.gases[i].label)}</span>`).join("")}<span><span class="dp-dash"></span>Ceiling at GF ${v.gfHigh}</span></p>`;
   }
 
+  // ---------- printable report ----------
+  function stopList(r) {
+    return r.stops.filter((s) => s.time > 0).map((s) => {
+      const end = r.segs.filter((x) => (x.kind === "stop" || x.kind === "safety") && Math.abs(x.to - s.depth) < 1e-6).reduce((a, x) => Math.max(a, x.end), 0);
+      return { depth: s.depth, time: s.time, end, gas: r.gases[s.gas].label, safety: s.safety };
+    });
+  }
+  function reportHtml() {
+    const r = P.plan(engineSettings());
+    const { cases, bottomIdx } = caseList(r);
+    const model = (P.MODELS[v.model] || P.MODELS.zhl16c)[0];
+    const maxL = v.levels.reduce((a, L) => (+L.depth > +a.depth ? L : a), v.levels[0]);
+    const title = v.rName || (v.levels.length === 1 ? `${v.levels[0].time} min at ${v.levels[0].depth} ${du()}` : `${v.levels.length} levels, max ${maxL.depth} ${du()}`);
+    const W = warnings(r), rows = gasRows(r);
+    const mg = P.minimumGas(r.maxDepth, +v.rmv, v.water);
+    const date = v.rDate ? new Date(v.rDate + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", year: "numeric", month: "short", day: "numeric" }) : "";
+    const slateRows = (list) => list.length ? list.map((s) => `<tr><td>${fmtD(s.depth)}</td><td>${s.time}</td><td>${Math.ceil(s.end - 1e-6)}</td><td>${esc(s.gas)}${s.safety ? " (safety)" : ""}</td></tr>`).join("") : `<tr><td colspan="4">No stops: ascend at ${v.surf} ${du()}/min.</td></tr>`;
+    const backups = cases.slice(1).filter(([, c]) => c).map(([name, c]) => `<div class="bk"><h4>${esc(name)}</h4><p>${Math.ceil(c.runtime - 1e-6)} min runtime · ${c.ndl !== null ? "no deco" : c.decoTime + " min deco"}</p>
+      <table><thead><tr><th>Stop</th><th>Min</th><th>RT</th><th>Gas</th></tr></thead><tbody>${slateRows(stopList(c))}</tbody></table></div>`).join("");
+    const css = `*{box-sizing:border-box}body{margin:0;font:12px/1.4 "Source Sans 3",Arial,sans-serif;color:#0a1628;background:#fff}
+      .pg{max-width:780px;margin:0 auto;padding:22px}h1,h2,h3,h4{font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;margin:0}
+      .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #0a1628;padding-bottom:8px;margin-bottom:12px;gap:12px}
+      .hd .org{font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;color:#0864b0}
+      .hd h1{font-size:26px}.meta{text-align:right;font-size:12px;color:#4a5a70}
+      .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.tiles div{border:1px solid #cfd9e6;border-top:3px solid #0864b0;border-radius:6px;padding:6px 8px}
+      .tiles span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#4a5a70}.tiles b{font-family:"Barlow Semi Condensed",Arial,sans-serif;font-size:20px}
+      h2{font-size:16px;margin:14px 0 4px;border-bottom:1px solid #cfd9e6;padding-bottom:2px}h4{font-size:13px}
+      table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:3px 6px;border-bottom:1px solid #e1e8f0;font-variant-numeric:tabular-nums}
+      th{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:#4a5a70}
+      .two{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}.slate{border:2px solid #0a1628;border-radius:8px;padding:6px 10px}
+      .slate td{font-family:"Barlow Semi Condensed",Arial,sans-serif;font-size:17px;font-weight:600}
+      .bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.bk{border:1px solid #cfd9e6;border-radius:6px;padding:6px 8px;break-inside:avoid}.bk p{margin:0 0 4px;color:#4a5a70}
+      ul.w{margin:6px 0;padding-left:18px}ul.w li.bad{color:#a1211a;font-weight:600}ul.w li.warn{color:#8a5300}
+      svg{width:100%;height:auto;max-height:200px}td{white-space:nowrap}.bk td,.bk th{padding:2px 4px}svg text{font-family:Arial,sans-serif;font-size:11px;fill:#4a5a70}.dp-grid-l{stroke:#e1e8f0}.dp-area{fill:#dcebfa}.dp-prof{stroke-width:3;stroke-linecap:round}.dp-ceil{fill:none;stroke:#a1211a;stroke-width:1.5;stroke-dasharray:5 4}
+      .dp-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#4a5a70;margin:2px 0}.dp-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--k);margin-right:5px}.dp-dash{display:inline-block;width:16px;border-top:2px dashed #a1211a;margin-right:5px;vertical-align:middle}
+      .set{font-size:11px;color:#4a5a70}.disc{margin-top:14px;border-top:2px solid #0a1628;padding-top:8px;font-size:11px}
+      .sign{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px;font-size:11px;color:#4a5a70}.sign div{border-top:1px solid #0a1628;padding-top:3px}
+      @page{size:letter;margin:12mm}@media print{.pg{padding:0}}`;
+    return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Dive plan · ${esc(title)}</title><style>${css}</style></head><body><div class="pg">
+      <div class="hd"><div><div class="org">Limitless Diving &amp; Technical Training</div><h1>${esc(title)}</h1></div>
+        <div class="meta">${[date, v.rSite, v.rTeam].filter(Boolean).map(esc).join("<br>")}</div></div>
+      <div class="tiles"><div><span>Max depth</span><b>${fmtD(r.maxDepth)}</b></div><div><span>Runtime</span><b>${Math.ceil(r.runtime - 1e-6)} min</b></div>
+        <div><span>${r.ndl !== null ? "No-stop time left" : "Deco"}</span><b>${r.ndl !== null ? (r.ndl >= 999 ? "999+" : r.ndl) + " min" : r.decoTime + " min"}</b></div><div><span>CNS · OTU</span><b>${Math.round(r.cns * 100)}% · ${Math.round(r.otu)}</b></div></div>
+      <p class="set">${esc(model)} · GF ${v.gfLow}/${v.gfHigh} · ${v.water} water${+v.altitude ? ` · ${v.altitude} ${du()} altitude` : ""} · PO2 ${v.maxPo2} working / ${v.decoPo2} deco · descent ${v.desc}, ascent ${v.asc}, between stops ${v.stopRate}, last stop to surface ${v.surf} ${du()}/min · RMV ${v.rmv} / ${v.rmvDeco} ${vu()}/min</p>
+      ${W.length ? `<h2>Check before you dive</h2><ul class="w">${W.map(([c, t]) => `<li class="${c}">${esc(t)}</li>`).join("")}</ul>` : ""}
+      <h2>Profile</h2>${chart(r)}
+      <div class="two"><div><h2>Plan</h2><table><thead><tr><th>Level</th><th>Depth</th><th>Leave at</th><th>Gas</th></tr></thead><tbody>
+          ${(() => { let rt = 0; return v.levels.map((L, i) => { rt += +L.time; return `<tr><td>${i + 1}</td><td>${fmtD(toM(+L.depth))}</td><td>${rt} min</td><td>${esc(r.gases[L.gas].label)}</td></tr>`; }).join(""); })()}
+          </tbody></table>
+          <h2>Gas</h2><table><thead><tr><th>Gas</th><th>Needed</th><th>+ ⅓</th><th>Cylinder</th><th>Left</th></tr></thead><tbody>
+          ${rows.map((x) => `<tr><td><span class="dp-dot" style="--k:${COLORS[x.i % COLORS.length]}"></span>${esc(x.label)}${x.label && r.gases[x.i].deco ? " (deco)" : ""}</td><td>${fmtV(x.need)}</td><td>${fmtV(x.withReserve)}</td><td>${x.cap ? esc(x.tank[0]) + " @ " + Math.round(v.gases[x.i].fill) + " " + pu() : "—"}</td><td>${x.left !== null ? Math.floor(x.left) + " " + pu() : "—"}</td></tr>`).join("")}
+          </tbody></table><p class="set">Minimum gas at ${fmtD(r.maxDepth)}: ${fmtV(mg)} for the team.</p></div>
+        <div><h2>Wet notes</h2><div class="slate"><table><thead><tr><th>Stop</th><th>Min</th><th>RT</th><th>Gas</th></tr></thead><tbody>${slateRows(stopList(r))}</tbody></table></div></div></div>
+      ${backups ? `<h2>Backup schedules</h2><div class="bks">${backups}</div>` : ""}
+      <div class="disc"><b>A planning aid for trained divers.</b> It doesn't replace your training, your team's plan or your dive computer. Stay within your certification. Check every plan with a second tool before you dive it.
+        Printed ${new Date().toLocaleDateString("en-US")} from the Limitless Diving dive planner.</div>
+      <div class="sign"><div>Diver</div><div>Buddy / team</div><div>Checked by</div></div>
+      </div></body></html>`;
+  }
+  function printReport() {
+    let html; try { html = reportHtml(); } catch (e) { return; }
+    const f = document.createElement("iframe");
+    f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+    f.setAttribute("aria-hidden", "true");
+    document.body.appendChild(f);
+    const d = f.contentDocument; d.open(); d.write(html); d.close();
+    setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { /* ignore */ } setTimeout(() => f.remove(), 60000); }, 300);
+  }
+  window.LDPlannerReport = reportHtml;   // for testing and for other pages
+  let downloads = null;
+  async function saveReport(btn) {
+    const note = main.querySelector(".dp-save-note");
+    if (!downloads) return;
+    const name = (v.rName || "dive-plan").replace(/[^\w -]+/g, "").trim().replace(/\s+/g, "-").toLowerCase() || "dive-plan";
+    try { await downloads.save({ filename: name + ".html", data: reportHtml() }); if (note) { note.hidden = false; note.textContent = "Saved. Open the file and print it from your browser."; } }
+    catch (e) { if (note) { note.hidden = false; note.textContent = "The report wasn't saved."; } }
+  }
+  // In the private preview (no printing allowed there), offer Save instead of Print.
+  function previewButtons() {
+    if (!window.LD_PLANNER_PREVIEW) return;
+    main.querySelectorAll(".dp-print-btn").forEach((b) => { b.hidden = true; });
+    main.querySelectorAll(".dp-save-btn").forEach((b) => { b.hidden = !downloads; b.classList.add("primary"); });
+  }
+  if (window.LD_PLANNER_PREVIEW && window.claude && window.claude.use) {
+    window.claude.use("downloads").then((d) => { downloads = d; previewButtons(); }).catch(() => {});
+  }
+
   // ---------- events ----------
   function readNum(x) { const n = parseFloat(x); return isFinite(n) ? n : NaN; }
   main.addEventListener("input", (e) => {
     const t = e.target;
     if (t.dataset.k) {
       v[t.dataset.k] = t.type === "checkbox" ? t.checked : t.dataset.text ? t.value : readNum(t.value);
+      if (/^r[A-Z]/.test(t.dataset.k)) { save(); return; }
       output(); return;
     }
     const li = t.closest("[data-level]"), gi = t.closest("[data-gas]");
@@ -401,7 +506,8 @@
     }
     if (act === "gf") { v.gfLow = +b.dataset.a; v.gfHigh = +b.dataset.b; }
     if (act === "reset") { const u = v.units; v = JSON.parse(JSON.stringify(DEFAULTS)); if (u === "m") switchUnits("m"); }
-    if (act === "print") { window.print(); return; }
+    if (act === "print") { printReport(); return; }
+    if (act === "save-report") { saveReport(b); return; }
     render();
   });
 
