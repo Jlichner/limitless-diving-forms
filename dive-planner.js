@@ -219,7 +219,6 @@
           ${picker("back", "+ Add back gas", BACK_PICKS)}
 
           <h2 class="dp-h">Stage bottles</h2>
-          <p class="hint"><b>Deco</b> bottles are used on the way up, switching at the deepest stop where PO2 is within ${v.decoPo2}. A <b>travel</b> bottle is breathed on the way down until a hypoxic back gas is safe (PO2 0.18), and on the way up.</p>
           ${v.gases.some((g) => g.deco || g.travel) ? `<div class="dp-list">${v.gases.map((g, i) => (g.deco || g.travel) ? gasRow(g, i, true) : "").join("")}</div>` : `<p class="dp-empty">No stage bottles.</p>`}
           ${picker("stage", "+ Add stage bottle", STAGE_PICKS)}
 
