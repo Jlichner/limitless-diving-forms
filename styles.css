@@ -329,6 +329,17 @@ body::before { background: #10232f; }
 }
 .topbar .head-right .flag { position: static !important; transform: none; width: clamp(64px, 11vw, 150px); }
 .topbar .head-right .admin-login { position: static !important; transform: none; }
+
+/* Home page only (index.html): Gemini tech diver photo (tech-diver.webp, transparent) in the empty space LEFT of the banner.
+   The banner is 3 × the bar height and centred, so the free strip on each side is (100vw - 3 × height) / 2. */
+.topbar .hdr-diver {
+  --hh: clamp(130px, calc((100vw - 360px) / 3), 300px);
+  position: absolute !important; left: 0; top: 0; bottom: 0; width: calc((100vw - 3 * var(--hh)) / 2);
+  display: flex; align-items: center; justify-content: center; padding: 6px 10px; box-sizing: border-box; pointer-events: none;
+}
+.topbar .hdr-diver img { display: block; max-width: 100%; max-height: 88%; width: auto; height: auto;
+  filter: drop-shadow(0 0 14px rgba(58, 184, 255, .25)); }
+@media (max-width: 1199px) { .topbar .hdr-diver { display: none; } }
 @media (max-width: 560px) {
   .topbar { height: calc(100vw / 3); background-size: 100% auto; }
   .topbar .head-right {
