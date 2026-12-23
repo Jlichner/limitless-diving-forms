@@ -339,7 +339,10 @@ body::before { background: #10232f; }
 }
 .topbar .hdr-diver img { display: block; max-width: 100%; max-height: 88%; width: auto; height: auto;
   filter: drop-shadow(0 0 14px rgba(58, 184, 255, .25)); }
+/* Right side: second diver (tech-diver-2.webp, facing left) between the banner and the dive flag; the flag column is kept clear. */
+.topbar .hdr-diver-r { left: auto; right: calc(clamp(64px, 11vw, 150px) + 32px); width: calc((100vw - 3 * var(--hh)) / 2 - clamp(64px, 11vw, 150px) - 32px); }
 @media (max-width: 1199px) { .topbar .hdr-diver { display: none; } }
+@media (max-width: 1599px) { .topbar .hdr-diver-r { display: none; } }
 @media (max-width: 560px) {
   .topbar { height: calc(100vw / 3); background-size: 100% auto; }
   .topbar .head-right {
