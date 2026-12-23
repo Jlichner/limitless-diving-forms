@@ -2288,3 +2288,40 @@ returns void language sql security definer set search_path = '' as $$
 $$;
 revoke all on function public.release_site_map_lines(text, text[]) from public, anon;
 grant execute on function public.release_site_map_lines(text, text[]) to authenticated;
+
+-- ---------- Contact us form (added 2026-12-23) ----------
+-- contact.html sends messages through the "contact-form" Edge Function, which calls log_contact_message() with
+-- the service role key. It keeps a copy of each message and refuses floods: 3 an hour and 6 a day from one
+-- connection (stored only as a scrambled hash, never the address itself), 40 a day in total. Instructors and
+-- Admins can read the copies; nobody can add to the table from the website directly.
+create table if not exists public.contact_messages (
+  id          bigint generated always as identity primary key,
+  ip_hash     text not null default '' check (length(ip_hash) <= 100),
+  name        text not null default '' check (length(name) <= 120),
+  email       text not null default '' check (length(email) <= 200),
+  phone       text not null default '' check (length(phone) <= 40),
+  topic       text not null default '' check (length(topic) <= 60),
+  message     text not null default '' check (length(message) <= 5000),
+  created_at  timestamptz not null default now()
+);
+create index if not exists contact_messages_ip_time on public.contact_messages (ip_hash, created_at);
+alter table public.contact_messages enable row level security;
+
+drop policy if exists "Instructors read contact messages" on public.contact_messages;
+create policy "Instructors read contact messages" on public.contact_messages
+  for select to authenticated using ((select public.has_role('instructor')));
+
+create or replace function public.log_contact_message(p_ip_hash text, p_name text, p_email text, p_phone text, p_topic text, p_message text)
+returns boolean language plpgsql security definer set search_path = '' as $$
+begin
+  if (select count(*) from public.contact_messages where ip_hash = p_ip_hash and created_at > now() - interval '1 hour') >= 3
+     or (select count(*) from public.contact_messages where ip_hash = p_ip_hash and created_at > now() - interval '1 day') >= 6
+     or (select count(*) from public.contact_messages where created_at > now() - interval '1 day') >= 40 then
+    return false;
+  end if;
+  insert into public.contact_messages (ip_hash, name, email, phone, topic, message)
+    values (left(p_ip_hash, 100), left(p_name, 120), left(p_email, 200), left(coalesce(p_phone, ''), 40), left(p_topic, 60), left(p_message, 5000));
+  return true;
+end $$;
+revoke all on function public.log_contact_message(text, text, text, text, text, text) from public, anon, authenticated;
+grant execute on function public.log_contact_message(text, text, text, text, text, text) to service_role;
