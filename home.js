@@ -16,6 +16,7 @@
     motto: "Submersio · per artem et disciplinam",
     mottoNote: "Into the water, through skill and discipline.",
     lead: "Every class is taught to the highest standards, with your progression in mind. From your first breath underwater to your first exploration dive, we train you for where you're headed, not just for the next card.",
+    where: "Based in the Lehigh Valley, Pennsylvania, with mobile training anywhere on the East Coast of the US.",
 
     whoTitle: "Who we are",
     who: [
@@ -87,6 +88,7 @@
           <h1 id="home-title">${esc(T.title)}</h1>
           <p class="home-motto"><span lang="la">${esc(T.motto)}</span><small>${esc(T.mottoNote)}</small></p>
           <p class="home-lead">${esc(T.lead)}</p>
+          <p class="home-where">${esc(T.where)}</p>
           <div class="home-actions"><a class="btn primary" href="available-classes.html">See available classes</a><a class="btn ghost" href="request.html">Request a class</a></div>
         </div>
       </section>
