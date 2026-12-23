@@ -19,7 +19,7 @@
 
   const DEFAULTS = {
     units: "ft", water: "salt", altitude: 0, gfLow: 50, gfHigh: 80,
-    levels: [{ depth: 80, time: 20, gas: 0 }],
+    levels: [{ depth: 60, time: 20, gas: 0 }],
     gases: [{ o2: 21, he: 0, deco: false, tank: 2, fill: 3000 }],
     rmv: 0.75, rmvDeco: 0.6, maxPo2: 1.4, decoPo2: 1.6,
     desc: 60, asc: 30, stopRate: 30, surf: 10, lastStop: 10, switchTime: 1, safety: true,
@@ -150,8 +150,9 @@
 
   function render() {
     const T = tanks();
-    main.innerHTML = `<section class="pub-hero"><span class="eyebrow">Tools</span><h1>Dive planner</h1>
-        <p>Enter your levels and gases. The ascent, deco stops, gas switches, gas needed and oxygen exposure are worked out as you type.</p></section>
+    main.innerHTML = `<section class="pub-hero dp-hero"><img class="dp-logo" src="logo-badge.webp" width="480" height="480" alt="Limitless Diving &amp; Technical Training logo">
+        <div><span class="eyebrow">Tools</span><h1>Dive planner</h1>
+        <p>Enter your levels and gases. The ascent, deco stops, gas switches, gas needed and oxygen exposure are worked out as you type.</p></div></section>
       <div class="dp-grid">
         <form class="panel dp-form" autocomplete="off" onsubmit="return false">
           <div class="dp-row">${seg("units", [["ft", "Feet"], ["m", "Metres"]])}${seg("water", [["salt", "Salt"], ["fresh", "Fresh"]])}</div>
