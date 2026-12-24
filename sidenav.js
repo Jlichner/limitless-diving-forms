@@ -8,7 +8,7 @@
   // Items are [id, label]. Ids in LINKS are separate pages, ids in EXTERNAL open another website in a new tab,
   // anything else is a view inside index.html (index.html#id).
   const LINKS = { home: "index.html", account: "account.html", values: "core-values.html", contact: "contact.html", available: "available-classes.html",
-    request: "request.html", coaching: "offering.html?id=coaching", hydra: "offering.html?id=hydra", nitrox: "nitrox.html", planner: "dive-planner.html",
+    request: "request.html", coaching: "offering.html?id=coaching", hydra: "lake-hydra.html", nitrox: "nitrox.html", planner: "dive-planner.html",
     physics: "diving-physics.html", tech: "tech-diving.html", dt6: "dive-team-6.html", divemap: "dive-map.html",
     sitemaps: "site-maps.html" };
   const EXTERNAL = { teamfinder: "https://www.diveteamfinder.com/", packing: "https://www.divepacking.com/",
