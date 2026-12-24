@@ -555,7 +555,7 @@
       check();
     } catch (err) {
       const m = (err && err.message) || "";
-      if (err && err.code === "40001") { st.busy = false; return catchUp(); }
+      if (err && err.code === "PT409") { st.busy = false; return catchUp(); }
       st.msg = { kind: "bad", text: /publish_site_map_book|schema cache|does not exist/i.test(m) ? "Run the latest supabase/schema.sql in Supabase first, then try again. Your work is kept." : (C.explain ? C.explain(err) : m) };
     }
     st.busy = false; render();

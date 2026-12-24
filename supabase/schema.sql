@@ -1505,9 +1505,10 @@ begin
     raise exception 'That map data isn''t complete' using errcode = '22023';
   end if;
   select version into cur from public.site_maps where id = site for update;
+  -- PT409 (HTTP 409), never 40001: PostgREST retries 40001 forever, which pinned the database CPU from Nov 26 to Dec 24, 2026.
   if coalesce(cur, 0) <> coalesce(expected_version, -1) then
     raise exception 'Someone else published this map while you were working. Refresh the page and check your changes again.'
-      using errcode = '40001';
+      using errcode = 'PT409';
   end if;
   nv := coalesce(cur, 0) + 1;
   select coalesce(nullif(p.full_name, ''), u.email::text, '') into who
@@ -1835,7 +1836,7 @@ begin
   end if;
   select version into cur from public.site_maps where id = site for update;
   if coalesce(cur, 0) <> coalesce(expected_version, -1) then
-    raise exception 'The map changed on the website while you were publishing. Publish again.' using errcode = '40001';
+    raise exception 'The map changed on the website while you were publishing. Publish again.' using errcode = 'PT409';
   end if;
   nv := coalesce(cur, 0) + 1;
   insert into public.site_maps (id, data, version, updated_at, updated_by) values (site, new_data, nv, now(), null)
@@ -2093,7 +2094,7 @@ begin
   select m.version, m.data, m.label into cur, d, lab from public.site_maps m where m.id = site for update;
   if cur is null then raise exception 'This map hasn''t been published yet' using errcode = '22023'; end if;
   if cur <> coalesce(expected_version, -1) then
-    raise exception 'Someone else published this map while you were working. Refresh the page and try again.' using errcode = '40001';
+    raise exception 'Someone else published this map while you were working. Refresh the page and try again.' using errcode = 'PT409';
   end if;
   if coalesce(lab, '') !~ '^\d+\.\d+\.\d+$' then lab := '2.0.0'; end if;
   p := string_to_array(lab, '.');
@@ -2205,7 +2206,7 @@ begin
   select version into cur from public.site_maps where id = site for update;
   if coalesce(cur, 0) <> coalesce(expected_version, -1) then
     raise exception 'Someone else published this map while you were working. Your changes are kept on this page: use "Start from the website" to see theirs.'
-      using errcode = '40001';
+      using errcode = 'PT409';
   end if;
   nv := coalesce(cur, 0) + 1;
   select coalesce(nullif(p.full_name, ''), u.email::text, '') into who
