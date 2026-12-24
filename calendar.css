@@ -239,6 +239,7 @@ span.cal-ev:hover { filter: none; }
 .dt6-motto i { font-family: var(--font-display); font-style: normal; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; color: #d9ae4f; }
 .dt6-motto span { font-size: 14px; color: #b9ad94; }
 .dt6-soon { padding: 12px 14px; border-radius: 10px; background: rgba(217, 174, 79, .1); border: 1px dashed #8a6d2a; }
+.dt6-hydra a { color: #d9ae4f; font-weight: 600; }
 .dt6-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .dt6-links .btn { text-decoration: none; }
 .dt6-links .btn.primary { background: #c9a24a; border-color: #c9a24a; color: #04080b; }
