@@ -165,6 +165,10 @@ It's a static site with no build step. Open `index.html` in a browser, or publis
 
 Note: if this repository is public, anyone can see the code and the default contact details in `app.js`. Student data is never in the repository.
 
+## Visitor analytics
+
+Every page loads `analytics.js` in its `<head>`, which sends page views to PostHog (US cloud) for traffic numbers: visits, pages, referring sites, countries and devices. See them in PostHog under **Web analytics**. Only page views and page leaves are sent. Clicks, typed text and session recordings are off, visitors stay anonymous, and sign-in, unsubscribe and other tokens are removed from every URL before it's sent. Nothing is sent when the site is opened from a file or `localhost`. Add a new page's `<script src="analytics.js?v=…"></script>` before `</head>` so it's counted too.
+
 ## Adding a course
 
 The course list lives in `catalog.js` (one line per course: agency, name, and the standards). Add a course there and it shows up on **All courses**, in the calendar and in the enroll pickers right away. To give a catalog course a full skill matrix, register it as below with the same `id`.
