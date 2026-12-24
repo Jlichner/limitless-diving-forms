@@ -16,7 +16,7 @@
     motto: "Submersio · per artem et disciplinam",
     mottoNote: "Into the water, through skill and discipline.",
     lead: "Every class is taught to the highest standards, with your progression in mind. From your first breath underwater to your first exploration dive, we train you for where you're headed, not just for the next card.",
-    where: "Based in the Lehigh Valley, Pennsylvania, with mobile training anywhere on the East Coast of the US.",
+    where: "Based in the Lehigh Valley, Pennsylvania, home of Lake Hydra, with mobile training anywhere on the East Coast of the US.",
 
     whoTitle: "Who we are",
     who: [
@@ -48,7 +48,7 @@
       ["available-classes.html", "Training", "NAUI and TDI training, from Open Water through technical diving.", "See available classes"],
       ["offering.html?id=coaching", "Coaching sessions", "One on one or small group time with an instructor to hone buoyancy, trim and propulsion, or any skill you choose.", "Schedule a session"],
       ["classes.html", "Exploration", "Team dives to wrecks, caves and lesser-known sites for trained divers, engaging the unknown with care and doing the least possible harm.", "See upcoming explorations"],
-      ["offering.html?id=hydra", "Lake Hydra tours", "Day-long tours of Lake Hydra with a divemaster. Bring your scooter and make it a high-speed adventure.", "Plan a tour"]
+      ["lake-hydra.html", "Lake Hydra tours", "Day-long tours of Lake Hydra in Bethlehem, PA with a divemaster. Bring your scooter and make it a high-speed adventure.", "Plan a tour"]
     ],
 
     ctaTitle: "Ready to go further?",
