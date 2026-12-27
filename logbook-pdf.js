@@ -121,7 +121,7 @@
     const placeList = Array.from(places.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     return `<div class="lbp-page lbp-cover">
       <div class="lbp-cover-top">
-        <img src="logo-badge.webp" alt="" class="lbp-logo" crossorigin="anonymous">
+        <img src="logo-emblem.webp" alt="" class="lbp-logo" crossorigin="anonymous">
         <div><div class="lbp-eyebrow">Limitless Diving &amp; Technical Training</div><h1>Dive Log</h1>
           <div class="lbp-diver">${esc(info.name || "")}</div>${info.email ? `<div class="lbp-sm">${esc(info.email)}</div>` : ""}</div>
       </div>

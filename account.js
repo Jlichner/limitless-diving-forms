@@ -64,7 +64,7 @@
       recover: ""
     }[a];
     return `<section class="acct-auth">
-      <div class="acct-auth-art"><img class="acct-logo" src="logo-badge.webp" width="480" height="480" alt="Limitless Diving &amp; Technical Training logo"><small>Training · Safety · Adventure</small></div>
+      <div class="acct-auth-art"><img class="acct-logo" src="logo-cave.webp" width="720" height="720" alt="Limitless Diving &amp; Technical Training logo: a cave diver inside a gold compass ring"><small>Training · Safety · Adventure</small></div>
       <form class="acct-card" id="auth-form" novalidate>
         <span class="eyebrow">Limitless Diving students</span>
         <h1>${title}</h1>
