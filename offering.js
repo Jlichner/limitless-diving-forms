@@ -9,9 +9,8 @@
   const G = window.LDCalGrid, esc = G.esc, O = window.LDOfferings;
   const main = document.getElementById("off");
   const id = new URLSearchParams(location.search).get("id") || "";
-  let offer = null, entries = null, contact = {};
+  let offer = null, entries = null;
 
-  function safeEmail(e) { return /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(e || "") ? e : ""; }
   function color(k) { return /^k\d$/.test(k.color || "") ? k.color : "k0"; }
   // Calendar entries for this listing: those whose title names it ("Lake Hydra tour – Dec 5" matches
   // "Lake Hydra tours"), which includes everything scheduled from a request for it.
@@ -48,8 +47,7 @@
       return;
     }
     document.title = offer.name + " · Limitless Diving";
-    const email = safeEmail(contact.email);
-    const ask = email ? `mailto:${email}?subject=${encodeURIComponent(offer.name)}` : "";
+    const ask = "contact.html?topic=" + (offer.id === "coaching" || offer.id === "hydra" ? offer.id : "classes");
     const list = entries == null ? `<p class="hint">Loading dates…</p>`
       : entries.length ? `<ul class="off-dates">${entries.map(k => `<li><a class="off-date ${color(k)}" href="event.html?id=${encodeURIComponent(k.id)}">
           <i class="cal-dot ${color(k)}" aria-hidden="true"></i><span><b>${esc(k.title)}</b>
@@ -64,7 +62,7 @@
       <section class="panel evt-act"><h2 class="sec">${isPrivate() ? "Schedule your session" : "Schedule your adventure"}</h2>
         <p>${isPrivate() ? "Pick the days that suit you and tell us what you'd like to work on. We'll confirm the details with you." : "Pick the days that suit you and we'll confirm the details with you."}</p>
         <div class="row-actions"><a class="btn primary" href="request.html?course=offer-${encodeURIComponent(offer.id)}">${isPrivate() ? "Request a session" : "Request a day"}</a>
-          ${ask ? `<a class="btn" href="${esc(ask)}">Ask a question</a>` : ""}</div></section>
+          <a class="btn" href="${esc(ask)}">Ask a question</a></div></section>
       ${photoStrip(ph)}`;
   }
 
@@ -76,13 +74,12 @@
         const get = (path) => fetch(C.url + "/rest/v1/" + path, { headers: { apikey: C.key }, cache: "no-store" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
         const [s, list] = await Promise.all([get("calendar_settings?id=eq.1&select=*"), get("classes?select=*")]);
         if (s && s[0]) {
-          contact = { email: s[0].email, phone: s[0].phone };
           rows = (list || []).map(k => ({ id: k.id, title: k.title || k.course_name, color: k.color, dates: k.dates, location: k.location, seatsLeft: k.seats_left, course: k.course }));
         }
       }
     } catch (e) { console.warn("Online calendar not available:", e); }
     if (!rows) {
-      try { const r = await fetch("classes.json", { cache: "no-store" }); const d = r.ok ? await r.json() : {}; contact = d.contact || {}; rows = Array.isArray(d.classes) ? d.classes : []; }
+      try { const r = await fetch("classes.json", { cache: "no-store" }); const d = r.ok ? await r.json() : {}; rows = Array.isArray(d.classes) ? d.classes : []; }
       catch (e) { rows = []; }
     }
     const t = G.today();
@@ -98,6 +95,6 @@
   O.load(true).then(list => {
     offer = list.find(o => o.id === id) || null;
     render();
-    if (offer) loadCalendar();  // also brings the contact email for Ask a question
+    if (offer) loadCalendar();
   });
 })();

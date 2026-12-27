@@ -92,6 +92,12 @@
     </ul></section>`;
   }
 
+  // Which topic the Contact form starts on, from the page the visitor came from (?course=offer-...).
+  function askTopic() {
+    const from = new URLSearchParams(location.search).get("course");
+    return from === "offer-coaching" ? "coaching" : from === "offer-hydra" ? "hydra" : "classes";
+  }
+
   function render() {
     if (!C || !C.configured) {
       main.innerHTML = `<div class="msg"><h1>Class requests are coming soon</h1><p>In the meantime, see the <a href="available-classes.html">available classes</a> and get in touch.</p></div>`;
@@ -101,8 +107,10 @@
     if (!C.loaded) { main.innerHTML = `<div class="msg">Loading…</div>`; return; }
     if (!C.user) {
       main.innerHTML = `<img class="photo-hero" src="photos/regulator.webp" alt="Close-up of a chrome scuba regulator first stage" style="object-position:50% 45%"><section class="pub-hero"><h1>Request a class</h1><p>Pick a course and the days that work for you, and we'll set it up.</p></section>
-        <div class="msg"><p>Please log in to your student account first, so we know who's asking and how to reach you.</p>
-        <p><a class="btn primary" href="account.html#then=request">Student portal</a></p><p class="hint">New here? You can create an account on the same page.</p></div>`;
+        <div class="msg"><h2 class="sec">Just have a question?</h2><p>Send us a message. No account needed.</p>
+        <p><a class="btn primary" href="contact.html?topic=${askTopic()}">Ask a question</a></p></div>
+        <div class="msg"><h2 class="sec">Ready to pick your days?</h2><p>Log in to your student account, or create one, so we know who's asking and how to reach you.</p>
+        <p><a class="btn" href="account.html#then=request">Log in or create an account</a></p></div>`;
       return;
     }
     if (!v.loaded) { main.innerHTML = `<div class="msg">Loading open dates…</div>`; return; }
