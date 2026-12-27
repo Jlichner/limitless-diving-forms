@@ -19,6 +19,11 @@
   }
   const fallback = (msg) => say(msg, "bad", `${esc(msg)} You can also email us at <a href="mailto:${EMAIL}">${EMAIL}</a>.`);
 
+  // Links can pick the topic: contact.html?topic=classes, coaching or hydra.
+  const TOPICS = { classes: "Classes and courses", coaching: "Coaching sessions", hydra: "Lake Hydra tours" };
+  const topic = new URLSearchParams(location.search).get("topic");
+  if (Object.prototype.hasOwnProperty.call(TOPICS, topic)) $("ct-topic").value = TOPICS[topic];
+
   // Signed-in visitors: fill in their name and email.
   const C = window.LDCloud;
   if (C && C.ready && typeof C.ready.then === "function") C.ready.then(() => {
