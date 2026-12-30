@@ -4,6 +4,7 @@
    student names, which classes.html shows to the public. Load after app.js, courses.js and calendar-grid.js. */
 (function () {
   "use strict";
+  const fph = v => window.fmtPhone ? window.fmtPhone(v) : String(v || "");
 
   const L = () => window.LD;
   const G = () => window.LDCalGrid;
@@ -466,7 +467,7 @@
       ${ros.length ? `<div class="tablewrap"><table class="m"><thead><tr><th>Student</th><th>Contact</th><th>Progress</th><th>Balance due</th><th></th></tr></thead><tbody>
         ${ros.map(e => { const p = L().personById(e.studentId) || {}; return `<tr>
           <td><button class="linkbtn" data-act="open-person" data-id="${esc(p.id || "")}">${esc(p.name || "Unnamed student")}</button></td>
-          <td>${esc([p.phone, p.email].filter(Boolean).join(" · "))}</td><td>${L().progress(e).pct}%</td><td class="money">${money(L().owed(e).due)}</td>
+          <td>${esc([fph(p.phone), p.email].filter(Boolean).join(" · "))}</td><td>${L().progress(e).pct}%</td><td class="money">${money(L().owed(e).due)}</td>
           <td class="cal-acts"><button class="btn small" data-act="open-enr" data-id="${e.id}">Open record</button>
             <button class="btn small danger" data-cact="unenroll" data-id="${e.id}">Remove</button></td></tr>`; }).join("")}
       </tbody></table></div>` : `<p class="hint">No one is enrolled yet.</p>`}

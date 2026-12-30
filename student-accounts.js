@@ -9,6 +9,7 @@
   "use strict";
 
   const L = () => window.LD;
+  const fph = v => window.fmtPhone ? window.fmtPhone(v) : String(v || "");
   const C = () => window.LDCloud || { configured: false };
   const v = { accounts: null, staff: null, loading: false, error: "", busy: false, note: "", noteKind: "", dsel: null, dq: "", dlevel: "", members: null, membersOld: false };
   const roleName = (r) => (window.LDCloud && window.LDCloud.ROLE_NAMES[r]) || "Student";
@@ -30,8 +31,8 @@
   // ---------- copying an account into the Students tab ----------
   // overwrite=false fills only empty fields (used when linking); true replaces with the account's non-empty values.
   function applyAccount(p, acc, overwrite) {
-    const map = { name: acc.full_name, email: acc.email, phone: acc.phone, address: acc.address,
-      emergencyName: acc.emergency_name, emergencyRel: acc.emergency_relationship, emergencyPhone: acc.emergency_phone };
+    const map = { name: acc.full_name, email: acc.email, phone: fph(acc.phone), address: acc.address,
+      emergencyName: acc.emergency_name, emergencyRel: acc.emergency_relationship, emergencyPhone: fph(acc.emergency_phone) };
     Object.keys(map).forEach(k => { const val = String(map[k] || "").trim(); if (val && (overwrite || !String(p[k] || "").trim())) p[k] = val; });
     // Certifications: add each one from the account that the student's list doesn't have yet (same agency and name).
     // With overwrite, a matching certification also takes the account's number and date.
@@ -286,12 +287,12 @@ on conflict (user_id) do update set role = 'admin';</code></pre></details>
   function accountRow(acc) {
     const { esc, fmtDate } = L(), p = linkedPerson(acc), certs = certsOf(acc);
     const dd = (label, val) => val ? `<dt>${label}</dt><dd>${esc(val)}</dd>` : "";
-    const emergency = [acc.emergency_name, acc.emergency_relationship ? "(" + acc.emergency_relationship + ")" : "", acc.emergency_phone].filter(Boolean).join(" ");
+    const emergency = [acc.emergency_name, acc.emergency_relationship ? "(" + acc.emergency_relationship + ")" : "", fph(acc.emergency_phone)].filter(Boolean).join(" ");
     return `<article class="sa-row${p ? " linked" : ""}">
       <div><div class="sa-who">${avatar(acc, "photo-sm")}
         <h3>${esc(acc.full_name || "No name yet")}</h3></div>
         <span class="meta">${esc(acc.email)} ${acc.email_confirmed ? "" : `<span class="sa-badge wait">Email not confirmed</span>`}</span>
-        <dl>${dd("Phone", acc.phone)}${dd("Address", acc.address)}${dd("Emergency", emergency)}${dd("Certs", certs.map(certText).join("\n"))}
+        <dl>${dd("Phone", fph(acc.phone))}${dd("Address", acc.address)}${dd("Emergency", emergency)}${dd("Certs", certs.map(certText).join("\n"))}
           ${dd("Updated", acc.updated_at ? fmtDate(String(acc.updated_at).slice(0, 10)) : "")}</dl></div>
       ${linkBlock(acc)}</article>`;
   }
@@ -331,10 +332,10 @@ on conflict (user_id) do update set role = 'admin';</code></pre></details>
     if (!list.length) return `<li class="meta" style="padding:8px 10px">${(v.members || []).length ? "No matches." : "No one has registered yet."}</li>`;
     return list.map(a => `<li><button data-sa="dpick" data-acc="${esc(a.id)}" class="dir-item${a.id === v.dsel ? " sel" : ""}"${a.id === v.dsel ? ' aria-current="true"' : ""}>
         ${avatar(a, "photo-xs")}<span class="dir-txt"><span class="nm">${esc(a.full_name || "No name yet")}</span>
-        <span class="meta">${esc(a.phone || a.email || "")}</span></span>${a.deactivated ? `<span class="sa-badge wait">Deactivated</span>` : ""}${(a.role || "student") !== "student" ? `<span class="sa-badge lvl">${esc(roleName(a.role))}</span>` : ""}</button></li>`).join("");
+        <span class="meta">${esc(fph(a.phone) || a.email || "")}</span></span>${a.deactivated ? `<span class="sa-badge wait">Deactivated</span>` : ""}${(a.role || "student") !== "student" ? `<span class="sa-badge lvl">${esc(roleName(a.role))}</span>` : ""}</button></li>`).join("");
   }
   function countText() { return dirMatches().length + " of " + (v.members || []).length + " registered"; }
-  function telLink(n) { const d = String(n || "").replace(/[^\d+]/g, ""); return d.length >= 7 ? `<a href="tel:${L().esc(d)}">${L().esc(n)}</a>` : L().esc(n || ""); }
+  function telLink(n) { const d = String(n || "").replace(/[^\d+]/g, ""); return d.length >= 7 ? `<a href="tel:${L().esc(d)}">${L().esc(fph(n))}</a>` : L().esc(n || ""); }
   function dirDetail(acc) {
     const { esc, fmtDate } = L(), p = linkedPerson(acc), certs = certsOf(acc);
     const row = (label, html) => html ? `<dt>${label}</dt><dd>${html}</dd>` : "";
@@ -684,7 +685,7 @@ on conflict (user_id) do update set role = 'admin';</code></pre></details>
         break;
       }
       case "dcopy": {
-        const t = [acc.full_name, acc.phone, acc.email, acc.address].filter(Boolean).join("\n");
+        const t = [acc.full_name, fph(acc.phone), acc.email, acc.address].filter(Boolean).join("\n");
         try { await navigator.clipboard.writeText(t); L().toast("Contact copied"); } catch (err) { L().toast("Couldn't copy. Select the details and copy them."); }
         break;
       }

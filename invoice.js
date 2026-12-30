@@ -3,6 +3,7 @@
    so Export backup / Import carry them too. app.js exposes window.LD for shared helpers. */
 (function () {
   "use strict";
+  const fph = v => window.fmtPhone ? window.fmtPhone(v) : String(v || "");
 
   const DEFAULT_SETTINGS = {
     business: "J Lichner",
@@ -56,7 +57,7 @@
   function fillFromStudent(inv, s) {
     inv.studentId = s.id;
     inv.billName = s.name || "";
-    inv.billContact = [s.email, s.phone].filter(Boolean).join(" / ");
+    inv.billContact = [s.email, fph(s.phone)].filter(Boolean).join(" / ");
     inv.billAddr = s.address || inv.billAddr || "";
     const b = L().billing(s);
     inv.items = b.items.length ? b.items : [{ desc: "", amt: "" }];
@@ -293,7 +294,7 @@
     inv.assignmentId = o.assignmentId || "";
     if (s) {
       inv.studentId = s.id; inv.billName = s.name || "";
-      inv.billContact = [o.email || s.email, s.phone].filter(Boolean).join(" / ");
+      inv.billContact = [o.email || s.email, fph(s.phone)].filter(Boolean).join(" / ");
       inv.billAddr = s.address || "";
     }
     const enr = o.enrollmentId ? (st.enrollments || []).find(e => e.id === o.enrollmentId) : null;
