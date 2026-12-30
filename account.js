@@ -6,6 +6,7 @@
    sure each student can only read and change their own record. */
 (function () {
   "use strict";
+  const fph = v => window.fmtPhone ? window.fmtPhone(v) : String(v || "");
 
   const G = window.LDCalGrid, esc = G.esc;
   const main = document.getElementById("acct");
@@ -351,11 +352,11 @@
   function profileRow() {
     const clean = (s, n) => String(s || "").trim().slice(0, n);
     return {
-      id: profile.id, full_name: clean(profile.full_name, 200), phone: clean(profile.phone, 50),
+      id: profile.id, full_name: clean(profile.full_name, 200), phone: fph(clean(profile.phone, 50)),
       street: clean(profile.street, 200), city: clean(profile.city, 100), state: clean(profile.state, 40), zip: clean(profile.zip, 20),
       // The one-line address the instructor's Students list and invoices use: "12 Reef Rd, Lakeside, PA 19000".
       address: [clean(profile.street, 200), [clean(profile.city, 100), [clean(profile.state, 40), clean(profile.zip, 20)].filter(Boolean).join(" ")].filter(Boolean).join(", ")].filter(Boolean).join(", ").slice(0, 500),
-      emergency_name: clean(profile.emergency_name, 200), emergency_relationship: clean(profile.emergency_relationship, 100), emergency_phone: clean(profile.emergency_phone, 50),
+      emergency_name: clean(profile.emergency_name, 200), emergency_relationship: clean(profile.emergency_relationship, 100), emergency_phone: fph(clean(profile.emergency_phone, 50)),
       certifications: profile.certifications
         .map(c => ({ agency: clean(c.agency, 60), level: clean(c.level, 120), number: clean(c.number, 60), date: G.parse(c.date) ? c.date : "" }))
         .filter(c => c.agency || c.level || c.number || c.date)

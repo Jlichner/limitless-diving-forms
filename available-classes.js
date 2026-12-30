@@ -3,6 +3,7 @@
    manual, the next scheduled dates from the class calendar, and a link to the agency's own site. */
 (function () {
   "use strict";
+  const fph = v => window.fmtPhone ? window.fmtPhone(v) : String(v || "");
 
   const G = window.LDCalGrid, esc = G.esc, CAT = window.LDCatalog;
   const main = document.getElementById("pub");
@@ -109,7 +110,7 @@
 
   function foot() {
     const ct = data.contact || {}, email = safeEmail(ct.email), tel = telHref(ct.phone);
-    const contact = [ct.instructor ? esc(ct.instructor) : "", email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : "", tel ? `<a href="${esc(tel)}">${esc(ct.phone)}</a>` : ""].filter(Boolean).join(" · ");
+    const contact = [ct.instructor ? esc(ct.instructor) : "", email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : "", tel ? `<a href="${esc(tel)}">${esc(fph(ct.phone))}</a>` : ""].filter(Boolean).join(" · ");
     return contact ? `<footer class="pub-foot">Questions? ${contact}.</footer>` : "";
   }
 

@@ -3,6 +3,7 @@
    Clicking an entry (on the month or its card) opens its information page, event.html, to join or sign up. */
 (function () {
   "use strict";
+  const fph = v => window.fmtPhone ? window.fmtPhone(v) : String(v || "");
 
   const G = window.LDCalGrid, esc = G.esc;
   const main = document.getElementById("pub");
@@ -59,7 +60,7 @@
       html: `<a class="cal-ev ${color(k)}" href="event.html?id=${encodeURIComponent(k.id)}" title="${esc(k.title + (k.minCertName ? " · Min Cert: " + k.minCertName : ""))}">${esc(k.title)}${k.dates.length > 1 ? ` <small>${i + 1}/${k.dates.length}</small>` : ""}</a>`
     })));
     const c = data.contact || {}, email = safeEmail(c.email), tel = telHref(c.phone);
-    const contact = [c.instructor ? esc(c.instructor) : "", email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : "", tel ? `<a href="${esc(tel)}">${esc(c.phone)}</a>` : ""].filter(Boolean).join(" · ");
+    const contact = [c.instructor ? esc(c.instructor) : "", email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : "", tel ? `<a href="${esc(tel)}">${esc(fph(c.phone))}</a>` : ""].filter(Boolean).join(" · ");
     const updated = data.updated ? new Date(data.updated) : null;
     main.innerHTML = `<img class="photo-hero" src="photos/dpv-purple-light.webp" alt="Diver on a scooter with a purple dive light" style="object-position:50% 28%">
       <section class="pub-hero"><h1>${esc(data.heading || "Upcoming training classes")}</h1>${data.intro ? `<p>${esc(data.intro)}</p>` : ""}</section>
