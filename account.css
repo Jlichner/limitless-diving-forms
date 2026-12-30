@@ -105,6 +105,16 @@
 .sa-link .row-actions { margin: 0; }
 .sa-badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 1px 8px; border-radius: 99px; background: var(--ok-bg); color: var(--ok); }
 .sa-badge.wait { background: var(--ip-bg); color: var(--ip); }
+/* On/off switches on a student's record (student-accounts.js accessSwitch) */
+.acc-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 8px 0; }
+.acc-row .acc-text { flex: 1 1 220px; line-height: 1.35; }
+.acc-row .acc-text .hint { margin: 0; }
+.acc-switch { position: relative; flex-shrink: 0; width: 46px; height: 26px; padding: 0; border-radius: 99px; border: 1px solid var(--line); background: var(--surface-2); cursor: pointer; transition: background .15s, border-color .15s; }
+.acc-switch .knob { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--muted); transition: transform .15s, background .15s; }
+.acc-switch.on { background: var(--ok-mark); border-color: var(--ok-mark); }
+.acc-switch.on .knob { transform: translateX(20px); background: #fff; }
+.acc-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.acc-switch:disabled { opacity: .55; cursor: not-allowed; }
 .tool-switch { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0; }
 .tool-switch p { margin: 0; }
 .tool-switch .row-actions { margin: 0; }
