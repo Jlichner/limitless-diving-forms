@@ -403,6 +403,14 @@ on conflict (user_id) do update set role = 'admin';</code></pre></details>
     }
     return true;
   }
+  // One look for every on/off switch on a student's record (Elements of Technical Diving, Tools, Dive log book):
+  // a sliding switch, the name, and a short note. attrs are the data-* attributes the click handler reads.
+  function accessSwitch(o) {
+    const { esc } = L();
+    const canEdit = C().can("instructor") && !o.locked;
+    const sw = `<button type="button" class="acc-switch${o.on ? " on" : ""}" role="switch" aria-checked="${o.on}" aria-label="${esc(o.name)}"${o.attrs ? " " + o.attrs : ""} data-on="${o.on ? "0" : "1"}"${!canEdit || v.busy ? " disabled" : ""}><span class="knob"></span></button>`;
+    return `<div class="acc-row">${sw}<span class="acc-text"><b>${esc(o.name)}</b> <span class="sa-badge${o.on ? "" : " wait"}">${o.on ? "On" : "Off"}</span><br><span class="hint">${esc(o.note)}</span></span>${o.extra || ""}</div>`;
+  }
   // Elements of tech diving (tech-diving.html): Instructors and Admins switch it on per person.
   function techBlock(acc) {
     const { esc } = L();
@@ -412,8 +420,8 @@ on conflict (user_id) do update set role = 'admin';</code></pre></details>
     else if (staffSees) body = `<p class="hint">${esc(roleName(acc.role))}s always have access.</p>`;
     else {
       const on = acc.tech_access;
-      body = `<p class="hint tech-state"><span class="sa-badge${on ? "" : " wait"}">${on ? "On" : "Off"}</span> ${on ? "They see Elements of Technical Diving in their menu and Student portal." : "Hidden from them. Switch it on when they're ready."}</p>
-        ${C().can("instructor") ? `<div class="row-actions"><button class="btn${on ? "" : " primary"}" data-sa="tech" data-acc="${esc(acc.id)}" data-on="${on ? "0" : "1"}" aria-pressed="${on}"${v.busy ? " disabled" : ""}>${on ? "Turn off access" : "Turn on access"}</button></div>` : ""}`;
+      body = accessSwitch({ name: "Elements of Technical Diving", on, attrs: `data-sa="tech" data-acc="${esc(acc.id)}"`,
+        note: on ? "They see it in their menu and Student portal." : "Hidden from them. Switch it on when they're ready." });
     }
     return `<h2 class="sec">Elements of Technical Diving</h2>${body}${testResults(acc)}`;
   }
@@ -449,8 +457,8 @@ on conflict (user_id) do update set role = 'admin';</code></pre></details>
     else if (staff) body = `<p class="hint">${esc(roleName(acc.role))}s always have the Nitrox calculator and Diving physics.</p>`;
     else body = TOOLS.map(([t, name]) => {
       const on = acc[t + "_access"];
-      return `<div class="tool-switch"><p class="hint tech-state"><span class="sa-badge${on ? "" : " wait"}">${on ? "On" : "Off"}</span> <b>${esc(name)}</b>: ${on ? "they can open it." : "hidden from them."}</p>
-        ${C().can("instructor") ? `<div class="row-actions"><button class="btn small${on ? "" : " primary"}" data-sa="tool" data-tool="${t}" data-acc="${esc(acc.id)}" data-on="${on ? "0" : "1"}" aria-pressed="${on}" aria-label="${on ? "Turn off" : "Turn on"} ${esc(name)}"${v.busy ? " disabled" : ""}>${on ? "Turn off" : "Turn on"}</button></div>` : ""}</div>`;
+      return accessSwitch({ name, on, attrs: `data-sa="tool" data-tool="${t}" data-acc="${esc(acc.id)}"`,
+        note: on ? "They can open it." : "Hidden from them." });
     }).join("");
     return `<h2 class="sec">Tools</h2>${body}`;
   }
@@ -568,10 +576,9 @@ on conflict (user_id) do update set role = 'admin';</code></pre></details>
       const why = auto && !on ? "On automatically: they're registered for a class."
         : auto && on ? "On. They're registered for a class, and you've switched it on too."
         : on ? "On. You switched it on for them." : "Off until they're registered for a class. Switch it on to open it now.";
-      body = `<p class="hint tech-state"><span class="sa-badge${state ? "" : " wait"}">${state ? "On" : "Off"}</span> ${esc(why)}</p>
-        ${C().can("instructor") && !(auto && !on) ? `<div class="row-actions"><button class="btn${on ? "" : " primary"}" data-sa="logbook" data-acc="${esc(acc.id)}" data-on="${on ? "0" : "1"}" aria-pressed="${on}"${v.busy ? " disabled" : ""}>${on ? "Turn off log book" : "Turn on log book"}</button>
-          ${on ? `<a class="btn" style="text-decoration:none" href="logbook.html#member=${esc(acc.id)}" target="_blank" rel="noopener">Open their log book</a>` : ""}</div>`
-          : state ? `<div class="row-actions"><a class="btn" style="text-decoration:none" href="logbook.html#member=${esc(acc.id)}" target="_blank" rel="noopener">Open their log book</a></div>` : ""}`;
+      const open = state ? `<a class="btn small" style="text-decoration:none" href="logbook.html#member=${esc(acc.id)}" target="_blank" rel="noopener">Open their log book</a>` : "";
+      // Registered for a class and not switched on by hand: on automatically, so there's nothing to switch off.
+      body = accessSwitch({ name: "Dive log book", on: state, locked: auto && !on, attrs: `data-sa="logbook" data-acc="${esc(acc.id)}"`, note: why, extra: open });
     }
     return `<h2 class="sec">Dive log book</h2>${body}`;
   }
