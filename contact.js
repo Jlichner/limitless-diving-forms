@@ -3,6 +3,7 @@
    to the sender. Anyone can use it; no sign-in needed. If it can't be sent, the page says to email us instead. */
 (function () {
   "use strict";
+  const fph = v => window.fmtPhone ? window.fmtPhone(v) : String(v || "");
   const form = document.getElementById("ct-form");
   if (!form) return;
   const opened = Date.now();
@@ -36,7 +37,7 @@
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const body = {
-      name: $("ct-name").value.trim(), email: $("ct-email").value.trim(), phone: $("ct-phone").value.trim(),
+      name: $("ct-name").value.trim(), email: $("ct-email").value.trim(), phone: fph($("ct-phone").value),
       topic: $("ct-topic").value, message: $("ct-message").value.trim(), website: $("ct-website").value,
       openedMs: Date.now() - opened
     };

@@ -20,6 +20,7 @@
    window.LDScheduling = { render } */
 (function () {
   "use strict";
+  const fph = v => window.fmtPhone ? window.fmtPhone(v) : String(v || "");
 
   const L = () => window.LD;
   const G = () => window.LDCalGrid;
@@ -309,14 +310,14 @@ ${STUDENT_DUTIES}`
     const priceTxt = ev.price === "" || ev.price == null ? progPrice : (isFinite(Number(ev.price)) && String(ev.price).trim() !== "" ? money(ev.price) : String(ev.price));
     return Object.assign({
       student_name: p.name || "", student_dob: p.dob ? fmtDate(p.dob) : "", student_address: p.address || "",
-      student_phone: p.phone || "", student_email: p.email || "",
-      emergency_contact: [p.emergencyName, p.emergencyRel ? "(" + p.emergencyRel + ")" : "", p.emergencyPhone].filter(Boolean).join(" "),
+      student_phone: fph(p.phone), student_email: p.email || "",
+      emergency_contact: [p.emergencyName, p.emergencyRel ? "(" + p.emergencyRel + ")" : "", fph(p.emergencyPhone)].filter(Boolean).join(" "),
       student_certs: certs || "none on file",
       event_title: ev.title || "", event_type: ev.typeName || "", dates: (ev.dates || []).map(fmtDate).join(", "),
       time: ev.time || "", location: ev.location || "", price: priceTxt, notes: a.notes || "",
       course_name: ev.courseName || "",
       business: prog.business || ow.business || "Limitless Diving & Technical Training",
-      instructor: prog.instructor || ow.instructor || "", instructor_phone: prog.phone || ow.phone || "",
+      instructor: prog.instructor || ow.instructor || "", instructor_phone: fph(prog.phone || ow.phone),
       instructor_email: prog.email || ow.email || "",
       today: fmtDate(G().today())
     }, standards(ev.course), proposal(ev, prog, priceTxt), feeValues(ev, prog));
@@ -631,7 +632,7 @@ Total due: ${m(sm.due)}${sm.deposit ? "\nDeposit due now to hold your spot: " + 
       <h2 class="sec">1 · Student</h2>
       <div class="sch-pick">${studentSelect(a)}${p ? `<button class="btn small" data-sact="open-student">Open their record</button>` : ""}</div>
       ${v.accBusy ? `<p class="hint">Loading student portal accounts…</p>` : ""}
-      ${p ? `<p class="hint">${esc([p.phone, p.email, p.dob ? "DOB " + fmtDate(p.dob) : ""].filter(Boolean).join(" · ") || "No contact details on file yet.")}</p>` : ""}
+      ${p ? `<p class="hint">${esc([fph(p.phone), p.email, p.dob ? "DOB " + fmtDate(p.dob) : ""].filter(Boolean).join(" · ") || "No contact details on file yet.")}</p>` : ""}
       ${p && !p.accountId && online() ? `<p class="hint"><b>${esc(p.name || "This student")} isn't linked to a Student portal account</b>, so this won't show under “My training” when they log in. Pick their account under “Student portal accounts” above, or link it under <b>Records → Student accounts</b> (click their name, then Link under Course records).</p>` : ""}
 
       <h2 class="sec">2 · Class, event, tour or coaching</h2>

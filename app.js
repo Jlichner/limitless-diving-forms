@@ -2,6 +2,7 @@
    All data is stored in this browser (localStorage). Use Export to back up or move it. */
 (function () {
   "use strict";
+  const fph = v => window.fmtPhone ? window.fmtPhone(v) : String(v || "");
 
   const STORE_KEY = "limitless-ow-v1";
 
@@ -573,7 +574,7 @@
       .map(x => `<option value="${x.id}"${x.id === s.studentId ? " selected" : ""}>${esc(x.name || "Unnamed student")}</option>`).join("");
     return `<h2 class="sec">Student</h2><div class="grid">
       <div class="field"><label for="enr-student">Student</label><select id="enr-student" data-act-change="set-student"><option value="">Choose a student</option>${opts}</select></div>
-      <div class="field"><span class="lbl">Contact</span><span>${p ? esc([p.phone, p.email].filter(Boolean).join(" · ") || "No contact info yet") : "—"}</span></div>
+      <div class="field"><span class="lbl">Contact</span><span>${p ? esc([fph(p.phone), p.email].filter(Boolean).join(" · ") || "No contact info yet") : "—"}</span></div>
       </div>
       <div class="row-actions">${p ? `<button class="btn" data-act="open-person" data-id="${p.id}">Edit student info</button>` : ""}</div>
       ${C().prereqs.length ? `<h2 class="sec">Prerequisites</h2><div class="prq">${C().prereqs.map(q =>
@@ -701,7 +702,7 @@
         const n = state.enrollments.filter(e => e.studentId === p.id).length;
         return `<li><button data-act="pick-person" data-id="${p.id}" class="${p.id === view.psel ? "sel" : ""}">
           <span class="nm">${esc(p.name || "Unnamed student")}</span>
-          <span class="meta">${esc(p.phone || p.email || "No contact info")} · ${n} course${n === 1 ? "" : "s"}</span></button></li>`;
+          <span class="meta">${esc(fph(p.phone) || p.email || "No contact info")} · ${n} course${n === 1 ? "" : "s"}</span></button></li>`;
       }).join("") || `<li class="meta" style="padding:8px 10px">${state.students.length ? "No matches." : "No students yet."}</li>`}</ul>`;
   }
   function renderPerson() {
@@ -885,7 +886,7 @@
   }
   function proposalHtml(s) {
     const P = proposalProgram(s), c = C(s), su = suOf(s);
-    const contact = `${esc(P.instructor)} | ${esc(P.phone)} | ${esc(P.email)}`;
+    const contact = `${esc(P.instructor)} | ${esc(fph(P.phone))} | ${esc(P.email)}`;
     const head = (t) => `<div class="runhead"><span>${esc(P.business)}</span><span>${esc(t)}</span></div>`;
     const dlist = c.schedule.map((_, i) => s.dates["d" + (i + 1)]);
     const dates = dlist.filter(Boolean).map(fmtDate).join(" · ");
